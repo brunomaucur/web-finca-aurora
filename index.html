@@ -348,6 +348,21 @@
     .pie-cols { row-gap: 26px; }
     .pie-cols > div:first-child { grid-column: 1 / -1; }
   }
+  /* en el móvil la barra no se esconde: si hay texto debajo, se le pone fondo blanco */
+  @media (max-width: 860px) {
+    .cabecera.solida { background: var(--blanco); border-bottom-color: var(--linea); }
+    .cabecera.solida .blanco, .cabecera.solida .derecha, .cabecera.solida .nav { color: var(--tinta) !important; text-shadow: none !important; }
+    .cabecera.solida .blanco a { text-shadow: none !important; }
+    .cabecera.solida .logo-dibujo, .cabecera.solida .logo-dibujo.blanco { color: var(--pizarra) !important; }
+    .cabecera.solida .logo-sombra { filter: none !important; }
+    .cabecera.solida .menu-movil span { box-shadow: none !important; }
+    .cabecera.solida .derecha .caja { background: none; box-shadow: none; }
+  }
+  /* en pantallas táctiles el botón no se queda «pulsado» después de tocarlo */
+  @media (hover: none) {
+    .caja:hover, .cabecera:not(.clara) .caja:hover, .cabecera.clara .caja:hover { background: transparent; color: inherit; border-color: currentColor; }
+    .botones .caja.llena:hover { background: var(--pizarra); border-color: var(--pizarra); color: var(--blanco); }
+  }
 </style>
 </head>
 <body>
@@ -741,7 +756,14 @@
       return false;
     }
     var pendiente = false;
-    function mirar() { pendiente = false; barra.classList.toggle('oculta', choca()); }
+    var movil = window.matchMedia('(max-width: 860px)');
+    function mirar() {
+      pendiente = false;
+      var hay = choca();
+      // en ordenador se aparta; en el móvil se queda con fondo blanco para que el menú siempre esté a mano
+      barra.classList.toggle('oculta', hay && !movil.matches);
+      barra.classList.toggle('solida', hay && movil.matches);
+    }
     function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(mirar); } }
     window.addEventListener('scroll', pedir, { passive: true });
     window.addEventListener('resize', pedir);
