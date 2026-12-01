@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Finca de Aurora · Casa rural en San Rafael, Segovia</title>
+<meta name="description" content="Casa rural para 12 personas y sus perros en San Rafael, Sierra de Guadarrama. 200 m², jardín de 2.500 m², piscina y barbacoa.">
+<style>
+  @font-face {
+    font-family: "Inter Tight";
+    src: url("fuentes/InterTight.ttf") format("truetype");
+    font-weight: 100 900; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --tinta: #161616;
+    --gris: #74736e;
+    --blanco: #ffffff;
+    --pizarra: #4f6b71;          /* azul del logo */
+    --linea: rgba(22, 22, 22, .14);
+    --m: clamp(16px, 1.5vw, 26px); /* margen lateral corto, como Ardène */
+    --suave: cubic-bezier(.22, 1, .36, 1);
+    --texto: clamp(17px, 1.45vw, 23px);   /* tamaño de texto de toda la web */
+    --gris-texto: #5b5b57;                /* texto con un toque gris */
+    --curva: cubic-bezier(.76, 0, .24, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--blanco); }
+  body {
+    font-family: "Inter Tight", system-ui, sans-serif; font-weight: 400;
+    color: var(--tinta); background: var(--blanco);
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* textos */
+  .grande { font-weight: 400; letter-spacing: -.045em; line-height: .9; }
+  .seccion-titulo { font-size: clamp(40px, 4.8vw, 76px); }
+  /* tamaño de texto fijo para toda la web */
+  .leer, .historia-texto, .citas blockquote { font-size: var(--texto); line-height: 1.3; letter-spacing: -.02em; }
+  .gris { color: var(--gris); }
+  .pequeno { font-size: 14px; line-height: 1.45; letter-spacing: -.005em; }
+  .subrayado { border-bottom: 1px dotted currentColor; padding-bottom: 2px; transition: border-color .3s; }
+  .subrayado:hover { border-bottom-style: solid; }
+
+  /* logo (dibujo de la casa) sin fondo: toma el color del texto */
+  .logo-dibujo {
+    display: block; background-color: currentColor;
+    -webkit-mask: url("img/logo-finca.png") center / contain no-repeat;
+            mask: url("img/logo-finca.png") center / contain no-repeat;
+    aspect-ratio: 456 / 280;
+  }
+
+  /* línea negra suave que divide cada sección */
+  main > section + section, .pie { border-top: 1px solid rgba(22, 22, 22, .22); }
+
+  /* ---------- Cabecera ---------- */
+  .cabecera {
+    position: fixed; inset: 0 0 auto 0; z-index: 30;
+    display: grid; grid-template-columns: auto 1fr; align-items: center;
+    padding: 12px var(--m); color: var(--blanco);
+    transition: background-color .5s ease, color .5s ease, border-color .5s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .cabecera.clara { color: var(--tinta); }
+  /* cada parte de la barra pasa a blanco cuando tiene una foto debajo */
+  .cabecera .nav, .cabecera .derecha { transition: color .35s ease; }
+  .cabecera .blanco, .cabecera .logo-dibujo.blanco { color: var(--blanco) !important; }
+  .cabecera .blanco a, .cabecera .nav.blanco { text-shadow: 0 0 2px rgba(0, 0, 0, .75), 0 1px 5px rgba(0, 0, 0, .6), 0 2px 24px rgba(0, 0, 0, .6); }
+  .cabecera .derecha.blanco .icono svg { filter: drop-shadow(0 0 2px rgba(0, 0, 0, .75)) drop-shadow(0 1px 6px rgba(0, 0, 0, .5)); }
+  .cabecera .derecha.blanco .caja { background: rgba(10, 12, 11, .28); box-shadow: 0 0 18px rgba(0, 0, 0, .3); } /* siempre transparente: solo cambia el color del texto */
+  .nav { display: flex; gap: 28px; font-size: 15px; }
+  .nav a { position: relative; }
+  .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--suave); }
+  .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .cabecera .logo-dibujo { width: 136px; }
+  /* el logo es una máscara: la sombra va en su contenedor */
+  .cabecera .logo-sombra { justify-self: start; display: block; transition: filter .35s ease; }
+  .cabecera .logo-sombra:has(.blanco) { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .9)) drop-shadow(0 0 4px rgba(0, 0, 0, .6)) drop-shadow(0 2px 18px rgba(0, 0, 0, .55)); }
+  .cabecera.clara .logo-dibujo { color: var(--pizarra); }
+  .derecha { justify-self: end; display: flex; align-items: center; gap: 18px; }
+  .derecha .nav { margin-right: clamp(10px, 1.6vw, 26px); }
+  .icono { width: 20px; height: 20px; display: grid; place-items: center; }
+  .icono svg { width: 19px; height: 19px; }
+  .caja {
+    display: inline-flex; align-items: center; gap: 10px; border: 1px solid currentColor;
+    padding: 7px 12px; font-size: 15px; transition: background .3s, color .3s;
+  }
+  .caja:hover { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
+  .cabecera:not(.clara) .caja:hover { background: var(--blanco); color: var(--tinta); border-color: var(--blanco); }
+  .flecha { display: inline-block; transition: transform .4s var(--suave); }
+  a:hover .flecha { transform: translateX(3px); }
+  .menu-movil { display: none; background: none; border: 0; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+
+  /* ---------- Portada ---------- */
+  /* la escena se queda fija mientras las fotos se apartan */
+  .escena { position: relative; height: 100vh; height: 100svh; min-height: 560px; }
+  .pegado { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+  .portada { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
+  .portada .foto { position: relative; overflow: hidden; will-change: transform; }
+  .portada img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); animation: acercar 2.4s var(--curva) .1s forwards; }
+  .portada .foto:first-child img { object-position: 50% 40%; }
+  .portada .foto:last-child img { object-position: 50% 58%; }
+  .portada .foto::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(10, 12, 11, .55), rgba(10, 12, 11, 0) 55%),
+      linear-gradient(to bottom, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 22%);
+  }
+  /* sombra suave donde cambia de foto, sin línea */
+  .portada .foto:first-child::before {
+    content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 120px; z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, rgba(10, 12, 11, 0), rgba(10, 12, 11, .35));
+  }
+  .portada-texto { position: absolute; left: var(--m); bottom: clamp(18px, 3vh, 36px); z-index: 3; color: var(--blanco); width: calc(50% - var(--m)); pointer-events: none; will-change: transform, opacity; }
+
+  /* descripción centrada que aparece detrás de las fotos */
+  .descripcion {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(24px, 4vh, 40px);
+    padding: 0 var(--m); opacity: 0; will-change: opacity, transform;
+  }
+  .descripcion p { max-width: 36ch; text-align: center; font-size: clamp(22px, 2.15vw, 34px); line-height: 1.22; letter-spacing: -.025em; }
+  .descripcion .palabra { will-change: color, filter; }
+  .acciones { display: flex; gap: 32px; opacity: 0; pointer-events: none; }
+  .acciones.visibles { pointer-events: auto; }
+  .acciones a { font-size: 15px; color: var(--pizarra); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  /* frase de la portada: a la derecha, encima de la mesa de ping-pong */
+  .lema-portada { position: absolute; right: var(--m); top: 54%; z-index: 3; color: var(--blanco); text-align: right; pointer-events: none;
+    font-size: clamp(20px, 2vw, 32px); letter-spacing: -.03em; line-height: 1.05; text-shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 2px 22px rgba(0, 0, 0, .55); }
+  /* sombra detrás del título, en la foto de la casita */
+  .portada .foto:first-child::after {
+    background:
+      radial-gradient(ellipse 40% 24% at 12% 6%, rgba(10, 12, 11, .55), rgba(10, 12, 11, 0) 100%), /* detrás del logo */
+      radial-gradient(ellipse 22% 20% at 30% 68%, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 100%), /* zona soleada detrás de la F */
+      radial-gradient(ellipse 75% 45% at 30% 85%, rgba(10, 12, 11, .5), rgba(10, 12, 11, 0) 100%),
+      linear-gradient(to top, rgba(10, 12, 11, .6), rgba(10, 12, 11, 0) 60%),
+      linear-gradient(to bottom, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 22%);
+  }
+  /* sombra suave detrás de la frase, en la foto del ping-pong */
+  .portada .foto:last-child::after {
+    background:
+      radial-gradient(ellipse 55% 30% at 88% 58%, rgba(10, 12, 11, .5), rgba(10, 12, 11, 0) 100%),
+      linear-gradient(to top, rgba(10, 12, 11, .55), rgba(10, 12, 11, 0) 55%),
+      linear-gradient(to bottom, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 22%);
+  }
+  .portada-texto h1 { font-size: clamp(58px, 9.4vw, 172px); text-shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 4px 40px rgba(0, 0, 0, .5); }
+
+  /* letras que se enfocan (Ardène) */
+  #titulo [data-letras] .l, #lema-portada .l { display: inline-block; filter: blur(12px); opacity: .15; transition: filter 1.1s var(--suave), opacity 1.1s var(--suave); transition-delay: calc(var(--n) * 28ms); }
+  #titulo [data-letras].visto .l, #lema-portada.visto .l { filter: blur(0); opacity: 1; }
+
+  /* ---------- La finca (texto | foto con tarjeta) ---------- */
+  .finca { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .finca-texto { display: flex; flex-direction: column; padding: calc(var(--m) * 4) var(--m) var(--m); }
+  .finca-texto .leer { max-width: 36ch; margin-top: clamp(26px, 4vh, 44px); }
+  .finca-pie { margin-top: auto; display: flex; justify-content: space-between; align-items: end; padding-top: 40px; }
+  .finca-pie .logo-dibujo { width: 70px; color: var(--pizarra); margin-bottom: 10px; }
+  .finca-foto { position: relative; overflow: hidden; }
+  .finca-foto > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .tarjeta-anfitriones {
+    position: absolute; left: 12%; bottom: var(--m); width: min(330px, 70%);
+    background: rgba(255, 255, 255, .94); padding: 22px 20px 16px; text-align: center;
+  }
+  .tarjeta-anfitriones .logo-dibujo { width: 120px; margin: 0 auto 14px; color: var(--pizarra); }
+  .tarjeta-anfitriones .nombres { font-size: 24px; letter-spacing: -.03em; margin-bottom: 18px; }
+  .tarjeta-anfitriones .fila { display: flex; justify-content: space-between; font-size: 13px; color: var(--gris); }
+
+  /* ---------- Nuestra historia (texto grande que se lee al bajar) ---------- */
+  .historia {
+    height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .historia-col { display: flex; flex-direction: column; padding: 112px clamp(30px, 4vw, 70px) var(--m) var(--m); }
+  .historia h2 { font-size: clamp(52px, 6.6vw, 116px); white-space: nowrap; }
+  .historia-texto {
+    margin: clamp(24px, 3vw, 40px) 0 0; max-width: 40ch;
+  }
+  /* foto de arriba abajo de la sección y del centro al borde derecho */
+  .historia-foto { position: relative; overflow: hidden; min-height: 100%; }
+  .historia-foto::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(10, 12, 11, .5), rgba(10, 12, 11, 0) 22%); }
+  .historia-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .historia-texto { color: var(--gris-texto); }
+  .hitos { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--m); border-top: 1px solid var(--tinta); padding-top: 20px; }
+  .hitos .anio { display: block; font-size: clamp(30px, 3vw, 48px); letter-spacing: -.045em; line-height: 1; margin-bottom: 18px; }
+  .hitos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 14px; }
+  .hitos p { font-size: 15px; line-height: 1.45; color: var(--gris); max-width: 30ch; }
+
+  /* ---------- La casa en pocas palabras (centrado) ---------- */
+  .resumen { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 34px; padding: clamp(90px, 11vw, 160px) var(--m); }
+  .resumen .leer { max-width: 44ch; color: var(--gris-texto); }
+  .resumen .botones { justify-content: center; }
+  .claves { list-style: none; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--m); margin-top: clamp(40px, 5vw, 70px); text-align: left; }
+  .claves li { border-top: 1px solid var(--linea); padding: 16px 0 22px; font-size: clamp(16px, 1.15vw, 19px); letter-spacing: -.01em; line-height: 1.2; }
+
+  /* ---------- Espacios (fotos grandes con título encima) ---------- */
+  .ver-mas { display: block; text-align: center; font-size: clamp(20px, 1.8vw, 28px); letter-spacing: -.02em; padding: 26px 0 22px; border-bottom: 1px solid var(--tinta); margin: 0 0 clamp(70px, 9vw, 130px); }
+  .ver-mas:hover .flecha { transform: translateX(4px); }
+
+  /* ---------- Biblioteca de fotos ---------- */
+  .biblioteca { padding: clamp(90px, 11vw, 160px) var(--m) 0; }
+  .biblio-pista { display: flex; gap: var(--m); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; outline: none; }
+  .biblio-pista::-webkit-scrollbar { display: none; }
+  .biblio-pista.arrastra { cursor: grabbing; scroll-snap-type: none; }
+  .biblio-pista figure { flex: 0 0 auto; scroll-snap-align: start; }
+  .biblio-pista img { display: block; height: clamp(320px, 62vh, 640px); width: auto; max-width: 86vw; object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+  .flechas { display: flex; justify-content: flex-end; gap: 8px; }
+  .biblioteca .flechas { margin-top: 22px; }
+  .flechas .caja { background: none; color: var(--tinta); font: inherit; font-size: 18px; line-height: 1; padding: 10px 16px; cursor: pointer; }
+  .flechas .caja:disabled { opacity: .25; pointer-events: none; }
+  .biblioteca .ver-mas { margin-top: clamp(40px, 5vw, 70px); }
+
+  /* ---------- Opiniones ---------- */
+  .opiniones { padding: clamp(70px, 9vw, 130px) var(--m); }
+  .opiniones-cabeza { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: clamp(40px, 5vw, 70px); }
+  .nota { text-align: right; }
+  .nota b { display: block; font-weight: 400; font-size: clamp(40px, 4.8vw, 76px); letter-spacing: -.045em; line-height: 1; margin-bottom: 14px; }
+  .citas { list-style: none; --hueco: clamp(30px, 4vw, 70px); display: flex; gap: var(--hueco); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; outline: none; }
+  .citas::-webkit-scrollbar { display: none; }
+  .citas.arrastra { cursor: grabbing; scroll-snap-type: none; }
+  .citas li { flex: 0 0 calc((100% - 2 * var(--hueco)) / 3); scroll-snap-align: start; border-top: 1px solid var(--linea); padding: 22px 0 34px; user-select: none; }
+  .citas-pie { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 18px; }
+  .cita-fotos { display: flex; gap: 8px; margin-top: 16px; }
+  .cita-foto { padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .cita-foto img { display: block; width: 64px; height: 64px; object-fit: cover; }
+  .cita-foto:hover img { opacity: .85; }
+  /* foto ampliada */
+  .lupa { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; background: rgba(16, 16, 16, .95); color: var(--blanco); }
+  .lupa::backdrop { background: rgba(16, 16, 16, .95); }
+  .lupa img { position: absolute; top: 76px; left: var(--m); width: calc(100% - 2 * var(--m)); height: calc(100% - 152px); object-fit: contain; }
+  .lupa [hidden] { display: none !important; }
+  .lupa .caja { position: absolute; background: none; color: var(--blanco); border-color: var(--blanco); font: inherit; font-size: 15px; line-height: 1; padding: 10px 16px; cursor: pointer; }
+  .lupa .caja:hover { background: var(--blanco); color: var(--tinta); }
+  .lupa-cerrar { top: 22px; right: var(--m); }
+  .lupa-ant { bottom: 22px; right: calc(var(--m) + 62px); }
+  .lupa-sig { bottom: 22px; right: var(--m); }
+  .lupa-cuenta { position: absolute; bottom: 32px; left: var(--m); font-size: 15px; }
+  .enlace-booking { font-size: 17px; border-bottom: 1px solid var(--tinta); padding-bottom: 4px; }
+  .enlace-booking:hover .flecha { transform: translateX(4px); }
+  .citas blockquote { max-width: 40ch; }
+  .citas cite { display: block; margin-top: 14px; font-style: normal; font-size: 14px; color: var(--gris); }
+
+  /* ---------- Reservar ---------- */
+  .reservar { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; padding: clamp(90px, 11vw, 160px) var(--m); }
+  .reservar-texto { display: flex; flex-direction: column; }
+  .reservar-texto .leer { max-width: 34ch; margin: 26px 0 34px; color: var(--gris-texto); }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .botones .caja { font-size: 16px; padding: 12px 16px; }
+  .botones .caja.llena { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
+  .botones .caja.llena:hover { background: var(--pizarra); border-color: var(--pizarra); }
+  .normas { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
+  .normas li { border-top: 1px solid var(--linea); padding: 12px 0; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
+  .normas li span:first-child { color: var(--gris); }
+
+  /* ---------- Pie ---------- */
+  .pie { padding: clamp(60px, 7vw, 100px) var(--m) var(--m); }
+  .pie-cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; gap: 30px; font-size: 15px; line-height: 1.5; }
+  .pie-cols .marca { font-size: 26px; letter-spacing: -.03em; margin-bottom: 6px; }
+  .pie-cols .enlace-azul { color: var(--pizarra); }
+  .pie-cols nav { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .pie-cols .redes { text-align: right; color: var(--pizarra); display: flex; flex-direction: column; gap: 4px; }
+  .pie-gigante { display: flex; align-items: flex-end; gap: 2.4vw; margin-top: clamp(60px, 9vw, 140px); }
+  .pie-gigante .logo-dibujo { width: 15vw; flex: none; color: var(--pizarra); margin-bottom: 1.2vw; }
+  .pie-gigante span { font-size: 10.4vw; letter-spacing: -.055em; line-height: .78; white-space: nowrap; }
+  .pie-legal { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 30px; font-size: 13px; color: var(--gris); }
+
+  @keyframes acercar { to { transform: scale(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portada img { animation: none; transform: none; }
+    [data-letras] .l { filter: none; opacity: 1; transition: none; }
+    [data-aparece] { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Móvil ---------- */
+  @media (max-width: 860px) {
+    .lema-portada { top: calc(50% + 18px); font-size: 18px; }
+    .nav, .derecha .icono { display: none; }
+    .menu-movil { display: block; }
+    .cabecera { grid-template-columns: auto 1fr; }
+    .cabecera .logo-dibujo { width: 88px; }
+    .derecha { grid-column: 2; }
+    .derecha .caja { display: none; }
+    .cabecera.abierta { background: var(--blanco); color: var(--tinta); }
+    .cabecera.abierta .nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 14px; padding: 20px var(--m) 26px; background: var(--blanco); border-bottom: 1px solid var(--linea); font-size: 22px; }
+    .portada { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+    .portada-texto { width: auto; right: var(--m); }
+    .portada-texto h1 { font-size: clamp(54px, 17vw, 96px); }
+    .finca, .reservar { grid-template-columns: 1fr; }
+    .citas li { flex-basis: 85%; }
+    .claves { grid-template-columns: 1fr 1fr; }
+    .hitos { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .historia { grid-template-columns: 1fr; height: auto; overflow: visible; }
+    .historia-col { padding: 110px var(--m) 40px; }
+    .historia-foto { min-height: 60vh; }
+    .historia h2 { font-size: clamp(48px, 14vw, 80px); }
+    .portada .foto:first-child::before { top: auto; left: 0; width: auto; height: 80px; background: linear-gradient(to bottom, rgba(10, 12, 11, 0), rgba(10, 12, 11, .35)); }
+    .descripcion p { font-size: clamp(19px, 5vw, 24px); }
+    .finca-foto { min-height: 80vh; }
+    .biblio-pista img { height: 52vh; }
+    .opiniones-cabeza { flex-direction: column; align-items: flex-start; }
+    .nota { text-align: left; }
+    .pie-cols { grid-template-columns: 1fr 1fr; }
+    .pie-cols .redes { text-align: left; }
+  }
+  /* ---------- Toques del azul del logo ---------- */
+  .cabecera.clara { color: var(--pizarra); }
+  .cabecera.clara .caja:hover { background: var(--pizarra); color: var(--blanco); border-color: var(--pizarra); }
+  .botones .caja.llena { background: var(--pizarra); border-color: var(--pizarra); }
+  .botones .caja.llena:hover { background: var(--tinta); border-color: var(--tinta); }
+  .ver-mas { color: var(--pizarra); border-bottom-color: var(--pizarra); }
+
+  /* pie: solo el logo, centrado y grande */
+  .pie-gigante { justify-content: center; align-items: center; }
+  .pie-gigante .logo-dibujo { width: clamp(180px, 22vw, 380px); margin-bottom: 0; }
+  /* la barra se aparta cuando pasa por encima de texto y vuelve al dejarlo atrás */
+  .cabecera { transition: opacity .25s ease, background-color .5s ease, color .5s ease, border-color .5s ease; }
+  .cabecera.oculta { opacity: 0; pointer-events: none; }
+  .citas-enlaces { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+  /* ---------- Menú del móvil ---------- */
+  .menu-panel { display: none; }
+  @media (max-width: 860px) {
+    .derecha { gap: 10px; }
+    .derecha .caja { display: inline-flex; font-size: 14px; padding: 7px 11px; gap: 8px; }
+    .menu-movil { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 40px; height: 40px; padding: 0 9px; margin-right: -9px; }
+    .menu-movil span { display: block; height: 1.5px; background: currentColor; transition: transform .35s var(--suave); }
+    .cabecera.abierta .menu-movil span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .cabecera.abierta .menu-movil span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+    .cabecera.abierta, .cabecera.abierta .derecha { background: transparent; color: var(--tinta) !important; text-shadow: none !important; }
+    .cabecera.abierta .derecha .caja, .cabecera.abierta .derecha a { background: none; box-shadow: none; text-shadow: none !important; }
+    .cabecera.abierta .derecha .icono svg { filter: none !important; }
+    .cabecera.abierta .logo-dibujo { color: var(--pizarra) !important; }
+    .cabecera.abierta .logo-sombra { filter: none !important; }
+    .cabecera.abierta .nav { display: none !important; }
+    .menu-panel { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: -1; background: var(--blanco); color: var(--tinta); padding: 120px var(--m) calc(26px + env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; overflow-y: auto; }
+    .cabecera.abierta .menu-panel { opacity: 1; visibility: visible; }
+    .menu-panel > a { font-size: clamp(34px, 10vw, 46px); letter-spacing: -.045em; line-height: 1.05; padding: 14px 0 12px; border-top: 1px solid var(--linea); }
+    .menu-panel > a:last-of-type { border-bottom: 1px solid var(--linea); }
+    .menu-pie { margin-top: auto; padding-top: 30px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--gris); }
+  }
+  /* ---------- Ajustes de móvil ---------- */
+  @media (max-width: 860px) {
+    .cabecera .derecha.blanco .menu-movil span { box-shadow: 0 0 2px rgba(0, 0, 0, .7), 0 1px 6px rgba(0, 0, 0, .45); }
+    .normas { grid-template-columns: 1fr; }
+    .pie-cols { row-gap: 26px; }
+    .pie-cols > div:first-child { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera" id="cabecera">
+  <a class="logo-sombra" href="#" aria-label="La Finca de Aurora, inicio"><span class="logo-dibujo"></span></a>
+  <div class="derecha">
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="espacios.html">Espacios</a>
+      <a href="opiniones.html">Opiniones</a>
+    </nav>
+    <a class="icono" href="https://www.instagram.com/lafincadeaurora/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="caja" href="#reservar">Reservar <span class="flecha">→</span></a>
+    <button class="menu-movil" type="button" id="menu-movil" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+  <nav class="menu-panel" id="menu-panel" aria-label="Menú">
+    <a href="index.html">Inicio</a>
+    <a href="espacios.html">Espacios</a>
+    <a href="opiniones.html">Opiniones</a>
+    <a href="#reservar">Reservar</a>
+    <div class="menu-pie">
+      <a href="https://www.instagram.com/lafincadeaurora/" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:lafincadeaurora@gmail.com">lafincadeaurora@gmail.com</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Portada que se abre: al bajar, las fotos se apartan y aparece la descripción -->
+  <section class="escena" id="la-finca" data-foto>
+    <div class="pegado">
+      <div class="portada" id="portada">
+        <div class="foto" id="panel-1"><img src="img/casita-piedra.jpg" alt="Casita de piedra con ventana roja y sofás de exterior a la sombra de un árbol" width="601" height="900"></div>
+        <div class="foto" id="panel-2"><img src="img/pingpong-piscina.jpg" alt="Mesa de ping-pong a la sombra en el jardín, con la piscina y la sierra al fondo" width="1080" height="1440"></div>
+      </div>
+      <p class="lema-portada" id="lema-portada" data-letras>Casa rural en plena<br>Sierra de Guadarrama</p>
+      <div class="portada-texto" id="titulo">
+        <h1 class="grande" data-letras>La Finca<br>de Aurora</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- La casa en pocas palabras -->
+  <section class="resumen" id="la-casa">
+    <p class="leer">Una casa en San Rafael, en plena Sierra de Guadarrama, con un jardín de frutales, a una hora de&nbsp;Madrid.</p>
+    <div class="botones">
+      <a class="caja llena" href="#reservar">Reservar <span class="flecha">→</span></a>
+      <a class="caja" href="espacios.html">Ver fotos <span class="flecha">→</span></a>
+    </div>
+    <ul class="claves">
+      <li>12 huéspedes</li>
+      <li>6 dormitorios</li>
+      <li>4 baños</li>
+      <li>200&nbsp;m² de casa</li>
+      <li>2.500&nbsp;m² de jardín</li>
+      <li>Piscina de temporada</li>
+      <li>Barbacoa techada</li>
+      <li>Mascotas bienvenidas</li>
+    </ul>
+  </section>
+
+  <!-- Nuestra historia -->
+  <section class="historia" id="historia">
+    <div class="historia-col">
+      <h2 class="grande" data-letras>Nuestra historia</h2>
+      <p class="historia-texto" id="historia-texto">Llegamos a la finca en 2020. Donde hoy está la chimenea había una cocina llena de trastos, y la casa pedía cariño. La fuimos arreglando poco a poco, con nuestras manos, el comedor de la abuela Aurora, sillas rescatadas de la propia finca y la ayuda de Manolo, nuestro carpintero. Por eso se llama La Finca de&nbsp;Aurora.</p>
+    </div>
+    <figure class="historia-foto" data-foto data-aparece>
+      <img src="img/historia-burros.jpg" alt="Tres burros asomados a un muro de piedra, con el monte y el cielo azul detrás" loading="lazy" width="1440" height="1440">
+    </figure>
+  </section>
+
+  <!-- Biblioteca de fotos -->
+  <section class="biblioteca" id="fotos" data-carrusel>
+    <div class="biblio-pista carrusel-pista" tabindex="0" role="region" aria-label="Fotos de la finca. Usa las flechas para ver más">
+        <figure><img src="img/galeria/g-13.jpg" alt="Castaño grande en el jardín con flores en el muro" loading="lazy" width="960" height="1280"></figure>
+        <figure><img src="img/galeria/g-15.jpg" alt="Jardín con árboles, mesa de piedra y la piscina al fondo" loading="lazy" width="675" height="900"></figure>
+        <figure><img src="img/galeria/g-35.jpg" alt="Dos tumbonas a la sombra del castaño" loading="lazy" width="601" height="900"></figure>
+        <figure><img src="img/galeria/g-59.jpg" alt="Hamaca entre los árboles con la piscina al fondo" loading="lazy" width="960" height="1280"></figure>
+        <figure><img src="img/galeria/g-01.jpg" alt="Piscina al sol con árboles altos detrás" loading="lazy" width="675" height="900"></figure>
+        <figure><img src="img/galeria/g-34.jpg" alt="Mesa de piedra puesta bajo los árboles" loading="lazy" width="601" height="900"></figure>
+        <figure><img src="img/galeria/g-08.jpg" alt="Barbacoa de piedra techada en el jardín" loading="lazy" width="960" height="1280"></figure>
+        <figure><img src="img/galeria/g-09.jpg" alt="Jardín con columpios y tobogán bajo los árboles" loading="lazy" width="1200" height="900"></figure>
+        <figure><img src="img/galeria/g-33.jpg" alt="Huerto de aromáticas en cajones de madera" loading="lazy" width="675" height="900"></figure>
+        <figure><img src="img/galeria/g-58.jpg" alt="Terraza con vistas al jardín en otoño" loading="lazy" width="960" height="1280"></figure>
+        <figure><img src="img/galeria/g-04.jpg" alt="Comedor acristalado con cortinas de lino y sillas verdes" loading="lazy" width="601" height="900"></figure>
+        <figure><img src="img/galeria/g-12.jpg" alt="Cocina con isla y taburetes de fibra" loading="lazy" width="601" height="900"></figure>
+        <figure><img src="img/galeria/g-05.jpg" alt="Salón con sofá claro, columna de madera y lámparas de mimbre" loading="lazy" width="1025" height="1536"></figure>
+        <figure><img src="img/galeria/g-21.jpg" alt="Mesitas de madera frente a la chimenea" loading="lazy" width="601" height="900"></figure>
+        <figure><img src="img/galeria/g-38.jpg" alt="Comedor rústico con vigas de madera y mantel de cuadros" loading="lazy" width="1350" height="1800"></figure>
+        <figure><img src="img/galeria/g-02.jpg" alt="Dormitorio con cama doble verde y papel de flores" loading="lazy" width="960" height="1280"></figure>
+        <figure><img src="img/galeria/g-49.jpg" alt="Dormitorio con cama doble y cestas de esparto en la pared verde" loading="lazy" width="960" height="1280"></figure>
+        <figure><img src="img/galeria/g-03.jpg" alt="Baño abuhardillado con ducha y lavabo de madera" loading="lazy" width="601" height="900"></figure>
+    </div>
+    <div class="flechas">
+      <button type="button" class="caja" data-mover="-1" aria-label="Fotos anteriores">←</button>
+      <button type="button" class="caja" data-mover="1" aria-label="Fotos siguientes">→</button>
+    </div>
+    <a class="ver-mas" href="espacios.html">Ver todos los espacios <span class="flecha">→</span></a>
+  </section>
+
+  <!-- Opiniones -->
+  <section class="opiniones" id="opiniones">
+    <div class="opiniones-cabeza">
+      <h2 class="grande seccion-titulo" data-letras>Opiniones</h2>
+      <p class="nota" data-aparece><b>9,8</b><span class="pequeno gris">Excepcional · 44 comentarios en Booking</span></p>
+    </div>
+    <div data-carrusel>
+      <ul class="citas carrusel-pista" tabindex="0" aria-label="Opiniones de huéspedes. Usa las flechas para ver más">
+        <li><blockquote>Comodidad y limpieza de la casa, el jardín nevado espectacular y sobre todo el trato del dueño.</blockquote><cite>Carlos, enero de 2026</cite><div class="cita-fotos"><button type="button" class="cita-foto" aria-label="Ver foto: La entrada de la finca con el camino nevado"><img src="img/opinion-carlos-1.jpg" alt="La entrada de la finca con el camino nevado" width="675" height="900" loading="lazy"></button><button type="button" class="cita-foto" aria-label="Ver foto: La casa y el jardín cubiertos de nieve"><img src="img/opinion-carlos-2.jpg" alt="La casa y el jardín cubiertos de nieve" width="1200" height="900" loading="lazy"></button></div></li>
+        <li><blockquote>La casa es super amplia, acogedora y decorada con mucho gusto, lo que hace que te sientas como en casa. Estaba todo impecable.</blockquote><cite>Laura, octubre de 2026</cite></li>
+        <li><blockquote>El interior parece recién reformado, es bonito, limpio y tienen todo lo necesario. El exterior es súper amplio y también tiene de todo.</blockquote><cite>Marta, junio de 2026</cite></li>
+        <li><blockquote>La casa está muy bien equipada, todo limpio y ordenado, tiene una barbacoa amplia. ¡Pasamos un muy buen fin de semana!</blockquote><cite>Rosario, marzo de 2026</cite></li>
+        <li><blockquote>Alojamiento muy cómodo, hemos estado con niños y ¡fenomenal! Grande, buena disposición y casero muy accesible.</blockquote><cite>Loreto, enero de 2026</cite></li>
+        <li><blockquote>Hemos ido a una reunión familiar de 14 personas y ha sido una experiencia excepcional. Repetiremos seguro.</blockquote><cite>Iranzu, junio de 2025</cite></li>
+        <li><blockquote>La limpieza era exquisita. Todas las estancias estaban perfectas, y todas las toallas, sábanas, etc. estaban impolutas.</blockquote><cite>Alejandro, abril de 2025</cite></li>
+        <li><blockquote>La casa es preciosa, amplia y súper bien equipada; nunca me había alojado en una casa tan completa.</blockquote><cite>Cristina, febrero de 2025</cite><div class="cita-fotos"><button type="button" class="cita-foto" aria-label="Ver foto: La mesa del comedor acristalado puesta para el grupo"><img src="img/opinion-cristina-1.jpg" alt="La mesa del comedor acristalado puesta para el grupo" width="1200" height="900" loading="lazy"></button><button type="button" class="cita-foto" aria-label="Ver foto: La chimenea encendida en el salón"><img src="img/opinion-cristina-2.jpg" alt="La chimenea encendida en el salón" width="675" height="900" loading="lazy"></button></div></li>
+      </ul>
+      <div class="citas-pie">
+        <div class="citas-enlaces"><a class="enlace-booking" href="opiniones.html">Ver todas las opiniones <span class="flecha">→</span></a><a class="enlace-booking" href="https://www.booking.com/hotel/es/la-finca-de-aurora.es.html#tab-reviews" target="_blank" rel="noopener">Verlas en Booking <span class="flecha">→</span></a></div>
+        <div class="flechas">
+          <button type="button" class="caja" data-mover="-1" aria-label="Opiniones anteriores">←</button>
+          <button type="button" class="caja" data-mover="1" aria-label="Opiniones siguientes">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservar -->
+  <section class="reservar" id="reservar">
+    <div class="reservar-texto">
+      <h2 class="grande seccion-titulo" data-letras>Reservar</h2>
+      <p class="leer" data-aparece>Escríbenos con las fechas y el número de personas y te respondemos con la disponibilidad. También puedes reservarla directamente en Booking.</p>
+      <div class="botones" data-aparece style="--i:1">
+        <a class="caja llena" href="mailto:lafincadeaurora@gmail.com?subject=Disponibilidad%20en%20La%20Finca%20de%20Aurora">Escribirnos <span class="flecha">→</span></a>
+        <a class="caja" href="https://www.booking.com/hotel/es/la-finca-de-aurora.es.html" target="_blank" rel="noopener">Reservar en Booking <span class="flecha">→</span></a>
+      </div>
+    </div>
+    <ul class="normas">
+      <li><span>Entrada</span><span>15:00 a 23:30</span></li>
+      <li><span>Salida</span><span>Hasta las 12:00</span></li>
+      <li><span>Fianza</span><span>200&nbsp;€ en efectivo</span></li>
+      <li><span>Mascotas</span><span>Bienvenidas</span></li>
+      <li><span>Bebés</span><span>Cuna incluida</span></li>
+      <li><span>Tabaco</span><span>No se fuma dentro</span></li>
+    </ul>
+  </section>
+</main>
+
+<dialog class="lupa" aria-label="Foto ampliada">
+  <img src="" alt="">
+  <span class="lupa-cuenta"></span>
+  <button type="button" class="caja lupa-cerrar">Cerrar</button>
+  <button type="button" class="caja lupa-ant" aria-label="Foto anterior">←</button>
+  <button type="button" class="caja lupa-sig" aria-label="Foto siguiente">→</button>
+</dialog>
+
+<footer class="pie">
+  <div class="pie-cols">
+    <div>
+      <p class="marca">La Finca de Aurora</p>
+      <p class="gris">Casa rural para grupos y familias<br>en la Sierra de Guadarrama</p>
+    </div>
+    <div>
+      <p>Calle Tejera, 40410 San Rafael<br>Segovia</p>
+      <p style="margin-top:14px"><a class="enlace-azul" href="mailto:lafincadeaurora@gmail.com">lafincadeaurora@gmail.com</a></p>
+    </div>
+    <nav aria-label="Pie">
+      <a class="subrayado" href="index.html">Inicio</a>
+      <a class="subrayado" href="espacios.html">Espacios</a>
+      <a class="subrayado" href="opiniones.html">Opiniones</a>
+      <a class="subrayado" href="#reservar">Reservar</a>
+    </nav>
+    <div class="redes">
+      <a href="https://www.instagram.com/lafincadeaurora/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.booking.com/hotel/es/la-finca-de-aurora.es.html" target="_blank" rel="noopener">Booking</a>
+    </div>
+  </div>
+  <div class="pie-gigante" aria-hidden="true">
+    <span class="logo-dibujo"></span>
+  </div>
+  <div class="pie-legal"><span>Licencia VUT40/635</span><span>© La Finca de Aurora</span></div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // fotos de las opiniones: se abren en grande
+  var lupa = document.querySelector('.lupa');
+  if (lupa) {
+    var lupaImg = lupa.querySelector('img'), lupaCuenta = lupa.querySelector('.lupa-cuenta'), lupaFotos = [], lupaI = 0, lupaVuelta = null;
+    var verLupa = function (i) {
+      lupaI = (i + lupaFotos.length) % lupaFotos.length;
+      var img = lupaFotos[lupaI].querySelector('img');
+      lupaImg.src = img.src; lupaImg.alt = img.alt;
+      lupaCuenta.textContent = (lupaI + 1) + ' / ' + lupaFotos.length;
+      lupa.querySelector('.lupa-ant').hidden = lupa.querySelector('.lupa-sig').hidden = lupaFotos.length < 2;
+    };
+    lupa.querySelector('.lupa-cerrar').addEventListener('click', function () { lupa.close(); });
+    lupa.querySelector('.lupa-ant').addEventListener('click', function () { verLupa(lupaI - 1); });
+    lupa.querySelector('.lupa-sig').addEventListener('click', function () { verLupa(lupaI + 1); });
+    lupa.addEventListener('click', function (e) { if (e.target === lupa) lupa.close(); });
+    lupa.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') verLupa(lupaI - 1); if (e.key === 'ArrowRight') verLupa(lupaI + 1); });
+    lupa.addEventListener('close', function () { if (lupaVuelta) lupaVuelta.focus({ preventScroll: true }); });
+    document.querySelectorAll('.cita-fotos').forEach(function (g) {
+      var fotos = Array.prototype.slice.call(g.querySelectorAll('.cita-foto'));
+      fotos.forEach(function (b, i) {
+        b.addEventListener('click', function () {
+          var pista = b.closest('.carrusel-pista');
+          if (pista && pista.dataset.arrastrado) return;
+          lupaFotos = fotos; lupaVuelta = b; verLupa(i); lupa.showModal();
+        });
+      });
+    });
+  }
+  // visores con flechas (biblioteca de fotos y opiniones), con arrastre de ratón
+  document.querySelectorAll('[data-carrusel]').forEach(function (c) {
+    var pista = c.querySelector('.carrusel-pista');
+    var ant = c.querySelector('[data-mover="-1"]'), sig = c.querySelector('[data-mover="1"]');
+    function puntos() { var f = pista.children, o = f[0].offsetLeft, r = []; for (var i = 0; i < f.length; i++) r.push(f[i].offsetLeft - o); return r; }
+    function ir(x) { pista.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); }
+    function estado() { ant.disabled = pista.scrollLeft <= 2; sig.disabled = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 2; }
+    [ant, sig].forEach(function (b) {
+      b.addEventListener('click', function () {
+        var pt = puntos(), x = pista.scrollLeft, d = Number(b.dataset.mover), destino = d > 0 ? pista.scrollWidth : 0;
+        if (d > 0) { for (var i = 0; i < pt.length; i++) if (pt[i] > x + 4) { destino = pt[i]; break; } }
+        else { for (var j = pt.length - 1; j >= 0; j--) if (pt[j] < x - 4) { destino = pt[j]; break; } }
+        ir(destino);
+      });
+    });
+    var x0 = 0, s0 = 0, abajo = false, movido = false;
+    pista.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; abajo = true; movido = false; x0 = e.clientX; s0 = pista.scrollLeft; });
+    pista.addEventListener('pointermove', function (e) {
+      if (!abajo) return;
+      if (!movido && Math.abs(e.clientX - x0) > 6) { movido = true; pista.classList.add('arrastra'); pista.setPointerCapture(e.pointerId); }
+      if (movido) pista.scrollLeft = s0 - (e.clientX - x0);
+    });
+    function soltar() {
+      if (!abajo) return; abajo = false; if (!movido) return;
+      var pt = puntos(), x = pista.scrollLeft, destino = pt[0];
+      pt.forEach(function (q) { if (Math.abs(q - x) < Math.abs(destino - x)) destino = q; });
+      pista.classList.remove('arrastra'); ir(destino);
+      pista.dataset.arrastrado = '1'; setTimeout(function () { pista.dataset.arrastrado = ''; }, 50);
+    }
+    pista.addEventListener('pointerup', soltar);
+    pista.addEventListener('lostpointercapture', soltar);
+    pista.addEventListener('pointercancel', soltar);
+    pista.addEventListener('scroll', estado, { passive: true }); estado();
+  });
+  var cab = document.getElementById('cabecera');
+  var portada = document.querySelector('.portada');
+
+  // Letras sueltas para el efecto de enfoque
+  document.querySelectorAll('[data-letras]').forEach(function (el) {
+    var n = 0;
+    (function partir(nodo) {
+      Array.prototype.slice.call(nodo.childNodes).forEach(function (h) {
+        if (h.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          h.textContent.split('').forEach(function (c) {
+            if (c === ' ') { frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span'); s.className = 'l'; s.style.setProperty('--n', n++); s.textContent = c; frag.appendChild(s);
+          });
+          nodo.replaceChild(frag, h);
+        } else if (h.nodeType === 1 && h.tagName !== 'BR') partir(h);
+      });
+    })(el);
+  });
+
+  // la portada se enfoca nada más cargar
+  setTimeout(function () { document.querySelectorAll('#titulo [data-letras], #lema-portada').forEach(function (el) { el.classList.add('visto'); }); }, reduce ? 0 : 450);
+
+  // ---------- Escena: las fotos se apartan y aparece la descripción ----------
+  var escena = document.getElementById('la-finca');
+  var p1 = document.getElementById('panel-1'), p2 = document.getElementById('panel-2');
+  var titulo = document.getElementById('titulo');
+  function fin() { return document.getElementById('historia').offsetTop; }
+  var partes = [cab.querySelector('.nav'), cab.querySelector('.logo-dibujo'), cab.querySelector('.derecha')];
+  // ¿hay una foto o un vídeo justo en ese punto? (también fotos de visores y galerías)
+  function hayFoto(el, x, y) {
+    if (el.closest('[data-foto]')) return true;
+    if (el.tagName === 'IMG' || el.tagName === 'VIDEO') return true;
+    var cont = el.closest('figure, .foto-grande, .mini, .visor-pista, .biblio-pista, .cita-fotos');
+    if (!cont) return false;
+    var medios = cont.querySelectorAll('img, video');
+    for (var m = 0; m < medios.length; m++) {
+      var r = medios[m].getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return true;
+    }
+    return false;
+  }
+  function pintarEscena() {
+    // texto oscuro sobre fondo blanco; cada parte de la barra se pone blanca si tiene una foto debajo
+    cab.classList.toggle('clara', window.scrollY > escena.offsetHeight - 70);
+    partes.forEach(function (el) {
+      // blanco solo si hay foto debajo de toda la pieza (izquierda, centro y derecha)
+      var r = el.getBoundingClientRect(), y = r.top + r.height / 2;
+      var foto = [r.left + 2, r.left + r.width / 2, r.right - 2].every(function (x) {
+        var debajo = document.elementsFromPoint(x, y);
+        for (var i = 0; i < debajo.length; i++) {
+          if (cab.contains(debajo[i])) continue;
+          return hayFoto(debajo[i], x, y);
+        }
+        return false;
+      });
+      el.classList.toggle('blanco', foto);
+    });
+  }
+
+  var paralajes = document.querySelectorAll('[data-paralaje]');
+
+  function pintar() {
+    var y = window.scrollY, vh = window.innerHeight;
+    pintarEscena();
+    if (reduce) return;
+  }
+  var pend = false;
+  window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; pintar(); }); } }, { passive: true });
+  window.addEventListener('resize', pintar);
+  pintar();
+
+  // Menú en móvil
+  function menuMovil(abrir) {
+    cab.classList.toggle('abierta', abrir);
+    var b = document.getElementById('menu-movil');
+    b.setAttribute('aria-expanded', abrir);
+    b.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    document.documentElement.style.overflow = abrir ? 'hidden' : '';
+  }
+  document.querySelectorAll('.menu-panel a').forEach(function (a) { a.addEventListener('click', function () { menuMovil(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cab.classList.contains('abierta')) { menuMovil(false); document.getElementById('menu-movil').focus(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 860 && cab.classList.contains('abierta')) menuMovil(false); });
+  var bm = document.getElementById('menu-movil');
+  bm.addEventListener('click', function () {
+    menuMovil(!cab.classList.contains('abierta'));
+  });
+  document.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { menuMovil(false); }); });
+
+  // Enlaces internos suaves, descontando la cabecera
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      var d = id === '#' ? document.body : document.querySelector(id);
+      if (!d) return;
+      e.preventDefault();
+      var top = id === '#' ? 0 : id === '#la-finca' ? fin() : d.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+})();
+
+  // ---------- la barra desaparece si se solapa con texto ----------
+  (function () {
+    var barra = document.getElementById('cabecera');
+    if (!barra) return;
+    var piezas = [barra.querySelector('.logo-sombra'), barra.querySelector('.derecha')].filter(Boolean);
+    var selTexto = 'main h1, main h2, main h3, main p, main blockquote, main cite, main li, main figcaption, main a, main label, main select, main button, main .cuantas, .pie p, .pie a, .pie span';
+    function choca() {
+      if (barra.classList.contains('abierta') || barra.contains(document.activeElement)) return false;
+      var cajas = piezas.map(function (p) { return p.getBoundingClientRect(); });
+      var abajo = Math.max.apply(null, cajas.map(function (c) { return c.bottom; })) + 6;
+      var textos = document.querySelectorAll(selTexto);
+      for (var i = 0; i < textos.length; i++) {
+        var el = textos[i], r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > abajo || !r.width) continue;
+        // se miran las líneas de texto reales, no la caja entera
+        var rango = document.createRange(); rango.selectNodeContents(el);
+        var lineas = rango.getClientRects();
+        for (var j = 0; j < lineas.length; j++) {
+          var l = lineas[j];
+          if (!l.width || l.bottom < 0 || l.top > abajo) continue;
+          for (var k = 0; k < cajas.length; k++) {
+            var c = cajas[k];
+            if (l.left < c.right + 6 && l.right > c.left - 6 && l.top < c.bottom + 6 && l.bottom > c.top - 6) return true;
+          }
+        }
+      }
+      // también se aparta sobre las fotos de la biblioteca de la portada
+      var fotos = document.querySelectorAll('.biblio-pista img');
+      for (var m = 0; m < fotos.length; m++) {
+        var f = fotos[m].getBoundingClientRect();
+        if (!f.width || f.bottom < 0 || f.top > abajo) continue;
+        for (var n = 0; n < cajas.length; n++) {
+          var q = cajas[n];
+          if (f.left < q.right && f.right > q.left && f.top < q.bottom && f.bottom > q.top) return true;
+        }
+      }
+      return false;
+    }
+    var pendiente = false;
+    function mirar() { pendiente = false; barra.classList.toggle('oculta', choca()); }
+    function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(mirar); } }
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    barra.addEventListener('focusin', function () { barra.classList.remove('oculta'); });
+    mirar();
+  })();
+</script>
+</body>
+</html>

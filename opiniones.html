@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opiniones · La Finca de Aurora</title>
+<meta name="description" content="Todas las opiniones de nuestros huéspedes en Booking: 9,8 sobre 10 con 44 comentarios. Filtra por tipo de viaje, época del año o tema.">
+<style>
+  @font-face {
+    font-family: "Inter Tight";
+    src: url("fuentes/InterTight.ttf") format("truetype");
+    font-weight: 100 900; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --tinta: #161616;
+    --gris: #74736e;
+    --blanco: #ffffff;
+    --pizarra: #4f6b71;          /* azul del logo */
+    --linea: rgba(22, 22, 22, .14);
+    --m: clamp(16px, 1.5vw, 26px); /* margen lateral corto, como Ardène */
+    --suave: cubic-bezier(.22, 1, .36, 1);
+    --texto: clamp(17px, 1.45vw, 23px);   /* tamaño de texto de toda la web */
+    --gris-texto: #5b5b57;                /* texto con un toque gris */
+    --curva: cubic-bezier(.76, 0, .24, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--blanco); }
+  body {
+    font-family: "Inter Tight", system-ui, sans-serif; font-weight: 400;
+    color: var(--tinta); background: var(--blanco);
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* textos */
+  .grande { font-weight: 400; letter-spacing: -.045em; line-height: .9; }
+  .seccion-titulo { font-size: clamp(40px, 4.8vw, 76px); }
+  /* tamaño de texto fijo para toda la web */
+  .leer, .historia-texto, .espacio .desc, .citas blockquote { font-size: var(--texto); line-height: 1.3; letter-spacing: -.02em; }
+  .gris { color: var(--gris); }
+  .pequeno { font-size: 14px; line-height: 1.45; letter-spacing: -.005em; }
+  .subrayado { border-bottom: 1px dotted currentColor; padding-bottom: 2px; transition: border-color .3s; }
+  .subrayado:hover { border-bottom-style: solid; }
+
+  /* logo (dibujo de la casa) sin fondo: toma el color del texto */
+  .logo-dibujo {
+    display: block; background-color: currentColor;
+    -webkit-mask: url("img/logo-finca.png") center / contain no-repeat;
+            mask: url("img/logo-finca.png") center / contain no-repeat;
+    aspect-ratio: 456 / 280;
+  }
+
+  /* línea negra suave que divide cada sección */
+  main > section + section, .pie { border-top: 1px solid rgba(22, 22, 22, .22); }
+
+  /* ---------- Cabecera ---------- */
+  .cabecera {
+    position: fixed; inset: 0 0 auto 0; z-index: 30;
+    display: grid; grid-template-columns: auto 1fr; align-items: center;
+    padding: 12px var(--m); color: var(--blanco);
+    transition: background-color .5s ease, color .5s ease, border-color .5s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .cabecera.clara { color: var(--tinta); }
+  /* cada parte de la barra pasa a blanco cuando tiene una foto debajo */
+  .cabecera .nav, .cabecera .derecha { transition: color .35s ease; }
+  .cabecera .blanco, .cabecera .logo-dibujo.blanco { color: var(--blanco) !important; }
+  .cabecera .blanco a, .cabecera .nav.blanco { text-shadow: 0 0 2px rgba(0, 0, 0, .75), 0 1px 5px rgba(0, 0, 0, .6), 0 2px 24px rgba(0, 0, 0, .6); }
+  .cabecera .derecha.blanco .icono svg { filter: drop-shadow(0 0 2px rgba(0, 0, 0, .75)) drop-shadow(0 1px 6px rgba(0, 0, 0, .5)); }
+  .cabecera .derecha.blanco .caja { background: rgba(10, 12, 11, .28); box-shadow: 0 0 18px rgba(0, 0, 0, .3); } /* siempre transparente: solo cambia el color del texto */
+  .nav { display: flex; gap: 28px; font-size: 15px; }
+  .nav a { position: relative; }
+  .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--suave); }
+  .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .cabecera .logo-dibujo { width: 136px; }
+  /* el logo es una máscara: la sombra va en su contenedor */
+  .cabecera .logo-sombra { justify-self: start; display: block; transition: filter .35s ease; }
+  .cabecera .logo-sombra:has(.blanco) { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .9)) drop-shadow(0 0 4px rgba(0, 0, 0, .6)) drop-shadow(0 2px 18px rgba(0, 0, 0, .55)); }
+  .cabecera.clara .logo-dibujo { color: var(--pizarra); }
+  .derecha { justify-self: end; display: flex; align-items: center; gap: 18px; }
+  .derecha .nav { margin-right: clamp(10px, 1.6vw, 26px); }
+  .icono { width: 20px; height: 20px; display: grid; place-items: center; }
+  .icono svg { width: 19px; height: 19px; }
+  .caja {
+    display: inline-flex; align-items: center; gap: 10px; border: 1px solid currentColor;
+    padding: 7px 12px; font-size: 15px; transition: background .3s, color .3s;
+  }
+  .caja:hover { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
+  .cabecera:not(.clara) .caja:hover { background: var(--blanco); color: var(--tinta); border-color: var(--blanco); }
+  .flecha { display: inline-block; transition: transform .4s var(--suave); }
+  a:hover .flecha { transform: translateX(3px); }
+  .menu-movil { display: none; background: none; border: 0; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+
+  /* ---------- Portada ---------- */
+  /* la escena se queda fija mientras las fotos se apartan */
+  .escena { position: relative; height: 100vh; height: 100svh; min-height: 560px; }
+  .pegado { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+  .portada { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
+  .portada .foto { position: relative; overflow: hidden; will-change: transform; }
+  .portada img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); animation: acercar 2.4s var(--curva) .1s forwards; }
+  .portada .foto:first-child img { object-position: 50% 40%; }
+  .portada .foto:last-child img { object-position: 50% 58%; }
+  .portada .foto::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(10, 12, 11, .55), rgba(10, 12, 11, 0) 55%),
+      linear-gradient(to bottom, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 22%);
+  }
+  /* sombra suave donde cambia de foto, sin línea */
+  .portada .foto:first-child::before {
+    content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 120px; z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, rgba(10, 12, 11, 0), rgba(10, 12, 11, .35));
+  }
+  .portada-texto { position: absolute; left: var(--m); bottom: clamp(18px, 3vh, 36px); z-index: 3; color: var(--blanco); width: calc(50% - var(--m)); pointer-events: none; will-change: transform, opacity; }
+
+  /* descripción centrada que aparece detrás de las fotos */
+  .descripcion {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(24px, 4vh, 40px);
+    padding: 0 var(--m); opacity: 0; will-change: opacity, transform;
+  }
+  .descripcion p { max-width: 36ch; text-align: center; font-size: clamp(22px, 2.15vw, 34px); line-height: 1.22; letter-spacing: -.025em; }
+  .descripcion .palabra { will-change: color, filter; }
+  .acciones { display: flex; gap: 32px; opacity: 0; pointer-events: none; }
+  .acciones.visibles { pointer-events: auto; }
+  .acciones a { font-size: 15px; color: var(--pizarra); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  /* frase de la portada: a la derecha, encima de la mesa de ping-pong */
+  .lema-portada { position: absolute; right: var(--m); top: 54%; z-index: 3; color: var(--blanco); text-align: right; pointer-events: none;
+    font-size: clamp(20px, 2vw, 32px); letter-spacing: -.03em; line-height: 1.05; text-shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 2px 22px rgba(0, 0, 0, .55); }
+  /* sombra detrás del título, en la foto de la casita */
+  .portada .foto:first-child::after {
+    background:
+      radial-gradient(ellipse 40% 24% at 12% 6%, rgba(10, 12, 11, .55), rgba(10, 12, 11, 0) 100%), /* detrás del logo */
+      radial-gradient(ellipse 22% 20% at 30% 68%, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 100%), /* zona soleada detrás de la F */
+      radial-gradient(ellipse 75% 45% at 30% 85%, rgba(10, 12, 11, .5), rgba(10, 12, 11, 0) 100%),
+      linear-gradient(to top, rgba(10, 12, 11, .6), rgba(10, 12, 11, 0) 60%),
+      linear-gradient(to bottom, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 22%);
+  }
+  /* sombra suave detrás de la frase, en la foto del ping-pong */
+  .portada .foto:last-child::after {
+    background:
+      radial-gradient(ellipse 55% 30% at 88% 58%, rgba(10, 12, 11, .5), rgba(10, 12, 11, 0) 100%),
+      linear-gradient(to top, rgba(10, 12, 11, .55), rgba(10, 12, 11, 0) 55%),
+      linear-gradient(to bottom, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 22%);
+  }
+  .portada-texto h1 { font-size: clamp(58px, 9.4vw, 172px); text-shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 4px 40px rgba(0, 0, 0, .5); }
+
+  /* letras que se enfocan (Ardène) */
+  #titulo [data-letras] .l, #lema-portada .l { display: inline-block; filter: blur(12px); opacity: .15; transition: filter 1.1s var(--suave), opacity 1.1s var(--suave); transition-delay: calc(var(--n) * 28ms); }
+  #titulo [data-letras].visto .l, #lema-portada.visto .l { filter: blur(0); opacity: 1; }
+
+  /* ---------- La finca (texto | foto con tarjeta) ---------- */
+  .finca { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .finca-texto { display: flex; flex-direction: column; padding: calc(var(--m) * 4) var(--m) var(--m); }
+  .finca-texto .leer { max-width: 36ch; margin-top: clamp(26px, 4vh, 44px); }
+  .finca-pie { margin-top: auto; display: flex; justify-content: space-between; align-items: end; padding-top: 40px; }
+  .finca-pie .logo-dibujo { width: 70px; color: var(--pizarra); margin-bottom: 10px; }
+  .finca-foto { position: relative; overflow: hidden; }
+  .finca-foto > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .tarjeta-anfitriones {
+    position: absolute; left: 12%; bottom: var(--m); width: min(330px, 70%);
+    background: rgba(255, 255, 255, .94); padding: 22px 20px 16px; text-align: center;
+  }
+  .tarjeta-anfitriones .logo-dibujo { width: 120px; margin: 0 auto 14px; color: var(--pizarra); }
+  .tarjeta-anfitriones .nombres { font-size: 24px; letter-spacing: -.03em; margin-bottom: 18px; }
+  .tarjeta-anfitriones .fila { display: flex; justify-content: space-between; font-size: 13px; color: var(--gris); }
+
+  /* ---------- Nuestra historia (texto grande que se lee al bajar) ---------- */
+  .historia {
+    height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .historia-col { display: flex; flex-direction: column; padding: 112px clamp(30px, 4vw, 70px) var(--m) var(--m); }
+  .historia h2 { font-size: clamp(52px, 6.6vw, 116px); white-space: nowrap; }
+  .historia-texto {
+    margin: clamp(24px, 3vw, 40px) 0 0; max-width: 40ch;
+  }
+  /* foto de arriba abajo de la sección y del centro al borde derecho */
+  .historia-foto { position: relative; overflow: hidden; min-height: 100%; }
+  .historia-foto::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(10, 12, 11, .5), rgba(10, 12, 11, 0) 22%); }
+  .historia-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .historia-texto { color: var(--gris-texto); }
+  .hitos { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--m); border-top: 1px solid var(--tinta); padding-top: 20px; }
+  .hitos .anio { display: block; font-size: clamp(30px, 3vw, 48px); letter-spacing: -.045em; line-height: 1; margin-bottom: 18px; }
+  .hitos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 14px; }
+  .hitos p { font-size: 15px; line-height: 1.45; color: var(--gris); max-width: 30ch; }
+
+  /* ---------- La casa en pocas palabras (centrado) ---------- */
+  .resumen { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 34px; padding: clamp(90px, 11vw, 160px) var(--m); }
+  .resumen .leer { max-width: 44ch; color: var(--gris-texto); }
+  .resumen .botones { justify-content: center; }
+
+  /* ---------- Espacios (fotos grandes con título encima) ---------- */
+  .espacios-cabeza { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: clamp(80px, 10vw, 140px) var(--m) clamp(40px, 5vw, 70px); align-items: end; }
+  .espacios-cabeza .leer { max-width: 34ch; justify-self: end; }
+  .espacio { position: relative; height: 92vh; min-height: 520px; overflow: hidden; color: var(--blanco); }
+  .espacio.dentro-margen { margin: var(--m); height: 86vh; }
+  .espacio > img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
+  .espacio::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10, 12, 11, .55), rgba(10, 12, 11, .08) 30%, rgba(10, 12, 11, .05) 55%, rgba(10, 12, 11, .45)); }
+  .espacio .capa { position: absolute; inset: 0; z-index: 2; padding: calc(var(--m) * 2.2) var(--m) var(--m); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; }
+  .espacio .dato { font-size: 15px; line-height: 1.35; opacity: .92; }
+  .espacio .donde { font-size: 15px; opacity: .92; }
+  .espacio h3 { grid-column: 2; align-self: center; font-size: clamp(56px, 7.6vw, 138px); }
+  .espacio .desc { grid-column: 2; max-width: 32ch; }
+  .espacio .pie-izq { grid-column: 1; grid-row: 3; align-self: end; font-size: 14px; opacity: .9; }
+  .ver-mas { display: block; text-align: center; font-size: clamp(20px, 1.8vw, 28px); letter-spacing: -.02em; padding: 26px 0 22px; border-bottom: 1px solid var(--tinta); margin: 0 0 clamp(70px, 9vw, 130px); }
+  .ver-mas:hover .flecha { transform: translateX(4px); }
+
+  /* ---------- Rincones (fotos sueltas con pie) ---------- */
+  .rincones { padding: 0 var(--m) clamp(80px, 10vw, 150px); }
+  .rincones-cabeza { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: clamp(50px, 7vw, 110px); }
+  .sueltas { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--m); row-gap: clamp(40px, 6vw, 90px); align-items: start; }
+  .suelta figcaption { font-size: 14px; margin-top: 10px; }
+  .suelta img { width: 100%; object-fit: cover; will-change: transform; }
+  .s1 { grid-column: 1 / span 2; }            .s1 img { aspect-ratio: 1; }
+  .s2 { grid-column: 8 / span 5; }            .s2 img { aspect-ratio: 4 / 3; }
+  .s3 { grid-column: 3 / span 3; margin-top: -8vw; } .s3 img { aspect-ratio: 4 / 5; }
+  .s4 { grid-column: 7 / span 2; margin-top: 4vw; }  .s4 img { aspect-ratio: 3 / 4; }
+  .s5 { grid-column: 10 / span 3; }           .s5 img { aspect-ratio: 4 / 5; }
+  .s6 { grid-column: 1 / span 4; }            .s6 img { aspect-ratio: 4 / 3; }
+
+  /* ---------- Opiniones ---------- */
+  .opiniones { padding: clamp(70px, 9vw, 130px) var(--m); }
+  .opiniones-cabeza { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: clamp(40px, 5vw, 70px); }
+  .nota { text-align: right; }
+  .nota b { display: block; font-weight: 400; font-size: clamp(40px, 4.8vw, 76px); letter-spacing: -.045em; line-height: .9; }
+  .citas { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(30px, 5vw, 90px); }
+  .citas li { border-top: 1px solid var(--linea); padding: 22px 0 34px; }
+  .citas blockquote { max-width: 40ch; }
+  .citas cite { display: block; margin-top: 14px; font-style: normal; font-size: 14px; color: var(--gris); }
+
+  /* ---------- Reservar ---------- */
+  .reservar { display: grid; grid-template-columns: 1fr 1fr; min-height: 90vh; }
+  .reservar-foto { position: relative; overflow: hidden; }
+  .reservar-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .reservar-texto { display: flex; flex-direction: column; padding: calc(var(--m) * 4) var(--m) var(--m) calc(var(--m) * 2); }
+  .reservar-texto .leer { max-width: 34ch; margin: 26px 0 34px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .botones .caja { font-size: 16px; padding: 12px 16px; }
+  .botones .caja.llena { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
+  .botones .caja.llena:hover { background: var(--pizarra); border-color: var(--pizarra); }
+  .normas { list-style: none; margin-top: auto; padding-top: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
+  .normas li { border-top: 1px solid var(--linea); padding: 12px 0; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
+  .normas li span:first-child { color: var(--gris); }
+
+  /* ---------- Pie ---------- */
+  .pie { padding: clamp(60px, 7vw, 100px) var(--m) var(--m); }
+  .pie-cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; gap: 30px; font-size: 15px; line-height: 1.5; }
+  .pie-cols .marca { font-size: 26px; letter-spacing: -.03em; margin-bottom: 6px; }
+  .pie-cols .enlace-azul { color: var(--pizarra); }
+  .pie-cols nav { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .pie-cols .redes { text-align: right; color: var(--pizarra); display: flex; flex-direction: column; gap: 4px; }
+  .pie-gigante { display: flex; align-items: flex-end; gap: 2.4vw; margin-top: clamp(60px, 9vw, 140px); }
+  .pie-gigante .logo-dibujo { width: 15vw; flex: none; color: var(--pizarra); margin-bottom: 1.2vw; }
+  .pie-gigante span { font-size: 10.4vw; letter-spacing: -.055em; line-height: .78; white-space: nowrap; }
+  .pie-legal { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 30px; font-size: 13px; color: var(--gris); }
+
+  @keyframes acercar { to { transform: scale(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portada img { animation: none; transform: none; }
+    [data-letras] .l { filter: none; opacity: 1; transition: none; }
+    [data-aparece] { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Móvil ---------- */
+  @media (max-width: 860px) {
+    .lema-portada { top: calc(50% + 18px); font-size: 18px; }
+    .nav, .derecha .icono { display: none; }
+    .menu-movil { display: block; }
+    .cabecera { grid-template-columns: auto 1fr; }
+    .cabecera .logo-dibujo { width: 88px; }
+    .derecha { grid-column: 2; }
+    .derecha .caja { display: none; }
+    .cabecera.abierta { background: var(--blanco); color: var(--tinta); }
+    .cabecera.abierta .nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 14px; padding: 20px var(--m) 26px; background: var(--blanco); border-bottom: 1px solid var(--linea); font-size: 22px; }
+    .portada { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+    .portada-texto { width: auto; right: var(--m); }
+    .portada-texto h1 { font-size: clamp(54px, 17vw, 96px); }
+    .finca, .reservar, .espacios-cabeza, .citas { grid-template-columns: 1fr; }
+    .hitos { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .historia { grid-template-columns: 1fr; height: auto; overflow: visible; }
+    .historia-col { padding: 110px var(--m) 40px; }
+    .historia-foto { min-height: 60vh; }
+    .historia h2 { font-size: clamp(48px, 14vw, 80px); }
+    .portada .foto:first-child::before { top: auto; left: 0; width: auto; height: 80px; background: linear-gradient(to bottom, rgba(10, 12, 11, 0), rgba(10, 12, 11, .35)); }
+    .descripcion p { font-size: clamp(19px, 5vw, 24px); }
+    .finca-foto { min-height: 80vh; }
+    .espacios-cabeza .leer { justify-self: start; }
+    .espacio .capa { grid-template-columns: 1fr; }
+    .espacio h3, .espacio .desc { grid-column: 1; }
+    .sueltas { grid-template-columns: 1fr 1fr; }
+    .suelta { grid-column: auto !important; margin-top: 0 !important; }
+    .s2, .s6 { grid-column: 1 / -1 !important; }
+    .rincones-cabeza, .opiniones-cabeza { flex-direction: column; align-items: flex-start; }
+    .nota { text-align: left; }
+    .reservar-foto { min-height: 60vh; order: -1; }
+    .reservar-texto { padding: 50px var(--m) var(--m); }
+    .pie-cols { grid-template-columns: 1fr 1fr; }
+    .pie-cols .redes { text-align: left; }
+  }
+</style>
+<style>
+  /* ---------- Página de espacios ---------- */
+  .pag-cabeza { padding: 150px var(--m) clamp(40px, 5vw, 70px); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+  .pag-cabeza h1 { font-size: clamp(52px, 6.6vw, 116px); white-space: nowrap; } /* igual que «Nuestra historia» */
+  .pag-cabeza .leer { color: var(--gris-texto); max-width: 36ch; justify-self: end; }
+  .indice { display: flex; gap: 28px; flex-wrap: wrap; padding: 0 var(--m) 22px; font-size: 15px; }
+  .indice a { color: var(--gris); }
+  /* línea que separa la cabecera de la página de la primera sección */
+  .indice + section { border-top: 1px solid rgba(22, 22, 22, .22); }
+  .indice a:hover { color: var(--tinta); }
+
+  .capitulo { padding: clamp(80px, 10vw, 140px) var(--m); }
+  .capitulo-cabeza { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(50px, 6vw, 90px); }
+  .capitulo-cabeza .leer { color: var(--gris-texto); max-width: 38ch; justify-self: end; }
+
+  /* estancias: rejilla asimétrica con pie */
+  .estancias { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--m); row-gap: clamp(50px, 6vw, 100px); align-items: start; }
+  .estancia img { width: 100%; object-fit: cover; }
+  .estancia h3 { font-weight: 400; font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -.03em; margin: 16px 0 6px; }
+  .estancia p { font-size: 15px; line-height: 1.45; color: var(--gris); max-width: 36ch; }
+  .e1 { grid-column: 1 / span 7; }  .e1 img { aspect-ratio: 4 / 3; object-position: 50% 68%; }
+  .e2 { grid-column: 9 / span 4; margin-top: 12vw; } .e2 img { aspect-ratio: 4 / 5; }
+  .e3 { grid-column: 2 / span 4; }  .e3 img { aspect-ratio: 4 / 5; }
+  .e4 { grid-column: 7 / span 6; margin-top: 6vw; } .e4 img { aspect-ratio: 5 / 4; object-position: 50% 55%; }
+
+  /* dormitorios: cabecera con tabla de camas + tira de fotos */
+  .dormir-datos { justify-self: end; width: 100%; max-width: 38ch; }
+  .dormir-datos .leer { margin-bottom: 34px; }
+  .tabla { list-style: none; }
+  .tabla li { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--linea); padding: 13px 0; font-size: 15px; }
+  .tabla li span:first-child { color: var(--gris); }
+  .tira { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--m); }
+  .tira figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .tira figcaption { font-size: 14px; margin-top: 10px; }
+
+  /* baños: visor que se arrastra */
+  .visor-pista { display: flex; gap: var(--m); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; outline: none; }
+  .visor-pista::-webkit-scrollbar { display: none; }
+  .visor-pista.arrastra { cursor: grabbing; scroll-snap-type: none; }
+  .visor-pista figure { flex: 0 0 calc((100% - 2.4 * var(--m)) / 3.4); scroll-snap-align: start; }
+  .visor-pista img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+  .visor-flechas { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+  .visor-flechas .caja { background: none; color: var(--tinta); font: inherit; font-size: 18px; line-height: 1; padding: 10px 16px; cursor: pointer; }
+  .visor-flechas .caja:disabled { opacity: .25; pointer-events: none; }
+  .visor-pista figure, .tira img { cursor: zoom-in; }
+  /* portada: una foto grande que abre todas, y los datos clave a la derecha */
+  .portada-fotos { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 110px); padding: 0 var(--m) clamp(60px, 7vw, 110px); }
+  .foto-grande { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #e9e6e0; cursor: zoom-in; overflow: hidden; }
+  .foto-grande img, .foto-grande video { display: block; width: 100%; height: clamp(480px, 78vh, 820px); object-fit: cover; }
+  .ver-todas { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 10px; background: var(--blanco); color: var(--tinta); border-color: var(--blanco); font: inherit; font-size: 15px; line-height: 1; padding: 12px 18px; }
+  .ver-todas svg { width: 13px; height: 13px; fill: currentColor; }
+  .foto-grande:hover .ver-todas { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
+  .claves { list-style: none; display: grid; grid-template-columns: 1fr 1fr; align-content: end; column-gap: var(--m); }
+  .claves li { display: flex; align-items: flex-end; border-top: 1px solid var(--linea); padding: 16px 0 22px; font-size: clamp(16px, 1.15vw, 19px); letter-spacing: -.01em; line-height: 1.2; }
+  .visor-pista.arrastra figure { cursor: grabbing; }
+
+  /* mini visores: varias fotos de cada sitio */
+  .mini { position: relative; }
+  .mini-pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .mini-pista::-webkit-scrollbar { display: none; }
+  .mini-pista.arrastra { scroll-snap-type: none; cursor: grabbing; }
+  .mini-pista img { flex: 0 0 100%; width: 100%; scroll-snap-align: start; object-fit: cover; cursor: zoom-in; user-select: none; -webkit-user-drag: none; }
+  .mini-mandos { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .mini-cuenta, .mini-flecha { background: var(--blanco); color: var(--tinta); font: inherit; font-size: 14px; line-height: 1; padding: 9px 12px; border: 0; }
+  .mini-flecha { cursor: pointer; }
+  .mini-flecha:hover { background: var(--tinta); color: var(--blanco); }
+  .mini-flecha:disabled { opacity: .45; pointer-events: none; }
+
+  /* foto ampliada */
+  .lupa { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; background: rgba(16, 16, 16, .95); color: var(--blanco); }
+  .lupa::backdrop { background: rgba(16, 16, 16, .95); }
+  .lupa img, .lupa video { position: absolute; top: 76px; left: var(--m); width: calc(100% - 2 * var(--m)); height: calc(100% - 152px); object-fit: contain; }
+  .lupa [hidden] { display: none !important; }
+  /* el vídeo ocupa solo su ancho, así los controles quedan debajo de la imagen y no a todo lo ancho */
+  .lupa video { left: 50%; width: auto; max-width: calc(100% - 2 * var(--m)); transform: translateX(-50%); background: #000; outline: none; }
+  .lupa .caja { position: absolute; background: none; color: var(--blanco); font: inherit; font-size: 15px; line-height: 1; padding: 10px 16px; cursor: pointer; }
+  .lupa .caja:hover { background: var(--blanco); color: var(--tinta); border-color: var(--blanco); }
+  .lupa-cerrar { top: 22px; right: var(--m); }
+  .lupa-ant { bottom: 22px; right: calc(var(--m) + 62px); }
+  .lupa-sig { bottom: 22px; right: var(--m); }
+  .lupa-cuenta { position: absolute; bottom: 32px; left: var(--m); font-size: 15px; }
+
+  /* fuera: rejilla de fotos */
+  .fuera { column-count: 3; column-gap: clamp(36px, 4.5vw, 80px); }
+  .fuera .estancia { break-inside: avoid; margin-bottom: clamp(70px, 8vw, 140px); }
+  .fuera .estancia img { height: auto; }
+
+  /* equipamiento */
+  .equipo { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+  .equipo-lista { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(30px, 4vw, 70px); }
+  .equipo-lista li { border-top: 1px solid var(--linea); padding: 16px 0 20px; }
+  .equipo-lista b { display: block; font-weight: 400; font-size: 17px; margin-bottom: 4px; }
+  .equipo-lista span { font-size: 15px; line-height: 1.45; color: var(--gris); }
+
+  @media (max-width: 860px) {
+    .pag-cabeza, .capitulo-cabeza, .equipo { grid-template-columns: 1fr; }
+    .dormir-datos { justify-self: start; }
+    .pag-cabeza h1 { font-size: clamp(48px, 14vw, 80px); }
+    .pag-cabeza .leer, .capitulo-cabeza .leer { justify-self: start; }
+    .estancias { grid-template-columns: 1fr; }
+    .estancia { grid-column: auto !important; margin-top: 0 !important; }
+    .tira { grid-template-columns: 1fr 1fr; }
+    .visor-pista figure { flex-basis: 78%; }
+    .portada-fotos { grid-template-columns: 1fr; }
+    .foto-grande img, .foto-grande video { height: 70vh; }
+    .claves { grid-template-rows: none; }
+    .claves li { padding: 18px 0 24px; }
+    .fuera { column-count: 1; }
+    .equipo-lista { grid-template-columns: 1fr; }
+  }
+  /* ---------- Toques del azul del logo ---------- */
+  .cabecera.clara { color: var(--pizarra); }
+  .cabecera.clara .caja:hover { background: var(--pizarra); color: var(--blanco); border-color: var(--pizarra); }
+  .botones .caja.llena { background: var(--pizarra); border-color: var(--pizarra); }
+  .botones .caja.llena:hover { background: var(--tinta); border-color: var(--tinta); }
+  .ver-mas { color: var(--pizarra); border-bottom-color: var(--pizarra); }
+
+  /* pie: solo el logo, centrado y grande */
+  .pie-gigante { justify-content: center; align-items: center; }
+  .pie-gigante .logo-dibujo { width: clamp(180px, 22vw, 380px); margin-bottom: 0; }
+
+  /* ---------- Página de opiniones ---------- */
+  .op-nota { justify-self: end; text-align: right; }
+  .op-nota b { display: block; font-weight: 400; font-size: clamp(52px, 6.6vw, 116px); letter-spacing: -.045em; line-height: 1; margin-bottom: 12px; }
+  .op-nota > span { display: block; font-size: 15px; color: var(--gris); }
+  .op-nota a { display: inline-block; white-space: nowrap; margin-top: 14px; font-size: 15px; border-bottom: 1px solid var(--tinta); padding-bottom: 3px; }
+  .categorias { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--m); padding: 0 var(--m) clamp(60px, 7vw, 100px); }
+  .categorias li { border-top: 1px solid var(--linea); padding: 14px 0 22px; font-size: 15px; display: grid; grid-template-columns: 1fr auto; row-gap: 10px; }
+  .categorias li span:first-child { color: var(--gris); }
+  .categorias .barra { grid-column: 1 / -1; height: 3px; background: var(--linea); position: relative; }
+  .categorias .barra i { position: absolute; inset: 0 auto 0 0; background: var(--pizarra); }
+
+  .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 22px var(--m); border-top: 1px solid rgba(22, 22, 22, .22); }
+  .filtros select, .tema, .solo-texto { font: inherit; font-size: 15px; color: var(--tinta); background: var(--blanco); border: 1px solid var(--linea); padding: 9px 12px; border-radius: 0; cursor: pointer; }
+  .filtros select { padding-right: 30px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .filtros select:hover, .tema:hover, .solo-texto:hover { border-color: var(--tinta); }
+  .temas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tema[aria-pressed="true"] { background: var(--pizarra); border-color: var(--pizarra); color: var(--blanco); }
+  .solo-texto { display: inline-flex; align-items: center; gap: 8px; }
+  .solo-texto input { accent-color: var(--pizarra); margin: 0; }
+  .cuantas { margin-left: auto; font-size: 15px; color: var(--gris); }
+
+  .lista-op { list-style: none; padding: 0 var(--m) clamp(80px, 10vw, 140px); }
+  .op { display: grid; grid-template-columns: 1fr 3fr; gap: 30px clamp(30px, 5vw, 90px); border-top: 1px solid var(--linea); padding: 28px 0 34px; }
+  .op-quien { font-size: 15px; line-height: 1.5; }
+  .op-quien b { display: block; font-weight: 400; font-size: 17px; margin-bottom: 4px; }
+  .op-quien span { display: block; color: var(--gris); }
+  .op-cuerpo { max-width: 72ch; }
+  .op-arriba { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 12px; }
+  .op-titulo { font-size: clamp(19px, 1.5vw, 24px); letter-spacing: -.02em; }
+  .op-puntos { font-size: clamp(19px, 1.5vw, 24px); letter-spacing: -.02em; flex: none; }
+  .op-texto p { font-size: 16px; line-height: 1.55; color: var(--gris-texto); }
+  .op-texto p + p { margin-top: 10px; }
+  .op-mal { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--gris); }
+  .op-fecha { margin-top: 14px; font-size: 13px; color: var(--gris); }
+  .op .cita-fotos { display: flex; gap: 8px; margin-top: 16px; }
+  .op .cita-foto { padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .op .cita-foto img { display: block; width: 72px; height: 72px; object-fit: cover; }
+  .op .cita-foto:hover img { opacity: .85; }
+  .sin-resultados { padding: 40px 0; font-size: 17px; color: var(--gris); }
+  @media (max-width: 860px) {
+    .op-nota { justify-self: start; text-align: left; }
+    .categorias { grid-template-columns: 1fr 1fr; }
+    .op { grid-template-columns: 1fr; gap: 10px; }
+    .cuantas { margin-left: 0; width: 100%; }
+  }
+  /* la barra se aparta cuando pasa por encima de texto y vuelve al dejarlo atrás */
+  .cabecera { transition: opacity .25s ease, background-color .5s ease, color .5s ease, border-color .5s ease; }
+  .cabecera.oculta { opacity: 0; pointer-events: none; }
+  /* ---------- Menú del móvil ---------- */
+  .menu-panel { display: none; }
+  @media (max-width: 860px) {
+    .derecha { gap: 10px; }
+    .derecha .caja { display: inline-flex; font-size: 14px; padding: 7px 11px; gap: 8px; }
+    .menu-movil { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 40px; height: 40px; padding: 0 9px; margin-right: -9px; }
+    .menu-movil span { display: block; height: 1.5px; background: currentColor; transition: transform .35s var(--suave); }
+    .cabecera.abierta .menu-movil span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .cabecera.abierta .menu-movil span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+    .cabecera.abierta, .cabecera.abierta .derecha { background: transparent; color: var(--tinta) !important; text-shadow: none !important; }
+    .cabecera.abierta .derecha .caja, .cabecera.abierta .derecha a { background: none; box-shadow: none; text-shadow: none !important; }
+    .cabecera.abierta .derecha .icono svg { filter: none !important; }
+    .cabecera.abierta .logo-dibujo { color: var(--pizarra) !important; }
+    .cabecera.abierta .logo-sombra { filter: none !important; }
+    .cabecera.abierta .nav { display: none !important; }
+    .menu-panel { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: -1; background: var(--blanco); color: var(--tinta); padding: 120px var(--m) calc(26px + env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; overflow-y: auto; }
+    .cabecera.abierta .menu-panel { opacity: 1; visibility: visible; }
+    .menu-panel > a { font-size: clamp(34px, 10vw, 46px); letter-spacing: -.045em; line-height: 1.05; padding: 14px 0 12px; border-top: 1px solid var(--linea); }
+    .menu-panel > a:last-of-type { border-bottom: 1px solid var(--linea); }
+    .menu-pie { margin-top: auto; padding-top: 30px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--gris); }
+  }
+  /* ---------- Ajustes de móvil ---------- */
+  @media (max-width: 860px) {
+    .cabecera .derecha.blanco .menu-movil span { box-shadow: 0 0 2px rgba(0, 0, 0, .7), 0 1px 6px rgba(0, 0, 0, .45); }
+    .normas { grid-template-columns: 1fr; }
+    .pie-cols { row-gap: 26px; }
+    .pie-cols > div:first-child { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 860px) {
+    .filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .filtros select { width: 100%; min-width: 0; }
+    .temas { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 4px calc(var(--m) * -1) 0; padding: 0 var(--m); }
+    .temas::-webkit-scrollbar { display: none; }
+    .tema { flex: none; }
+    .solo-texto { justify-self: start; }
+    .cuantas { width: auto; align-self: center; justify-self: end; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera" id="cabecera">
+  <a class="logo-sombra" href="index.html" aria-label="La Finca de Aurora, inicio"><span class="logo-dibujo"></span></a>
+  <div class="derecha">
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="espacios.html">Espacios</a>
+      <a href="opiniones.html">Opiniones</a>
+    </nav>
+    <a class="icono" href="https://www.instagram.com/lafincadeaurora/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="caja" href="index.html#reservar">Reservar <span class="flecha">→</span></a>
+    <button class="menu-movil" type="button" id="menu-movil" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+  <nav class="menu-panel" id="menu-panel" aria-label="Menú">
+    <a href="index.html">Inicio</a>
+    <a href="espacios.html">Espacios</a>
+    <a href="opiniones.html">Opiniones</a>
+    <a href="index.html#reservar">Reservar</a>
+    <div class="menu-pie">
+      <a href="https://www.instagram.com/lafincadeaurora/" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:lafincadeaurora@gmail.com">lafincadeaurora@gmail.com</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="pag-cabeza">
+    <h1 class="grande">Opiniones</h1>
+    <div class="op-nota">
+      <b>9,8</b>
+      <span>Excepcional · 44 comentarios en Booking</span>
+      <a href="https://www.booking.com/hotel/es/la-finca-de-aurora.es.html#tab-reviews" target="_blank" rel="noopener">Verlas en Booking <span class="flecha">→</span></a>
+    </div>
+  </section>
+  <ul class="categorias" aria-label="Puntuación por categorías">
+      <li><span>Personal</span><span>9,8</span><span class="barra"><i style="width:98%"></i></span></li>
+      <li><span>Instalaciones y servicios</span><span>9,5</span><span class="barra"><i style="width:95%"></i></span></li>
+      <li><span>Limpieza</span><span>9,7</span><span class="barra"><i style="width:97%"></i></span></li>
+      <li><span>Confort</span><span>9,9</span><span class="barra"><i style="width:99%"></i></span></li>
+      <li><span>Relación calidad-precio</span><span>9,5</span><span class="barra"><i style="width:95%"></i></span></li>
+      <li><span>Ubicación</span><span>9,9</span><span class="barra"><i style="width:99%"></i></span></li>
+      <li><span>Wifi</span><span>10</span><span class="barra"><i style="width:100%"></i></span></li>
+  </ul>
+
+  <div class="filtros" role="group" aria-label="Filtrar opiniones">
+    <select id="f-tipo" aria-label="Tipo de viaje">
+      <option value="">Todos los viajes</option>
+      <option value="En grupo">En grupo</option>
+      <option value="En familia">En familia</option>
+      <option value="Persona que viaja sola">Viaja sola</option>
+    </select>
+    <select id="f-nota" aria-label="Puntuación">
+      <option value="">Todas las notas</option>
+      <option value="10">10</option>
+      <option value="9">9</option>
+      <option value="8">8</option>
+    </select>
+    <select id="f-epoca" aria-label="Época del año">
+      <option value="">Todo el año</option>
+      <option value="primavera">Primavera</option>
+      <option value="verano">Verano</option>
+      <option value="otono">Otoño</option>
+      <option value="invierno">Invierno</option>
+    </select>
+    <select id="f-orden" aria-label="Ordenar">
+      <option value="relevantes">Más relevantes</option>
+      <option value="recientes">Más recientes</option>
+      <option value="antiguas">Más antiguas</option>
+      <option value="alta">Puntuación más alta</option>
+      <option value="baja">Puntuación más baja</option>
+    </select>
+    <div class="temas" role="group" aria-label="Temas">
+      <button type="button" class="tema" data-tema="cocina" aria-pressed="false">Cocina</button>
+      <button type="button" class="tema" data-tema="piscina" aria-pressed="false">Piscina</button>
+      <button type="button" class="tema" data-tema="jardin" aria-pressed="false">Jardín</button>
+      <button type="button" class="tema" data-tema="ninos" aria-pressed="false">Niños</button>
+      <button type="button" class="tema" data-tema="limpieza" aria-pressed="false">Limpieza</button>
+      <button type="button" class="tema" data-tema="barbacoa" aria-pressed="false">Barbacoa</button>
+      <button type="button" class="tema" data-tema="anfitriones" aria-pressed="false">Anfitriones</button>
+      <button type="button" class="tema" data-tema="invierno" aria-pressed="false">Invierno</button>
+    </div>
+    <label class="solo-texto"><input type="checkbox" id="f-texto"> Con comentario</label>
+    <span class="cuantas" id="cuantas" aria-live="polite"></span>
+  </div>
+
+  <ul class="lista-op" id="lista-op"></ul>
+</main>
+
+<footer class="pie">
+  <div class="pie-cols">
+    <div>
+      <p class="marca">La Finca de Aurora</p>
+      <p class="gris">Casa rural para grupos y familias<br>en la Sierra de Guadarrama</p>
+    </div>
+    <div>
+      <p>Calle Tejera, 40410 San Rafael<br>Segovia</p>
+      <p style="margin-top:14px"><a class="enlace-azul" href="mailto:lafincadeaurora@gmail.com">lafincadeaurora@gmail.com</a></p>
+    </div>
+    <nav aria-label="Pie">
+      <a class="subrayado" href="index.html">Inicio</a>
+      <a class="subrayado" href="espacios.html">Espacios</a>
+      <a class="subrayado" href="opiniones.html">Opiniones</a>
+      <a class="subrayado" href="index.html#reservar">Reservar</a>
+    </nav>
+    <div class="redes">
+      <a href="https://www.instagram.com/lafincadeaurora/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.booking.com/hotel/es/la-finca-de-aurora.es.html" target="_blank" rel="noopener">Booking</a>
+    </div>
+  </div>
+  <div class="pie-gigante" aria-hidden="true">
+    <span class="logo-dibujo"></span>
+  </div>
+  <div class="pie-legal"><span>Licencia VUT40/635</span><span>© La Finca de Aurora</span></div>
+</footer>
+
+<dialog class="lupa" aria-label="Foto ampliada">
+  <img src="" alt="">
+  <video class="lupa-video" controls playsinline loop muted hidden></video>
+  <span class="lupa-cuenta"></span>
+  <button type="button" class="caja lupa-cerrar">Cerrar</button>
+  <button type="button" class="caja lupa-ant" aria-label="Foto anterior">←</button>
+  <button type="button" class="caja lupa-sig" aria-label="Foto siguiente">→</button>
+</dialog>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cab = document.getElementById('cabecera');
+  cab.classList.add('clara');
+  var partes = [cab.querySelector('.nav'), cab.querySelector('.logo-dibujo'), cab.querySelector('.derecha')];
+  // cada parte de la barra se pone blanca si tiene una foto debajo
+  // ¿hay una foto o un vídeo justo en ese punto? (también fotos de visores y galerías)
+  function hayFoto(el, x, y) {
+    if (el.closest('[data-foto]')) return true;
+    if (el.tagName === 'IMG' || el.tagName === 'VIDEO') return true;
+    var cont = el.closest('figure, .foto-grande, .mini, .visor-pista, .biblio-pista, .cita-fotos');
+    if (!cont) return false;
+    var medios = cont.querySelectorAll('img, video');
+    for (var m = 0; m < medios.length; m++) {
+      var r = medios[m].getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return true;
+    }
+    return false;
+  }
+  function pintar() {
+    partes.forEach(function (el) {
+      var r = el.getBoundingClientRect(), y = r.top + r.height / 2;
+      var foto = [r.left + 2, r.left + r.width / 2, r.right - 2].every(function (x) {
+        var debajo = document.elementsFromPoint(x, y);
+        for (var i = 0; i < debajo.length; i++) {
+          if (cab.contains(debajo[i])) continue;
+          return hayFoto(debajo[i], x, y);
+        }
+        return false;
+      });
+      el.classList.toggle('blanco', foto);
+    });
+  }
+  // foto ampliada
+  var lupa = document.querySelector('.lupa'), lupaImg = lupa.querySelector('img'), lupaVid = lupa.querySelector('video'), lupaCuenta = lupa.querySelector('.lupa-cuenta');
+  var lupaFotos = [], lupaI = 0;
+  function verLupa(i) {
+    lupaI = (i + lupaFotos.length) % lupaFotos.length;
+    var el = lupaFotos[lupaI], img = el.tagName === 'IMG' ? el : el.querySelector('img'), vid = el.tagName === 'IMG' ? null : el.querySelector('video');
+    if (vid) {
+      lupaImg.hidden = true; lupaVid.hidden = false;
+      if (lupaVid.getAttribute('src') !== vid.getAttribute('src')) { lupaVid.src = vid.getAttribute('src'); lupaVid.poster = vid.getAttribute('poster'); }
+      lupaVid.setAttribute('aria-label', vid.getAttribute('aria-label'));
+      var pv = lupaVid.play(); if (pv && pv.catch) pv.catch(function () {});
+    } else {
+      lupaVid.pause(); lupaVid.hidden = true; lupaImg.hidden = false;
+      lupaImg.src = img.src; lupaImg.alt = img.alt;
+    }
+    lupaCuenta.textContent = (lupaI + 1) + ' / ' + lupaFotos.length;
+  }
+  var lupaVuelta = null;
+  function abrirLupa(fotos, i, vuelta) { lupaFotos = fotos; lupaVuelta = vuelta || null; verLupa(i); lupa.showModal(); }
+  lupa.querySelector('.lupa-cerrar').addEventListener('click', function () { lupa.close(); });
+  lupa.querySelector('.lupa-ant').addEventListener('click', function () { verLupa(lupaI - 1); });
+  lupa.querySelector('.lupa-sig').addEventListener('click', function () { verLupa(lupaI + 1); });
+  lupa.addEventListener('click', function (e) { if (e.target === lupa) lupa.close(); });
+  lupa.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') verLupa(lupaI - 1);
+    if (e.key === 'ArrowRight') verLupa(lupaI + 1);
+  });
+  lupa.addEventListener('close', function () {
+    lupaVid.pause();
+    var f = lupaVuelta || lupaFotos[lupaI];
+    if (f) f.focus({ preventScroll: true });
+  });
+  // vídeo del dron: arranca solo, sin sonido; no se mueve si el sistema pide menos movimiento
+  var dron = document.querySelector('.dron');
+  if (dron && !reduce) { var p = dron.play(); if (p && p.catch) p.catch(function () {}); }
+  var grande = document.querySelector('.foto-grande');
+  if (grande) {
+    var todas = Array.prototype.slice.call(document.querySelectorAll('.galeria-lista figure'));
+    // el vídeo abre el vídeo en grande; el botón abre la primera foto
+    grande.addEventListener('click', function (e) { abrirLupa(todas, e.target.closest('.ver-todas') ? 1 : 0, grande); });
+  }
+
+  var pend = false;
+  window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; pintar(); }); } }, { passive: true });
+  window.addEventListener('resize', pintar);
+  pintar();
+  function menuMovil(abrir) {
+    cab.classList.toggle('abierta', abrir);
+    var b = document.getElementById('menu-movil');
+    b.setAttribute('aria-expanded', abrir);
+    b.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    document.documentElement.style.overflow = abrir ? 'hidden' : '';
+  }
+  document.querySelectorAll('.menu-panel a').forEach(function (a) { a.addEventListener('click', function () { menuMovil(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cab.classList.contains('abierta')) { menuMovil(false); document.getElementById('menu-movil').focus(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 860 && cab.classList.contains('abierta')) menuMovil(false); });
+  var bm = document.getElementById('menu-movil');
+  bm.addEventListener('click', function () {
+    menuMovil(!cab.classList.contains('abierta'));
+  });
+  document.querySelectorAll('.indice a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var d = document.querySelector(a.getAttribute('href')); if (!d) return;
+      e.preventDefault();
+      window.scrollTo({ top: d.getBoundingClientRect().top + window.scrollY - 90, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+  // visor de fotos: flechas y arrastre con el ratón (en móvil se desliza con el dedo)
+  document.querySelectorAll('.visor').forEach(function (v) {
+    var pista = v.querySelector('.visor-pista');
+    var ant = v.querySelector('[data-visor="-1"]'), sig = v.querySelector('[data-visor="1"]');
+    function puntos() { var f = pista.children, o = f[0].offsetLeft, r = []; for (var i = 0; i < f.length; i++) r.push(f[i].offsetLeft - o); return r; }
+    function ir(x) { pista.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); }
+    function estado() {
+      ant.disabled = pista.scrollLeft <= 2;
+      sig.disabled = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 2;
+    }
+    [ant, sig].forEach(function (b) {
+      b.addEventListener('click', function () {
+        var pt = puntos(), x = pista.scrollLeft, d = Number(b.dataset.visor), destino = d > 0 ? pista.scrollWidth : 0;
+        if (d > 0) { for (var i = 0; i < pt.length; i++) if (pt[i] > x + 4) { destino = pt[i]; break; } }
+        else { for (var j = pt.length - 1; j >= 0; j--) if (pt[j] < x - 4) { destino = pt[j]; break; } }
+        ir(destino);
+      });
+    });
+    var x0 = 0, s0 = 0, abajo = false, movido = false;
+    pista.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      abajo = true; movido = false; x0 = e.clientX; s0 = pista.scrollLeft;
+    });
+    pista.addEventListener('pointermove', function (e) {
+      if (!abajo) return;
+      if (!movido && Math.abs(e.clientX - x0) > 6) {
+        movido = true; pista.classList.add('arrastra'); pista.setPointerCapture(e.pointerId);
+      }
+      if (movido) pista.scrollLeft = s0 - (e.clientX - x0);
+    });
+    function soltar() {
+      if (!abajo) return; abajo = false;
+      if (!movido) return;
+      var pt = puntos(), x = pista.scrollLeft, destino = pt[0];
+      pt.forEach(function (q) { if (Math.abs(q - x) < Math.abs(destino - x)) destino = q; });
+      pista.classList.remove('arrastra');
+      ir(destino);
+    }
+    // pulsar una foto la abre en grande (si no se ha arrastrado)
+    var figs = Array.prototype.slice.call(pista.querySelectorAll('figure'));
+    figs.forEach(function (f, i) {
+      f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ver en grande: ' + f.querySelector('img').alt);
+      f.addEventListener('click', function () { if (movido) { movido = false; return; } abrirLupa(figs, i); });
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirLupa(figs, i); } });
+    });
+    pista.addEventListener('pointerup', soltar);
+    pista.addEventListener('lostpointercapture', soltar);
+    pista.addEventListener('pointercancel', soltar);
+    pista.addEventListener('scroll', estado, { passive: true });
+    window.addEventListener('resize', estado);
+    estado();
+  });
+  // dormitorios y fuera: pulsar una foto la abre en grande
+  // mini visores: flechas, arrastre con el ratón y foto en grande
+  document.querySelectorAll('.mini').forEach(function (m) {
+    var pista = m.querySelector('.mini-pista'), fotos = Array.prototype.slice.call(pista.querySelectorAll('img'));
+    var fig = m.closest('figure'), cuenta = m.querySelector('.mini-cuenta'), flechas = m.querySelectorAll('.mini-flecha');
+    // en Fuera, todas las fotos de un sitio con la forma de la primera
+    if (fotos.length > 1 && m.closest('.fuera')) {
+      var r = fotos[0].getAttribute('width') + ' / ' + fotos[0].getAttribute('height');
+      fotos.forEach(function (f) { f.style.aspectRatio = r; });
+    }
+    function actual() { return Math.round(pista.scrollLeft / pista.clientWidth) || 0; }
+    function ir(i) { i = Math.max(0, Math.min(fotos.length - 1, i)); pista.scrollTo({ left: i * pista.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); }
+    function estado() {
+      if (!cuenta) return; var i = actual();
+      cuenta.textContent = (i + 1) + ' / ' + fotos.length;
+      flechas[0].disabled = i === 0; flechas[1].disabled = i === fotos.length - 1;
+    }
+    flechas.forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); ir(actual() + Number(b.dataset.mini)); }); });
+    pista.addEventListener('scroll', estado, { passive: true }); estado();
+    var x0 = 0, s0 = 0, abajo = false, movido = false;
+    pista.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || fotos.length < 2) return;
+      abajo = true; movido = false; x0 = e.clientX; s0 = pista.scrollLeft;
+    });
+    pista.addEventListener('pointermove', function (e) {
+      if (!abajo) return;
+      if (!movido && Math.abs(e.clientX - x0) > 6) { movido = true; pista.classList.add('arrastra'); pista.setPointerCapture(e.pointerId); }
+      if (movido) pista.scrollLeft = s0 - (e.clientX - x0);
+    });
+    function soltar() {
+      if (!abajo) return; abajo = false;
+      if (!movido) return;
+      pista.classList.remove('arrastra'); ir(actual());
+    }
+    pista.addEventListener('pointerup', soltar);
+    pista.addEventListener('lostpointercapture', soltar);
+    pista.addEventListener('pointercancel', soltar);
+    fotos.forEach(function (f, i) {
+      f.addEventListener('click', function () { if (movido) { movido = false; return; } abrirLupa(fotos, i, fig); });
+    });
+    fig.tabIndex = 0; fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Ver en grande: ' + fotos[0].alt);
+    fig.addEventListener('keydown', function (e) {
+      if (e.target !== fig) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirLupa(fotos, actual(), fig); }
+    });
+  });
+  document.querySelectorAll('.tira').forEach(function (t) {
+    var figs = Array.prototype.slice.call(t.querySelectorAll('figure'));
+    figs.forEach(function (f, i) {
+      f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ver en grande: ' + f.querySelector('img').alt);
+      f.addEventListener('click', function (e) { if (e.target.tagName === 'IMG') abrirLupa(figs, i); });
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirLupa(figs, i); } });
+    });
+  });
+
+  // ---------- opiniones: lista y filtros ----------
+  var OPINIONES = [{"nombre": "Isabel", "pais": "Alemania", "noches": "2 noches", "estancia": "noviembre de 2026", "mes": 11, "tipo": "En familia", "fecha": 20261124, "titulo": "Excepcional", "nota": "10", "bien": "Una finca perfecta para una escapada familiar\n\nFuimos un grupo grande de familia, con edades muy distintas: 8 adultos y 3 niños, entre ellos un bebé de pocas semanas. La estancia ha sido estupenda tanto para los adultos como para los más pequeños.\n\nLa comunicación con los anfitriones fue fenomenal en todo momento, y la entrada y la salida resultaron facilísimas. Nos facilitaron una cuna que estaba en muy buen estado, un detalle que se agradece muchísimo con un bebé. La casa estaba muy calentita por dentro, algo que se valora mucho en esta época del año. Y el jardín es espectacular: ideal para que los niños jugaran y para que los adultos descansáramos.\n\nHemos quedado muy contentos y la recomendamos completamente, sobre todo para grupos familiares. ¡Volveremos encantados!", "mal": "", "fotos": []}, {"nombre": "Laura", "pais": "España", "noches": "2 noches", "estancia": "octubre de 2026", "mes": 10, "tipo": "Persona que viaja sola", "fecha": 20261007, "titulo": "Hemos estado de lujo", "nota": "10", "bien": "La verdad es que todo, hemos estado super a gusto. La casa es super amplia, acogedora y decorada con mucho gusto , lo que hace que te sientas como en casa. Estaba todo impecable. La cocina genial equipada , no nos ha faltado de nada e incluso hemos agradecido algún detalle que ya había como aceite. Las camas super cómodas, hemos dormido como bebes y sin un ruido. El jardín da mucho juego, tienen balones, portería , columpios, piscina, barbacoa techada ... Hemos disfrutado mucho del fin de semana , super recomendable si quieres desconexión , disfrutar al aire libre", "mal": "Nada, en nuestro caso hemos tenido un fin de semana de 10. Simplemente por añadir un punto de mejora, el desague de la cocina no traga muy bien y tiende a atascarse pero", "fotos": []}, {"nombre": "Fiat", "pais": "España", "noches": "4 noches", "estancia": "julio de 2026", "mes": 7, "tipo": "Persona que viaja sola", "fecha": 20260730, "titulo": "Fantásticos días en familia.", "nota": "10", "bien": "Privacidad. Instalaciones cómodas. Amplitud. Repetiremos. Anfitriones muy atentos antes y durante la estancia.", "mal": "", "fotos": []}, {"nombre": "Marta", "pais": "España", "noches": "2 noches", "estancia": "junio de 2026", "mes": 6, "tipo": "Persona que viaja sola", "fecha": 20260701, "titulo": "Excepcional", "nota": "10", "bien": "El interior parece recién reformado, es bonito, limpio y tienen todo lo necesario.\nEl exterior es súper amplio y también tiene de todo, muy cómodo.\nEl personal súper atento y disponible.", "mal": "Nada", "fotos": []}, {"nombre": "Alexandra", "pais": "España", "noches": "2 noches", "estancia": "junio de 2026", "mes": 6, "tipo": "Persona que viaja sola", "fecha": 20260614, "titulo": "Fantástico", "nota": "9,0", "bien": "La casa está muy completa, perfectamente equipada y limpia. El dueño muy atento y amable", "mal": "La piscina necesita un poquito de mantenimiento", "fotos": []}, {"nombre": "Erikavirues", "pais": "España", "noches": "2 noches", "estancia": "mayo de 2026", "mes": 5, "tipo": "Persona que viaja sola", "fecha": 20260525, "titulo": "Finde en Familia", "nota": "9,0", "bien": "El trato recibido por el anfitrión, una maravilla desde el primer contacto, la amplitud de la casa para ir una familia grande como la que fuimos y estar agusto y disfrutar sin estar apretados, la piscina y lo bien equipada que está la casa, no le falta detalle.", "mal": "", "fotos": []}, {"nombre": "Alvaro", "pais": "España", "noches": "2 noches", "estancia": "abril de 2026", "mes": 4, "tipo": "En familia", "fecha": 20260419, "titulo": "Perfect", "nota": "10", "bien": "Espectacular, el trato, la limpieza, y por supuesto! La casa!", "mal": "", "fotos": []}, {"nombre": "Rosario", "pais": "España", "noches": "2 noches", "estancia": "marzo de 2026", "mes": 3, "tipo": "En grupo", "fecha": 20260316, "titulo": "Todo increíble", "nota": "10", "bien": "La casa esta muy bien equipada, todo limpio y ordenado, tiene una barbacoa amplia. Pasamos un muy buen fin de semana!", "mal": "", "fotos": []}, {"nombre": "Loreto", "pais": "España", "noches": "2 noches", "estancia": "enero de 2026", "mes": 1, "tipo": "En familia", "fecha": 20260202, "titulo": "Estancia familiar", "nota": "10", "bien": "Alojamiento muy comodo, hemos estado con niños y fenomenal! Grande, buena disposición y casero muy accesible. Zona exterior para niños.\nHa hecho frio pero muy buena temperatura en el interior.", "mal": "Todo perfecto", "fotos": []}, {"nombre": "Carlos", "pais": "España", "noches": "2 noches", "estancia": "enero de 2026", "mes": 1, "tipo": "En grupo", "fecha": 20260118, "titulo": "Excepcional", "nota": "10", "bien": "Comodidad y limpieza de la casa, el jardín nevado espectacular y sobre todo el trato del dueño, atento y pendiente a cualquier duda que nos surgió durante toda la estancia.", "mal": "", "fotos": [["opinion-carlos-1.jpg", "La entrada de la finca con el camino nevado", 675, 900], ["opinion-carlos-2.jpg", "La casa y el jardín cubiertos de nieve", 1200, 900]]}, {"nombre": "Marcos", "pais": "España", "noches": "2 noches", "estancia": "noviembre de 2025", "mes": 11, "tipo": "En familia", "fecha": 20251117, "titulo": "Fin de semana lluvioso en familia", "nota": "9,0", "bien": "La casa muy cómoda, limpia y bonita pasamos un gran fin de semana en familia", "mal": "", "fotos": []}, {"nombre": "Camacho", "pais": "España", "noches": "2 noches", "estancia": "noviembre de 2025", "mes": 11, "tipo": "En grupo", "fecha": 20251106, "titulo": "Excepcional", "nota": "10", "bien": "Todo", "mal": "Nada", "fotos": []}, {"nombre": "Raqueldah", "pais": "España", "noches": "2 noches", "estancia": "septiembre de 2025", "mes": 9, "tipo": "En grupo", "fecha": 20250918, "titulo": "Excepcional", "nota": "10", "bien": "La finca es espectacular, decorada con mucho gusto, con un patio enorme y con todo lo necesario para sentirte como en casa. Nos gustó especialmente lo bien equipada que estaba la cocina, algo muy poco habitual, y la cantidad de juegos que tienen para disfrutar al aire libre. Super recomendable!", "mal": "Nos gustó todo.", "fotos": []}, {"nombre": "Cristina", "pais": "España", "noches": "2 noches", "estancia": "julio de 2025", "mes": 7, "tipo": "En grupo", "fecha": 20250721, "titulo": "Fantástico", "nota": "9,0", "bien": "La casa no puede estar más completa. No he visto una cocina mejor equipada.\nAprovechamos cada estancia de la casa.", "mal": "La chimenea de la barbacoa no absorbe bien el humo", "fotos": []}, {"nombre": "Iranzu", "pais": "España", "noches": "2 noches", "estancia": "junio de 2025", "mes": 6, "tipo": "En familia", "fecha": 20250622, "titulo": "Top", "nota": "10", "bien": "Hemos ido a una reunión familiar de 14 personas y ha sido una experiencia excepcional. La casa está perfectamente equipada y no le falta ningún lujo de detalle. Repetiremos en futuras reuniones familiares seguro", "mal": "", "fotos": []}, {"nombre": "Alejandro", "pais": "España", "noches": "2 noches", "estancia": "abril de 2025", "mes": 4, "tipo": "En grupo", "fecha": 20250410, "titulo": "Todo perfecto.", "nota": "9,0", "bien": "La limpieza era exquisita. Todas las estancias estaban perfectas, y todas las toallas, sabanas, etc... estaban impolutas. Tambien la casa disponia de todas las comodidades. Cafeteras, vajilla, tostadora, sartenes, utensilios para la barbacoa...", "mal": "La distribucion de las habitaciones. Hay una pegada a la cocina, lo que hacia que los que dormian en esa habitacion sufriesen un poco por el ruido que se genera en la cocina.\nLas habitaciones tampoco son muy grandes, pero no fue un problema.", "fotos": []}, {"nombre": "Maria", "pais": "España", "noches": "2 noches", "estancia": "marzo de 2025", "mes": 3, "tipo": "En grupo", "fecha": 20250324, "titulo": "Estupenda", "nota": "10", "bien": "Lo cuidada y bien decorada que esta la casa", "mal": "", "fotos": []}, {"nombre": "Raquel", "pais": "España", "noches": "2 noches", "estancia": "marzo de 2025", "mes": 3, "tipo": "En grupo", "fecha": 20250323, "titulo": "Sitio super acogedor y con todo los detalles", "nota": "10", "bien": "La decoración y tenía de todo! Increíble.", "mal": "Nada", "fotos": []}, {"nombre": "Teresa", "pais": "España", "noches": "2 noches", "estancia": "febrero de 2025", "mes": 2, "tipo": "En grupo", "fecha": 20250312, "titulo": "Excepcional", "nota": "10", "bien": "La casa está totalmente reformada, y tiene de todo! Estuvimos muy cómodos y Julia la dueña está muy atenta y es encantadora. Un 10!", "mal": "", "fotos": []}, {"nombre": "Lorena", "pais": "España", "noches": "2 noches", "estancia": "febrero de 2025", "mes": 2, "tipo": "En grupo", "fecha": 20250220, "titulo": "Excepcional", "nota": "10", "bien": "Me encantó la cocina,bueno todo en general 😃", "mal": "", "fotos": []}, {"nombre": "Cristina", "pais": "España", "noches": "2 noches", "estancia": "febrero de 2025", "mes": 2, "tipo": "En familia", "fecha": 20250203, "titulo": "Mejor que en casa", "nota": "10", "bien": "La casa es preciosa, amplia y súper bien equipada; nunca me había alojado en una casa tan completa. Camas y sofás cómodos, baños suficientes para todos y mucho espacio. Aunque hemos ido en pleno invierno, la casa se caldea perfectamente y hemos estado fenomenal. Además, tuvimos un problemilla a la llegada con la calefacción y enseguida nos lo solucionaron. Nos quedamos con ganas de volver en verano para poder disfrutar de las zonas exteriores.", "mal": "", "fotos": [["opinion-cristina-1.jpg", "La mesa del comedor acristalado puesta para el grupo", 1200, 900], ["opinion-cristina-2.jpg", "La chimenea encendida en el salón", 675, 900]]}, {"nombre": "Ramon", "pais": "España", "noches": "2 noches", "estancia": "enero de 2025", "mes": 1, "tipo": "En grupo", "fecha": 20250130, "titulo": "INCREIBLE CASA Y ANFITRIONES", "nota": "10", "bien": "Todo, absolutamente genial, los anfitriones y la casa.", "mal": "Nada", "fotos": []}, {"nombre": "Julia", "pais": "España", "noches": "2 noches", "estancia": "diciembre de 2024", "mes": 12, "tipo": "En grupo", "fecha": 20241209, "titulo": "Reflexion", "nota": "10", "bien": "Engeneral todo pero destacaría la limpieza equipamiento y la preparación", "mal": "No Tener contacto directo con el propietario en persona se hecha de menos ese trato", "fotos": []}, {"nombre": "Cristina", "pais": "España", "noches": "2 noches", "estancia": "septiembre de 2024", "mes": 9, "tipo": "En grupo", "fecha": 20240928, "titulo": "Para volver", "nota": "10", "bien": "La casa es preciosa, tienen una decoración preciosa y está todo muy cuidado y muy limpio. El anfitrión Roberto fue muy amable, estuvo todo el tiempo disponible para cualquier cosa que necesitamos. Incluso nos compró un paellero que se ajustará a la cantidad de personas que éramos para que pudiéramos hacer una paella ya que los que había era más pequeños o más grandes. Pudimos disfrutar de la zona exterior, hacer una barbacoa, paella… todo al aire libre.\nÉramos 4 parejas y cada pareja pudimos tener nuestro baño con ducha. La casa es muy cómoda y la cocina tiene todos los utensilios necesarios. No hay nada que echamos en falta. El jardín además tiene tobogán y columpios y nosotros que llevábamos niños, no pudieron estar más felices y entretenidos además de todo el espacio que hay para que jueguen y corran.\nTienen una zona con mesa Ping Pong, dardos y otros juegos.\nNosotros ya estamos buscando momento para repetir!", "mal": "Nada", "fotos": []}, {"nombre": "Sonia", "pais": "España", "noches": "2 noches", "estancia": "septiembre de 2024", "mes": 9, "tipo": "En familia", "fecha": 20240916, "titulo": "Descanso en Segovia", "nota": "10", "bien": "La casa es preciosa, está todo súper limpio, tiene todo el menaje de cocina que puedas necesitar, y la anfitriona es muy simpática y amable.", "mal": "Nada", "fotos": []}, {"nombre": "Saez", "pais": "España", "noches": "2 noches", "estancia": "julio de 2024", "mes": 7, "tipo": "En grupo", "fecha": 20240728, "titulo": "Excepcional", "nota": "10", "bien": "La casa es preciosa y estaba limpísima, los dueños super amables y encantadores, el jardín y la piscina excelente y la ubicación super bien también. Vamos que no se le puede sacar ningún fallo ☺️\nAdemás Julia nos preparó hasta un bizcocho, muchísimas gracias por todo !!", "mal": "", "fotos": []}, {"nombre": "Fernando", "pais": "España", "noches": "2 noches", "estancia": "junio de 2024", "mes": 6, "tipo": "En familia", "fecha": 20240624, "titulo": "Muy agradable finca para una estancia en familia", "nota": "10", "bien": "El enorme jardín, la piscina, la cantidad de juegos disponibles, el confort de los dormitorios, la disponibilidad de todo tipo de detalles para hacer la estancia más confortable, la estupenda barbacoa con comedorcito adjunto, la amabilidad y disponibilidad de la persona encargada del mantenimiento.", "mal": "Nada. Todo perfecto", "fotos": []}, {"nombre": "Antonio", "pais": "España", "noches": "2 noches", "estancia": "abril de 2024", "mes": 4, "tipo": "En grupo", "fecha": 20240423, "titulo": "Muy bien para familias con niños", "nota": "9,0", "bien": "Tiene un amplísimo jardín.", "mal": "La distribución de habitaciones no es ideal, ya que están al lado de la cocina y salón.", "fotos": []}, {"nombre": "Ignacio", "pais": "España", "noches": "2 noches", "estancia": "septiembre de 2025", "mes": 9, "tipo": "En familia", "fecha": 20250922, "titulo": "Bien para un fin de semana", "nota": "8,0", "bien": "Práctico para familias, cocina grande, cerca de Madrid", "mal": "Planta superior con techo bajo si mides más de 180cm, calidades de camas y algunos muebles mejorables", "fotos": []}, {"nombre": "Alexandra", "pais": "España", "noches": "2 noches", "estancia": "mayo de 2026", "mes": 5, "tipo": "En grupo", "fecha": 20260601, "titulo": "Excepcional", "nota": "10", "bien": "I wholeheartedly recommend this house for a stay.\n\nWe found ourselves in an emergency situation when another hotel cancelled our reservation at the last minute, and I had to urgently book a different property. Choosing this house turned out to be the best possible decision. Perhaps it was fate.\n\nThe house is beautiful, clean, bright, and thoughtfully designed. The kitchen is fully equipped, with lovely tableware and even an elegant dinner set for special occasions. The grounds are stunning—everything is well maintained, tidy, and cared for.\n\nThe rooms were exceptionally clean, and it is clear that the owner has excellent taste. The decorative details are carefully chosen, creating a warm and stylish atmosphere. The layout of the house is very practical, with enough bathrooms for everyone to be comfortable.\n\nWe were a group of seven adults and two children, and everyone had plenty of space. The kitchen is spacious, and there are several different areas where people can gather and enjoy different activities throughout the day.\n\nOne of the most charming details is the evening lighting. The house is beautifully illuminated with warm lights, and spending time around the large kitchen table at night was simply magical.\n\nWe will definitely be back. Everything was convenient, comfortable, spotless, and welcoming.\n\nI highly recommend this property from the bottom of my heart.", "mal": "", "fotos": []}, {"nombre": "Alexandra", "pais": "España", "noches": "3 noches", "estancia": "enero de 2024", "mes": 1, "tipo": "En grupo", "fecha": 20240108, "titulo": "Excepcional", "nota": "10", "bien": "Beautiful location, very close to trail tracks and to San Rafael center for some last minute shopping. Super nice and helpful host, the villa is beautiful, almost brand new, with all possible amenities you could wish for. We loved it!", "mal": "", "fotos": []}, {"nombre": "Billy", "pais": "España", "noches": "2 noches", "estancia": "enero de 2024", "mes": 1, "tipo": "En grupo", "fecha": 20240121, "titulo": "Magnifique propriété pour une escapade", "nota": "10", "bien": "Absolutament tout… la propriété est magnifique et bien situé, les hôtes sont merveilleux et toujours prêt à aider, la maison est magnifique et le jardin est énorme.", "mal": "", "fotos": []}, {"nombre": "Roman", "pais": "España", "noches": "2 noches", "estancia": "octubre de 2026", "mes": 10, "tipo": "En grupo", "fecha": 20261114, "titulo": "Excepcional", "nota": "10", "bien": "", "mal": "", "fotos": []}, {"nombre": "Carlos", "pais": "España", "noches": "2 noches", "estancia": "julio de 2026", "mes": 7, "tipo": "En grupo", "fecha": 20260908, "titulo": "Excepcional", "nota": "10", "bien": "", "mal": "", "fotos": []}, {"nombre": "Fernando", "pais": "España", "noches": "2 noches", "estancia": "octubre de 2025", "mes": 10, "tipo": "En grupo", "fecha": 20251030, "titulo": "Excepcional", "nota": "10", "bien": "", "mal": "", "fotos": []}, {"nombre": "Roberto", "pais": "España", "noches": "2 noches", "estancia": "octubre de 2025", "mes": 10, "tipo": "En familia", "fecha": 20251006, "titulo": "Fantástico", "nota": "9,0", "bien": "", "mal": "", "fotos": []}, {"nombre": "Ignacio", "pais": "España", "noches": "2 noches", "estancia": "agosto de 2025", "mes": 8, "tipo": "En familia", "fecha": 20250901, "titulo": "Excepcional", "nota": "10", "bien": "", "mal": "", "fotos": []}, {"nombre": "Aniol", "pais": "España", "noches": "2 noches", "estancia": "junio de 2025", "mes": 6, "tipo": "En grupo", "fecha": 20250629, "titulo": "Excepcional", "nota": "10", "bien": "", "mal": "", "fotos": []}, {"nombre": "Julián", "pais": "España", "noches": "2 noches", "estancia": "noviembre de 2024", "mes": 11, "tipo": "En grupo", "fecha": 20241128, "titulo": "Excepcional", "nota": "10", "bien": "", "mal": "", "fotos": []}, {"nombre": "Francisco", "pais": "España", "noches": "3 noches", "estancia": "marzo de 2024", "mes": 3, "tipo": "En grupo", "fecha": 20240601, "titulo": "Fantástico", "nota": "9,0", "bien": "", "mal": "", "fotos": []}, {"nombre": "Iria", "pais": "España", "noches": "2 noches", "estancia": "enero de 2024", "mes": 1, "tipo": "En grupo", "fecha": 20240114, "titulo": "Excepcional", "nota": "10", "bien": "", "mal": "", "fotos": []}, {"nombre": "Sebastian", "pais": "España", "noches": "2 noches", "estancia": "noviembre de 2023", "mes": 11, "tipo": "En familia", "fecha": 20231228, "titulo": "Excepcional", "nota": "10", "bien": "", "mal": "", "fotos": []}, {"nombre": "Juan", "pais": "España", "noches": "4 noches", "estancia": "diciembre de 2023", "mes": 12, "tipo": "En grupo", "fecha": 20231210, "titulo": "Excepcional", "nota": "10", "bien": "", "mal": "", "fotos": []}, {"nombre": "Luis", "pais": "España", "noches": "2 noches", "estancia": "marzo de 2025", "mes": 3, "tipo": "En grupo", "fecha": 20250403, "titulo": "Fantástico", "nota": "9,0", "bien": "", "mal": "", "fotos": []}];
+  var lista = document.getElementById('lista-op');
+  if (lista) {
+    var temas = {
+      cocina: /cocina|menaje|vajilla|cafetera|kitchen|tableware/,
+      piscina: /piscina|pool/,
+      jardin: /jardin|exterior|patio|garden|grounds|jardin/,
+      ninos: /nino|bebe|cuna|columpio|tobogan|children|enfant/,
+      limpieza: /limpi|impecable|impolut|clean|spotless/,
+      barbacoa: /barbacoa|paella/,
+      anfitriones: /anfitri|duen|host|propietari|casero|trato|atent|amable|hote/,
+      invierno: /invierno|nieve|nevad|calefac|caldea|chimenea|calentit|frio/
+    };
+    var epocas = { primavera: [3, 4, 5], verano: [6, 7, 8], otono: [9, 10, 11], invierno: [12, 1, 2] };
+    var sinAcentos = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+    var num = function (n) { return parseFloat(n.replace(',', '.')); };
+    var fechaTxt = function (f) { var meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']; return (f % 100) + ' de ' + meses[Math.floor(f / 100) % 100 - 1] + ' de ' + Math.floor(f / 10000); };
+    OPINIONES.forEach(function (o, i) { o.i = i; o.busca = sinAcentos(o.titulo + ' ' + o.bien + ' ' + o.mal); });
+    var tema = '';
+    var f = { tipo: document.getElementById('f-tipo'), nota: document.getElementById('f-nota'), epoca: document.getElementById('f-epoca'), orden: document.getElementById('f-orden'), texto: document.getElementById('f-texto') };
+    var pintarLista = function () {
+      var r = OPINIONES.filter(function (o) {
+        if (f.tipo.value && o.tipo !== f.tipo.value) return false;
+        if (f.nota.value && Math.floor(num(o.nota)) !== Number(f.nota.value)) return false;
+        if (f.epoca.value && epocas[f.epoca.value].indexOf(o.mes) < 0) return false;
+        if (f.texto.checked && !o.bien) return false;
+        if (tema && !temas[tema].test(o.busca)) return false;
+        return true;
+      });
+      var orden = f.orden.value;
+      r.sort(function (a, b) {
+        if (orden === 'recientes') return b.fecha - a.fecha;
+        if (orden === 'antiguas') return a.fecha - b.fecha;
+        if (orden === 'alta') return num(b.nota) - num(a.nota) || b.fecha - a.fecha;
+        if (orden === 'baja') return num(a.nota) - num(b.nota) || b.fecha - a.fecha;
+        return (b.bien ? 1 : 0) - (a.bien ? 1 : 0) || (b.fotos.length - a.fotos.length) || (b.bien.length > 120) - (a.bien.length > 120) || b.fecha - a.fecha;
+      });
+      document.getElementById('cuantas').textContent = r.length === 1 ? '1 opinión' : r.length + ' opiniones';
+      if (!r.length) { lista.innerHTML = '<li class="sin-resultados">No hay opiniones con estos filtros.</li>'; return; }
+      lista.innerHTML = r.map(function (o) {
+        var texto = o.bien ? '<div class="op-texto">' + o.bien.split(/\n+/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' : '';
+        var mal = o.mal && !/^(nada\.?( todo perfecto)?\.?|todo perfecto\.?|nos gustó todo\.?)$/i.test(o.mal.trim()) ? '<p class="op-mal">Mejorable: ' + esc(o.mal.replace(/\n+/g, ' ')) + '</p>' : '';
+        var fotos = o.fotos.length ? '<div class="cita-fotos">' + o.fotos.map(function (x) { return '<button type="button" class="cita-foto" aria-label="Ver foto: ' + esc(x[1]) + '"><img src="img/' + x[0] + '" alt="' + esc(x[1]) + '" width="' + x[2] + '" height="' + x[3] + '" loading="lazy"></button>'; }).join('') + '</div>' : '';
+        return '<li class="op"><div class="op-quien"><b>' + esc(o.nombre) + '</b><span>' + esc(o.tipo) + '</span><span>' + esc(o.noches) + ' · ' + esc(o.estancia) + '</span></div>' +
+          '<div class="op-cuerpo"><div class="op-arriba"><p class="op-titulo">' + esc(o.titulo) + '</p><p class="op-puntos">' + esc(o.nota) + '</p></div>' + texto + mal + fotos +
+          '<p class="op-fecha">Comentario del ' + fechaTxt(o.fecha) + '</p></div></li>';
+      }).join('');
+      lista.querySelectorAll('.cita-fotos').forEach(function (g) {
+        var fotos = Array.prototype.slice.call(g.querySelectorAll('.cita-foto'));
+        fotos.forEach(function (b, i) { b.addEventListener('click', function () { abrirLupa(fotos, i, b); }); });
+      });
+    };
+    [f.tipo, f.nota, f.epoca, f.orden, f.texto].forEach(function (el) { el.addEventListener('change', pintarLista); });
+    document.querySelectorAll('.tema').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var activo = b.getAttribute('aria-pressed') === 'true';
+        document.querySelectorAll('.tema').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        tema = activo ? '' : b.dataset.tema;
+        if (!activo) b.setAttribute('aria-pressed', 'true');
+        pintarLista();
+      });
+    });
+    pintarLista();
+  }
+})();
+
+  // ---------- la barra desaparece si se solapa con texto ----------
+  (function () {
+    var barra = document.getElementById('cabecera');
+    if (!barra) return;
+    var piezas = [barra.querySelector('.logo-sombra'), barra.querySelector('.derecha')].filter(Boolean);
+    var selTexto = 'main h1, main h2, main h3, main p, main blockquote, main cite, main li, main figcaption, main a, main label, main select, main button, main .cuantas, .pie p, .pie a, .pie span';
+    function choca() {
+      if (barra.classList.contains('abierta') || barra.contains(document.activeElement)) return false;
+      var cajas = piezas.map(function (p) { return p.getBoundingClientRect(); });
+      var abajo = Math.max.apply(null, cajas.map(function (c) { return c.bottom; })) + 6;
+      var textos = document.querySelectorAll(selTexto);
+      for (var i = 0; i < textos.length; i++) {
+        var el = textos[i], r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > abajo || !r.width) continue;
+        // se miran las líneas de texto reales, no la caja entera
+        var rango = document.createRange(); rango.selectNodeContents(el);
+        var lineas = rango.getClientRects();
+        for (var j = 0; j < lineas.length; j++) {
+          var l = lineas[j];
+          if (!l.width || l.bottom < 0 || l.top > abajo) continue;
+          for (var k = 0; k < cajas.length; k++) {
+            var c = cajas[k];
+            if (l.left < c.right + 6 && l.right > c.left - 6 && l.top < c.bottom + 6 && l.bottom > c.top - 6) return true;
+          }
+        }
+      }
+      // también se aparta sobre las fotos de la biblioteca de la portada
+      var fotos = document.querySelectorAll('.biblio-pista img');
+      for (var m = 0; m < fotos.length; m++) {
+        var f = fotos[m].getBoundingClientRect();
+        if (!f.width || f.bottom < 0 || f.top > abajo) continue;
+        for (var n = 0; n < cajas.length; n++) {
+          var q = cajas[n];
+          if (f.left < q.right && f.right > q.left && f.top < q.bottom && f.bottom > q.top) return true;
+        }
+      }
+      return false;
+    }
+    var pendiente = false;
+    function mirar() { pendiente = false; barra.classList.toggle('oculta', choca()); }
+    function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(mirar); } }
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    barra.addEventListener('focusin', function () { barra.classList.remove('oculta'); });
+    mirar();
+  })();
+</script>
+</body>
+</html>

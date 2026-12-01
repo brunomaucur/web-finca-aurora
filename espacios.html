@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espacios · La Finca de Aurora</title>
+<meta name="description" content="La casa por dentro y por fuera: comedores, cocina, salón con chimenea, seis dormitorios, cuatro baños, piscina, barbacoa y 2.500 m² de jardín.">
+<style>
+  @font-face {
+    font-family: "Inter Tight";
+    src: url("fuentes/InterTight.ttf") format("truetype");
+    font-weight: 100 900; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --tinta: #161616;
+    --gris: #74736e;
+    --blanco: #ffffff;
+    --pizarra: #4f6b71;          /* azul del logo */
+    --linea: rgba(22, 22, 22, .14);
+    --m: clamp(16px, 1.5vw, 26px); /* margen lateral corto, como Ardène */
+    --suave: cubic-bezier(.22, 1, .36, 1);
+    --texto: clamp(17px, 1.45vw, 23px);   /* tamaño de texto de toda la web */
+    --gris-texto: #5b5b57;                /* texto con un toque gris */
+    --curva: cubic-bezier(.76, 0, .24, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--blanco); }
+  body {
+    font-family: "Inter Tight", system-ui, sans-serif; font-weight: 400;
+    color: var(--tinta); background: var(--blanco);
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* textos */
+  .grande { font-weight: 400; letter-spacing: -.045em; line-height: .9; }
+  .seccion-titulo { font-size: clamp(40px, 4.8vw, 76px); }
+  /* tamaño de texto fijo para toda la web */
+  .leer, .historia-texto, .espacio .desc, .citas blockquote { font-size: var(--texto); line-height: 1.3; letter-spacing: -.02em; }
+  .gris { color: var(--gris); }
+  .pequeno { font-size: 14px; line-height: 1.45; letter-spacing: -.005em; }
+  .subrayado { border-bottom: 1px dotted currentColor; padding-bottom: 2px; transition: border-color .3s; }
+  .subrayado:hover { border-bottom-style: solid; }
+
+  /* logo (dibujo de la casa) sin fondo: toma el color del texto */
+  .logo-dibujo {
+    display: block; background-color: currentColor;
+    -webkit-mask: url("img/logo-finca.png") center / contain no-repeat;
+            mask: url("img/logo-finca.png") center / contain no-repeat;
+    aspect-ratio: 456 / 280;
+  }
+
+  /* línea negra suave que divide cada sección */
+  main > section + section, .pie { border-top: 1px solid rgba(22, 22, 22, .22); }
+
+  /* ---------- Cabecera ---------- */
+  .cabecera {
+    position: fixed; inset: 0 0 auto 0; z-index: 30;
+    display: grid; grid-template-columns: auto 1fr; align-items: center;
+    padding: 12px var(--m); color: var(--blanco);
+    transition: background-color .5s ease, color .5s ease, border-color .5s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .cabecera.clara { color: var(--tinta); }
+  /* cada parte de la barra pasa a blanco cuando tiene una foto debajo */
+  .cabecera .nav, .cabecera .derecha { transition: color .35s ease; }
+  .cabecera .blanco, .cabecera .logo-dibujo.blanco { color: var(--blanco) !important; }
+  .cabecera .blanco a, .cabecera .nav.blanco { text-shadow: 0 0 2px rgba(0, 0, 0, .75), 0 1px 5px rgba(0, 0, 0, .6), 0 2px 24px rgba(0, 0, 0, .6); }
+  .cabecera .derecha.blanco .icono svg { filter: drop-shadow(0 0 2px rgba(0, 0, 0, .75)) drop-shadow(0 1px 6px rgba(0, 0, 0, .5)); }
+  .cabecera .derecha.blanco .caja { background: rgba(10, 12, 11, .28); box-shadow: 0 0 18px rgba(0, 0, 0, .3); } /* siempre transparente: solo cambia el color del texto */
+  .nav { display: flex; gap: 28px; font-size: 15px; }
+  .nav a { position: relative; }
+  .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--suave); }
+  .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .cabecera .logo-dibujo { width: 136px; }
+  /* el logo es una máscara: la sombra va en su contenedor */
+  .cabecera .logo-sombra { justify-self: start; display: block; transition: filter .35s ease; }
+  .cabecera .logo-sombra:has(.blanco) { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .9)) drop-shadow(0 0 4px rgba(0, 0, 0, .6)) drop-shadow(0 2px 18px rgba(0, 0, 0, .55)); }
+  .cabecera.clara .logo-dibujo { color: var(--pizarra); }
+  .derecha { justify-self: end; display: flex; align-items: center; gap: 18px; }
+  .derecha .nav { margin-right: clamp(10px, 1.6vw, 26px); }
+  .icono { width: 20px; height: 20px; display: grid; place-items: center; }
+  .icono svg { width: 19px; height: 19px; }
+  .caja {
+    display: inline-flex; align-items: center; gap: 10px; border: 1px solid currentColor;
+    padding: 7px 12px; font-size: 15px; transition: background .3s, color .3s;
+  }
+  .caja:hover { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
+  .cabecera:not(.clara) .caja:hover { background: var(--blanco); color: var(--tinta); border-color: var(--blanco); }
+  .flecha { display: inline-block; transition: transform .4s var(--suave); }
+  a:hover .flecha { transform: translateX(3px); }
+  .menu-movil { display: none; background: none; border: 0; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+
+  /* ---------- Portada ---------- */
+  /* la escena se queda fija mientras las fotos se apartan */
+  .escena { position: relative; height: 100vh; height: 100svh; min-height: 560px; }
+  .pegado { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+  .portada { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
+  .portada .foto { position: relative; overflow: hidden; will-change: transform; }
+  .portada img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); animation: acercar 2.4s var(--curva) .1s forwards; }
+  .portada .foto:first-child img { object-position: 50% 40%; }
+  .portada .foto:last-child img { object-position: 50% 58%; }
+  .portada .foto::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(10, 12, 11, .55), rgba(10, 12, 11, 0) 55%),
+      linear-gradient(to bottom, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 22%);
+  }
+  /* sombra suave donde cambia de foto, sin línea */
+  .portada .foto:first-child::before {
+    content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 120px; z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, rgba(10, 12, 11, 0), rgba(10, 12, 11, .35));
+  }
+  .portada-texto { position: absolute; left: var(--m); bottom: clamp(18px, 3vh, 36px); z-index: 3; color: var(--blanco); width: calc(50% - var(--m)); pointer-events: none; will-change: transform, opacity; }
+
+  /* descripción centrada que aparece detrás de las fotos */
+  .descripcion {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(24px, 4vh, 40px);
+    padding: 0 var(--m); opacity: 0; will-change: opacity, transform;
+  }
+  .descripcion p { max-width: 36ch; text-align: center; font-size: clamp(22px, 2.15vw, 34px); line-height: 1.22; letter-spacing: -.025em; }
+  .descripcion .palabra { will-change: color, filter; }
+  .acciones { display: flex; gap: 32px; opacity: 0; pointer-events: none; }
+  .acciones.visibles { pointer-events: auto; }
+  .acciones a { font-size: 15px; color: var(--pizarra); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  /* frase de la portada: a la derecha, encima de la mesa de ping-pong */
+  .lema-portada { position: absolute; right: var(--m); top: 54%; z-index: 3; color: var(--blanco); text-align: right; pointer-events: none;
+    font-size: clamp(20px, 2vw, 32px); letter-spacing: -.03em; line-height: 1.05; text-shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 2px 22px rgba(0, 0, 0, .55); }
+  /* sombra detrás del título, en la foto de la casita */
+  .portada .foto:first-child::after {
+    background:
+      radial-gradient(ellipse 40% 24% at 12% 6%, rgba(10, 12, 11, .55), rgba(10, 12, 11, 0) 100%), /* detrás del logo */
+      radial-gradient(ellipse 22% 20% at 30% 68%, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 100%), /* zona soleada detrás de la F */
+      radial-gradient(ellipse 75% 45% at 30% 85%, rgba(10, 12, 11, .5), rgba(10, 12, 11, 0) 100%),
+      linear-gradient(to top, rgba(10, 12, 11, .6), rgba(10, 12, 11, 0) 60%),
+      linear-gradient(to bottom, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 22%);
+  }
+  /* sombra suave detrás de la frase, en la foto del ping-pong */
+  .portada .foto:last-child::after {
+    background:
+      radial-gradient(ellipse 55% 30% at 88% 58%, rgba(10, 12, 11, .5), rgba(10, 12, 11, 0) 100%),
+      linear-gradient(to top, rgba(10, 12, 11, .55), rgba(10, 12, 11, 0) 55%),
+      linear-gradient(to bottom, rgba(10, 12, 11, .45), rgba(10, 12, 11, 0) 22%);
+  }
+  .portada-texto h1 { font-size: clamp(58px, 9.4vw, 172px); text-shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 4px 40px rgba(0, 0, 0, .5); }
+
+  /* letras que se enfocan (Ardène) */
+  #titulo [data-letras] .l, #lema-portada .l { display: inline-block; filter: blur(12px); opacity: .15; transition: filter 1.1s var(--suave), opacity 1.1s var(--suave); transition-delay: calc(var(--n) * 28ms); }
+  #titulo [data-letras].visto .l, #lema-portada.visto .l { filter: blur(0); opacity: 1; }
+
+  /* ---------- La finca (texto | foto con tarjeta) ---------- */
+  .finca { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .finca-texto { display: flex; flex-direction: column; padding: calc(var(--m) * 4) var(--m) var(--m); }
+  .finca-texto .leer { max-width: 36ch; margin-top: clamp(26px, 4vh, 44px); }
+  .finca-pie { margin-top: auto; display: flex; justify-content: space-between; align-items: end; padding-top: 40px; }
+  .finca-pie .logo-dibujo { width: 70px; color: var(--pizarra); margin-bottom: 10px; }
+  .finca-foto { position: relative; overflow: hidden; }
+  .finca-foto > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .tarjeta-anfitriones {
+    position: absolute; left: 12%; bottom: var(--m); width: min(330px, 70%);
+    background: rgba(255, 255, 255, .94); padding: 22px 20px 16px; text-align: center;
+  }
+  .tarjeta-anfitriones .logo-dibujo { width: 120px; margin: 0 auto 14px; color: var(--pizarra); }
+  .tarjeta-anfitriones .nombres { font-size: 24px; letter-spacing: -.03em; margin-bottom: 18px; }
+  .tarjeta-anfitriones .fila { display: flex; justify-content: space-between; font-size: 13px; color: var(--gris); }
+
+  /* ---------- Nuestra historia (texto grande que se lee al bajar) ---------- */
+  .historia {
+    height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .historia-col { display: flex; flex-direction: column; padding: 112px clamp(30px, 4vw, 70px) var(--m) var(--m); }
+  .historia h2 { font-size: clamp(52px, 6.6vw, 116px); white-space: nowrap; }
+  .historia-texto {
+    margin: clamp(24px, 3vw, 40px) 0 0; max-width: 40ch;
+  }
+  /* foto de arriba abajo de la sección y del centro al borde derecho */
+  .historia-foto { position: relative; overflow: hidden; min-height: 100%; }
+  .historia-foto::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(10, 12, 11, .5), rgba(10, 12, 11, 0) 22%); }
+  .historia-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .historia-texto { color: var(--gris-texto); }
+  .hitos { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--m); border-top: 1px solid var(--tinta); padding-top: 20px; }
+  .hitos .anio { display: block; font-size: clamp(30px, 3vw, 48px); letter-spacing: -.045em; line-height: 1; margin-bottom: 18px; }
+  .hitos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 14px; }
+  .hitos p { font-size: 15px; line-height: 1.45; color: var(--gris); max-width: 30ch; }
+
+  /* ---------- La casa en pocas palabras (centrado) ---------- */
+  .resumen { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 34px; padding: clamp(90px, 11vw, 160px) var(--m); }
+  .resumen .leer { max-width: 44ch; color: var(--gris-texto); }
+  .resumen .botones { justify-content: center; }
+
+  /* ---------- Espacios (fotos grandes con título encima) ---------- */
+  .espacios-cabeza { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: clamp(80px, 10vw, 140px) var(--m) clamp(40px, 5vw, 70px); align-items: end; }
+  .espacios-cabeza .leer { max-width: 34ch; justify-self: end; }
+  .espacio { position: relative; height: 92vh; min-height: 520px; overflow: hidden; color: var(--blanco); }
+  .espacio.dentro-margen { margin: var(--m); height: 86vh; }
+  .espacio > img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; will-change: transform; }
+  .espacio::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10, 12, 11, .55), rgba(10, 12, 11, .08) 30%, rgba(10, 12, 11, .05) 55%, rgba(10, 12, 11, .45)); }
+  .espacio .capa { position: absolute; inset: 0; z-index: 2; padding: calc(var(--m) * 2.2) var(--m) var(--m); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; }
+  .espacio .dato { font-size: 15px; line-height: 1.35; opacity: .92; }
+  .espacio .donde { font-size: 15px; opacity: .92; }
+  .espacio h3 { grid-column: 2; align-self: center; font-size: clamp(56px, 7.6vw, 138px); }
+  .espacio .desc { grid-column: 2; max-width: 32ch; }
+  .espacio .pie-izq { grid-column: 1; grid-row: 3; align-self: end; font-size: 14px; opacity: .9; }
+  .ver-mas { display: block; text-align: center; font-size: clamp(20px, 1.8vw, 28px); letter-spacing: -.02em; padding: 26px 0 22px; border-bottom: 1px solid var(--tinta); margin: 0 0 clamp(70px, 9vw, 130px); }
+  .ver-mas:hover .flecha { transform: translateX(4px); }
+
+  /* ---------- Rincones (fotos sueltas con pie) ---------- */
+  .rincones { padding: 0 var(--m) clamp(80px, 10vw, 150px); }
+  .rincones-cabeza { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: clamp(50px, 7vw, 110px); }
+  .sueltas { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--m); row-gap: clamp(40px, 6vw, 90px); align-items: start; }
+  .suelta figcaption { font-size: 14px; margin-top: 10px; }
+  .suelta img { width: 100%; object-fit: cover; will-change: transform; }
+  .s1 { grid-column: 1 / span 2; }            .s1 img { aspect-ratio: 1; }
+  .s2 { grid-column: 8 / span 5; }            .s2 img { aspect-ratio: 4 / 3; }
+  .s3 { grid-column: 3 / span 3; margin-top: -8vw; } .s3 img { aspect-ratio: 4 / 5; }
+  .s4 { grid-column: 7 / span 2; margin-top: 4vw; }  .s4 img { aspect-ratio: 3 / 4; }
+  .s5 { grid-column: 10 / span 3; }           .s5 img { aspect-ratio: 4 / 5; }
+  .s6 { grid-column: 1 / span 4; }            .s6 img { aspect-ratio: 4 / 3; }
+
+  /* ---------- Opiniones ---------- */
+  .opiniones { padding: clamp(70px, 9vw, 130px) var(--m); }
+  .opiniones-cabeza { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: clamp(40px, 5vw, 70px); }
+  .nota { text-align: right; }
+  .nota b { display: block; font-weight: 400; font-size: clamp(40px, 4.8vw, 76px); letter-spacing: -.045em; line-height: .9; }
+  .citas { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(30px, 5vw, 90px); }
+  .citas li { border-top: 1px solid var(--linea); padding: 22px 0 34px; }
+  .citas blockquote { max-width: 40ch; }
+  .citas cite { display: block; margin-top: 14px; font-style: normal; font-size: 14px; color: var(--gris); }
+
+  /* ---------- Reservar ---------- */
+  .reservar { display: grid; grid-template-columns: 1fr 1fr; min-height: 90vh; }
+  .reservar-foto { position: relative; overflow: hidden; }
+  .reservar-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .reservar-texto { display: flex; flex-direction: column; padding: calc(var(--m) * 4) var(--m) var(--m) calc(var(--m) * 2); }
+  .reservar-texto .leer { max-width: 34ch; margin: 26px 0 34px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .botones .caja { font-size: 16px; padding: 12px 16px; }
+  .botones .caja.llena { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
+  .botones .caja.llena:hover { background: var(--pizarra); border-color: var(--pizarra); }
+  .normas { list-style: none; margin-top: auto; padding-top: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
+  .normas li { border-top: 1px solid var(--linea); padding: 12px 0; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
+  .normas li span:first-child { color: var(--gris); }
+
+  /* ---------- Pie ---------- */
+  .pie { padding: clamp(60px, 7vw, 100px) var(--m) var(--m); }
+  .pie-cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; gap: 30px; font-size: 15px; line-height: 1.5; }
+  .pie-cols .marca { font-size: 26px; letter-spacing: -.03em; margin-bottom: 6px; }
+  .pie-cols .enlace-azul { color: var(--pizarra); }
+  .pie-cols nav { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .pie-cols .redes { text-align: right; color: var(--pizarra); display: flex; flex-direction: column; gap: 4px; }
+  .pie-gigante { display: flex; align-items: flex-end; gap: 2.4vw; margin-top: clamp(60px, 9vw, 140px); }
+  .pie-gigante .logo-dibujo { width: 15vw; flex: none; color: var(--pizarra); margin-bottom: 1.2vw; }
+  .pie-gigante span { font-size: 10.4vw; letter-spacing: -.055em; line-height: .78; white-space: nowrap; }
+  .pie-legal { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 30px; font-size: 13px; color: var(--gris); }
+
+  @keyframes acercar { to { transform: scale(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portada img { animation: none; transform: none; }
+    [data-letras] .l { filter: none; opacity: 1; transition: none; }
+    [data-aparece] { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Móvil ---------- */
+  @media (max-width: 860px) {
+    .lema-portada { top: calc(50% + 18px); font-size: 18px; }
+    .nav, .derecha .icono { display: none; }
+    .menu-movil { display: block; }
+    .cabecera { grid-template-columns: auto 1fr; }
+    .cabecera .logo-dibujo { width: 88px; }
+    .derecha { grid-column: 2; }
+    .derecha .caja { display: none; }
+    .cabecera.abierta { background: var(--blanco); color: var(--tinta); }
+    .cabecera.abierta .nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 14px; padding: 20px var(--m) 26px; background: var(--blanco); border-bottom: 1px solid var(--linea); font-size: 22px; }
+    .portada { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+    .portada-texto { width: auto; right: var(--m); }
+    .portada-texto h1 { font-size: clamp(54px, 17vw, 96px); }
+    .finca, .reservar, .espacios-cabeza, .citas { grid-template-columns: 1fr; }
+    .hitos { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .historia { grid-template-columns: 1fr; height: auto; overflow: visible; }
+    .historia-col { padding: 110px var(--m) 40px; }
+    .historia-foto { min-height: 60vh; }
+    .historia h2 { font-size: clamp(48px, 14vw, 80px); }
+    .portada .foto:first-child::before { top: auto; left: 0; width: auto; height: 80px; background: linear-gradient(to bottom, rgba(10, 12, 11, 0), rgba(10, 12, 11, .35)); }
+    .descripcion p { font-size: clamp(19px, 5vw, 24px); }
+    .finca-foto { min-height: 80vh; }
+    .espacios-cabeza .leer { justify-self: start; }
+    .espacio .capa { grid-template-columns: 1fr; }
+    .espacio h3, .espacio .desc { grid-column: 1; }
+    .sueltas { grid-template-columns: 1fr 1fr; }
+    .suelta { grid-column: auto !important; margin-top: 0 !important; }
+    .s2, .s6 { grid-column: 1 / -1 !important; }
+    .rincones-cabeza, .opiniones-cabeza { flex-direction: column; align-items: flex-start; }
+    .nota { text-align: left; }
+    .reservar-foto { min-height: 60vh; order: -1; }
+    .reservar-texto { padding: 50px var(--m) var(--m); }
+    .pie-cols { grid-template-columns: 1fr 1fr; }
+    .pie-cols .redes { text-align: left; }
+  }
+</style>
+<style>
+  /* ---------- Página de espacios ---------- */
+  .pag-cabeza { padding: 150px var(--m) clamp(40px, 5vw, 70px); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+  .pag-cabeza h1 { font-size: clamp(52px, 6.6vw, 116px); white-space: nowrap; } /* igual que «Nuestra historia» */
+  .pag-cabeza .leer { color: var(--gris-texto); max-width: 36ch; justify-self: end; }
+  .indice { display: flex; gap: 28px; flex-wrap: wrap; padding: 0 var(--m) 22px; font-size: 15px; }
+  .indice a { color: var(--gris); }
+  /* línea que separa la cabecera de la página de la primera sección */
+  .indice + section { border-top: 1px solid rgba(22, 22, 22, .22); }
+  .indice a:hover { color: var(--tinta); }
+
+  .capitulo { padding: clamp(80px, 10vw, 140px) var(--m); }
+  .capitulo-cabeza { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(50px, 6vw, 90px); }
+  .capitulo-cabeza .leer { color: var(--gris-texto); max-width: 38ch; justify-self: end; }
+
+  /* estancias: rejilla asimétrica con pie */
+  .estancias { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--m); row-gap: clamp(50px, 6vw, 100px); align-items: start; }
+  .estancia img { width: 100%; object-fit: cover; }
+  .estancia h3 { font-weight: 400; font-size: clamp(18px, 1.35vw, 22px); letter-spacing: -.01em; line-height: 1.2; margin: 14px 0 4px; }
+  .estancia p { font-size: 15px; line-height: 1.45; color: var(--gris); max-width: 36ch; }
+  .e1 { grid-column: 1 / span 7; }  .e1 img { aspect-ratio: 4 / 3; object-position: 50% 68%; }
+  .e2 { grid-column: 9 / span 4; margin-top: 12vw; } .e2 img { aspect-ratio: 4 / 5; }
+  .e3 { grid-column: 2 / span 4; }  .e3 img { aspect-ratio: 4 / 5; }
+  .e4 { grid-column: 7 / span 6; margin-top: 6vw; } .e4 img { aspect-ratio: 5 / 4; object-position: 50% 55%; }
+
+  /* dormitorios: cabecera con tabla de camas + tira de fotos */
+  .dormir-datos { justify-self: end; width: 100%; max-width: 38ch; }
+  .dormir-datos .leer { margin-bottom: 34px; }
+  .tabla { list-style: none; }
+  .tabla li { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--linea); padding: 13px 0; font-size: 15px; }
+  .tabla li span:first-child { color: var(--gris); }
+  .tira { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--m); }
+  .tira figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .tira figcaption { font-size: 14px; margin-top: 10px; }
+
+  /* baños: visor que se arrastra */
+  .visor-pista { display: flex; gap: var(--m); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; outline: none; }
+  .visor-pista::-webkit-scrollbar { display: none; }
+  .visor-pista.arrastra { cursor: grabbing; scroll-snap-type: none; }
+  .visor-pista figure { flex: 0 0 calc((100% - 2.4 * var(--m)) / 3.4); scroll-snap-align: start; }
+  .visor-pista img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+  .visor-flechas { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+  .visor-flechas .caja { background: none; color: var(--tinta); font: inherit; font-size: 18px; line-height: 1; padding: 10px 16px; cursor: pointer; }
+  .visor-flechas .caja:disabled { opacity: .25; pointer-events: none; }
+  .visor-pista figure, .tira img { cursor: zoom-in; }
+  /* portada: una foto grande que abre todas, y los datos clave a la derecha */
+  .portada-fotos { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 110px); padding: 0 var(--m) clamp(60px, 7vw, 110px); }
+  .foto-grande { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #e9e6e0; cursor: zoom-in; overflow: hidden; }
+  .foto-grande img, .foto-grande video { display: block; width: 100%; height: clamp(480px, 78vh, 820px); object-fit: cover; }
+  .ver-todas { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 10px; background: var(--blanco); color: var(--tinta); border-color: var(--blanco); font: inherit; font-size: 15px; line-height: 1; padding: 12px 18px; }
+  .ver-todas svg { width: 13px; height: 13px; fill: currentColor; }
+  .foto-grande:hover .ver-todas { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
+  .claves { list-style: none; display: grid; grid-template-columns: 1fr 1fr; align-content: end; column-gap: var(--m); }
+  .claves li { display: flex; align-items: flex-end; border-top: 1px solid var(--linea); padding: 16px 0 22px; font-size: clamp(16px, 1.15vw, 19px); letter-spacing: -.01em; line-height: 1.2; }
+  .visor-pista.arrastra figure { cursor: grabbing; }
+
+  /* mini visores: varias fotos de cada sitio */
+  .mini { position: relative; }
+  .mini-pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .mini-pista::-webkit-scrollbar { display: none; }
+  .mini-pista.arrastra { scroll-snap-type: none; cursor: grabbing; }
+  .mini-pista img { flex: 0 0 100%; width: 100%; scroll-snap-align: start; object-fit: cover; cursor: zoom-in; user-select: none; -webkit-user-drag: none; }
+  .mini-mandos { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .mini-cuenta, .mini-flecha { background: var(--blanco); color: var(--tinta); font: inherit; font-size: 14px; line-height: 1; padding: 9px 12px; border: 0; }
+  .mini-flecha { cursor: pointer; }
+  .mini-flecha:hover { background: var(--tinta); color: var(--blanco); }
+  .mini-flecha:disabled { opacity: .45; pointer-events: none; }
+
+  /* foto ampliada */
+  .lupa { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; background: rgba(16, 16, 16, .95); color: var(--blanco); }
+  .lupa::backdrop { background: rgba(16, 16, 16, .95); }
+  .lupa img, .lupa video { position: absolute; top: 76px; left: var(--m); width: calc(100% - 2 * var(--m)); height: calc(100% - 152px); object-fit: contain; }
+  .lupa [hidden] { display: none !important; }
+  /* el vídeo ocupa solo su ancho, así los controles quedan debajo de la imagen y no a todo lo ancho */
+  .lupa video { left: 50%; width: auto; max-width: calc(100% - 2 * var(--m)); transform: translateX(-50%); background: #000; outline: none; }
+  .lupa .caja { position: absolute; background: none; color: var(--blanco); font: inherit; font-size: 15px; line-height: 1; padding: 10px 16px; cursor: pointer; }
+  .lupa .caja:hover { background: var(--blanco); color: var(--tinta); border-color: var(--blanco); }
+  .lupa-cerrar { top: 22px; right: var(--m); }
+  .lupa-ant { bottom: 22px; right: calc(var(--m) + 62px); }
+  .lupa-sig { bottom: 22px; right: var(--m); }
+  .lupa-cuenta { position: absolute; bottom: 32px; left: var(--m); font-size: 15px; }
+
+  /* fuera: rejilla de fotos */
+  .fuera { column-count: 3; column-gap: clamp(36px, 4.5vw, 80px); }
+  .fuera .estancia { break-inside: avoid; margin-bottom: clamp(70px, 8vw, 140px); }
+  .fuera .estancia img { height: auto; }
+
+  /* equipamiento */
+  .equipo { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+  .equipo-lista { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(30px, 4vw, 70px); }
+  .equipo-lista li { border-top: 1px solid var(--linea); padding: 16px 0 20px; }
+  .equipo-lista b { display: block; font-weight: 400; font-size: 17px; margin-bottom: 4px; }
+  .equipo-lista span { font-size: 15px; line-height: 1.45; color: var(--gris); }
+
+  @media (max-width: 860px) {
+    .pag-cabeza, .capitulo-cabeza, .equipo { grid-template-columns: 1fr; }
+    .dormir-datos { justify-self: start; }
+    .pag-cabeza h1 { font-size: clamp(48px, 14vw, 80px); }
+    .pag-cabeza .leer, .capitulo-cabeza .leer { justify-self: start; }
+    .estancias { grid-template-columns: 1fr; }
+    .estancia { grid-column: auto !important; margin-top: 0 !important; }
+    .tira { grid-template-columns: 1fr 1fr; }
+    .visor-pista figure { flex-basis: 78%; }
+    .portada-fotos { grid-template-columns: 1fr; }
+    .foto-grande img, .foto-grande video { height: 70vh; }
+    .claves { grid-template-rows: none; }
+    .claves li { padding: 18px 0 24px; }
+    .fuera { column-count: 1; }
+    .equipo-lista { grid-template-columns: 1fr; }
+  }
+  /* ---------- Toques del azul del logo ---------- */
+  .cabecera.clara { color: var(--pizarra); }
+  .cabecera.clara .caja:hover { background: var(--pizarra); color: var(--blanco); border-color: var(--pizarra); }
+  .botones .caja.llena { background: var(--pizarra); border-color: var(--pizarra); }
+  .botones .caja.llena:hover { background: var(--tinta); border-color: var(--tinta); }
+  .ver-mas { color: var(--pizarra); border-bottom-color: var(--pizarra); }
+
+  /* pie: solo el logo, centrado y grande */
+  .pie-gigante { justify-content: center; align-items: center; }
+  .pie-gigante .logo-dibujo { width: clamp(180px, 22vw, 380px); margin-bottom: 0; }
+  /* la barra se aparta cuando pasa por encima de texto y vuelve al dejarlo atrás */
+  .cabecera { transition: opacity .25s ease, background-color .5s ease, color .5s ease, border-color .5s ease; }
+  .cabecera.oculta { opacity: 0; pointer-events: none; }
+  /* ---------- Menú del móvil ---------- */
+  .menu-panel { display: none; }
+  @media (max-width: 860px) {
+    .derecha { gap: 10px; }
+    .derecha .caja { display: inline-flex; font-size: 14px; padding: 7px 11px; gap: 8px; }
+    .menu-movil { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 40px; height: 40px; padding: 0 9px; margin-right: -9px; }
+    .menu-movil span { display: block; height: 1.5px; background: currentColor; transition: transform .35s var(--suave); }
+    .cabecera.abierta .menu-movil span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .cabecera.abierta .menu-movil span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+    .cabecera.abierta, .cabecera.abierta .derecha { background: transparent; color: var(--tinta) !important; text-shadow: none !important; }
+    .cabecera.abierta .derecha .caja, .cabecera.abierta .derecha a { background: none; box-shadow: none; text-shadow: none !important; }
+    .cabecera.abierta .derecha .icono svg { filter: none !important; }
+    .cabecera.abierta .logo-dibujo { color: var(--pizarra) !important; }
+    .cabecera.abierta .logo-sombra { filter: none !important; }
+    .cabecera.abierta .nav { display: none !important; }
+    .menu-panel { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: -1; background: var(--blanco); color: var(--tinta); padding: 120px var(--m) calc(26px + env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; overflow-y: auto; }
+    .cabecera.abierta .menu-panel { opacity: 1; visibility: visible; }
+    .menu-panel > a { font-size: clamp(34px, 10vw, 46px); letter-spacing: -.045em; line-height: 1.05; padding: 14px 0 12px; border-top: 1px solid var(--linea); }
+    .menu-panel > a:last-of-type { border-bottom: 1px solid var(--linea); }
+    .menu-pie { margin-top: auto; padding-top: 30px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--gris); }
+  }
+  /* ---------- Ajustes de móvil ---------- */
+  @media (max-width: 860px) {
+    .cabecera .derecha.blanco .menu-movil span { box-shadow: 0 0 2px rgba(0, 0, 0, .7), 0 1px 6px rgba(0, 0, 0, .45); }
+    .normas { grid-template-columns: 1fr; }
+    .pie-cols { row-gap: 26px; }
+    .pie-cols > div:first-child { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera" id="cabecera">
+  <a class="logo-sombra" href="index.html" aria-label="La Finca de Aurora, inicio"><span class="logo-dibujo"></span></a>
+  <div class="derecha">
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="espacios.html">Espacios</a>
+      <a href="opiniones.html">Opiniones</a>
+    </nav>
+    <a class="icono" href="https://www.instagram.com/lafincadeaurora/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="caja" href="index.html#reservar">Reservar <span class="flecha">→</span></a>
+    <button class="menu-movil" type="button" id="menu-movil" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+  <nav class="menu-panel" id="menu-panel" aria-label="Menú">
+    <a href="index.html">Inicio</a>
+    <a href="espacios.html">Espacios</a>
+    <a href="opiniones.html">Opiniones</a>
+    <a href="index.html#reservar">Reservar</a>
+    <div class="menu-pie">
+      <a href="https://www.instagram.com/lafincadeaurora/" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:lafincadeaurora@gmail.com">lafincadeaurora@gmail.com</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="pag-cabeza">
+    <h1 class="grande">Espacios</h1>
+    <p class="leer">200&nbsp;m² de casa y 2.500&nbsp;m² de finca para doce personas y sus perros. Así es por dentro y por fuera.</p>
+  </section>
+  <section class="portada-fotos">
+    <button type="button" class="foto-grande" aria-label="Ver el vídeo y las 59 fotos de la casa">
+      <video class="dron" src="video/dron-finca.mp4" poster="video/dron-finca.jpg" width="720" height="1280" muted loop playsinline preload="auto" aria-label="Vista desde el dron de la finca, el jardín y la piscina"></video>
+      <span class="caja ver-todas"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg>Ver las 59 fotos</span>
+    </button>
+    <ul class="claves">
+      <li>12 huéspedes</li>
+      <li>6 dormitorios</li>
+      <li>4 baños</li>
+      <li>200&nbsp;m² de casa</li>
+      <li>2.500&nbsp;m² de jardín</li>
+      <li>Piscina de temporada</li>
+      <li>Barbacoa techada</li>
+      <li>Mascotas bienvenidas</li>
+    </ul>
+    <div class="galeria-lista" hidden>
+      <figure><video src="video/dron-finca.mp4" preload="none" poster="video/dron-finca.jpg" aria-label="Vista desde el dron de la finca, el jardín y la piscina"></video></figure>
+      <figure><img src="img/galeria/g-04.jpg" alt="Comedor acristalado con cortinas de lino y sillas verdes" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-17.jpg" alt="Comedor con mesa larga de madera y sillas verdes" loading="lazy" width="1280" height="854"></figure>
+      <figure><img src="img/galeria/g-44.jpg" alt="Cocina con isla y desayuno preparado" loading="lazy" width="1025" height="1536"></figure>
+      <figure><img src="img/galeria/g-12.jpg" alt="Cocina con isla y taburetes de fibra" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-43.jpg" alt="Cocina con isla, electrodomésticos y puerta al jardín" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-11.jpg" alt="Desayuno en la cocina con aparador verde al fondo" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-16.jpg" alt="Zumo de naranja y cesta de mimbre sobre la mesa" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-05.jpg" alt="Salón con sofá claro, columna de madera y lámparas de mimbre" loading="lazy" width="1025" height="1536"></figure>
+      <figure><img src="img/galeria/g-20.jpg" alt="Salón con sofá gris y chimenea al fondo" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-40.jpg" alt="Salón con sofá gris, chimenea y lámparas encendidas" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-41.jpg" alt="Salón con columna de madera y puf de colores" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-42.jpg" alt="Chimenea con mesa de madera y puf bereber" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-10.jpg" alt="Chimenea blanca con lámpara de mimbre" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-21.jpg" alt="Mesitas de madera frente a la chimenea" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-19.jpg" alt="Rincón del salón con televisión y lámpara de pie" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-48.jpg" alt="Salita con sofá cama y estantería de bambú" loading="lazy" width="960" height="720"></figure>
+      <figure><img src="img/galeria/g-38.jpg" alt="Comedor rústico con vigas de madera y mantel de cuadros" loading="lazy" width="1350" height="1800"></figure>
+      <figure><img src="img/galeria/g-46.jpg" alt="Estufa encendida con el jardín nevado detrás" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-45.jpg" alt="Jarrón con retama en la ventana" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-37.jpg" alt="Recibidor con espejo antiguo y friso gris" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-52.jpg" alt="Pasillo con escalera de madera y espejo antiguo" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-02.jpg" alt="Dormitorio con cama doble verde y papel de flores" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-50.jpg" alt="Dormitorio con colcha verde y papel de flores" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-07.jpg" alt="Dormitorio con cama doble de madera y pared verde" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-47.jpg" alt="Dormitorio con cama doble, pared verde y espejo de fibra" loading="lazy" width="960" height="720"></figure>
+      <figure><img src="img/galeria/g-49.jpg" alt="Dormitorio con cama doble y cestas de esparto en la pared verde" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-51.jpg" alt="Dormitorio con colcha azul y pared verde" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-28.jpg" alt="Dormitorio con cama doble y papel de flores" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-29.jpg" alt="Dormitorio con perchero de madera y palmera" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-26.jpg" alt="Dormitorio con dos camas y papel de cuadros" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-27.jpg" alt="Dormitorio con dos camas de cuadros amarillos" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-30.jpg" alt="Dormitorio abuhardillado con ventana en el techo" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-31.jpg" alt="Rincón abuhardillado con pufs bajo una ventana en el techo" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-03.jpg" alt="Baño abuhardillado con ducha y lavabo de madera" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-18.jpg" alt="Baño con ducha y estantería de bambú" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-22.jpg" alt="Baño con ducha de cristal y grifería negra" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-23.jpg" alt="Ducha abuhardillada con ventana pequeña" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-24.jpg" alt="Lavabo con espejo redondo de madera" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-25.jpg" alt="Baño con escalera de bambú y ducha de cristal" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-53.jpg" alt="Baño con mueble de madera antiguo y escalera de bambú" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-54.jpg" alt="Baño abuhardillado con grifería negra" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-55.jpg" alt="Baño abuhardillado con espejo redondo" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-56.jpg" alt="Baño abuhardillado con ducha y dos ventanas" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-57.jpg" alt="Baño con alfombra de rombos y toallas en una escalera de bambú" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-01.jpg" alt="Piscina al sol con árboles altos detrás" loading="lazy" width="675" height="900"></figure>
+      <figure><img src="img/galeria/g-13.jpg" alt="Castaño grande en el jardín con flores en el muro" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-15.jpg" alt="Jardín con árboles, mesa de piedra y la piscina al fondo" loading="lazy" width="675" height="900"></figure>
+      <figure><img src="img/galeria/g-35.jpg" alt="Dos tumbonas a la sombra del castaño" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-59.jpg" alt="Hamaca entre los árboles con la piscina al fondo" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-39.jpg" alt="Pérgola de brezo junto al pozo en el jardín" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-34.jpg" alt="Mesa de piedra puesta bajo los árboles" loading="lazy" width="601" height="900"></figure>
+      <figure><img src="img/galeria/g-08.jpg" alt="Barbacoa de piedra techada en el jardín" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-09.jpg" alt="Jardín con columpios y tobogán bajo los árboles" loading="lazy" width="1200" height="900"></figure>
+      <figure><img src="img/galeria/g-14.jpg" alt="Columpios, tobogán y arenero en el jardín" loading="lazy" width="1200" height="900"></figure>
+      <figure><img src="img/galeria/g-33.jpg" alt="Huerto de aromáticas en cajones de madera" loading="lazy" width="675" height="900"></figure>
+      <figure><img src="img/galeria/g-06.jpg" alt="Terraza de la planta alta con sillones y suelo de barro" loading="lazy" width="1280" height="854"></figure>
+      <figure><img src="img/galeria/g-32.jpg" alt="Sofá y cava en la terraza al sol" loading="lazy" width="506" height="900"></figure>
+      <figure><img src="img/galeria/g-58.jpg" alt="Terraza con vistas al jardín en otoño" loading="lazy" width="960" height="1280"></figure>
+      <figure><img src="img/galeria/g-36.jpg" alt="Casita de piedra con sillones en el jardín" loading="lazy" width="601" height="900"></figure>
+    </div>
+  </section>
+  <nav class="indice" aria-label="En esta página">
+    <a href="#dentro">Dentro</a>
+    <a href="#dormitorios">Dormitorios</a>
+    <a href="#banos">Baños</a>
+    <a href="#fuera">Fuera</a>
+    <a href="#equipamiento">Equipamiento</a>
+  </nav>
+
+  <!-- Dentro -->
+  <section class="capitulo" id="dentro">
+    <div class="capitulo-cabeza">
+      <h2 class="grande seccion-titulo">Dentro</h2>
+      <p class="leer">Una planta baja abierta para estar juntos: cocina, comedores y salón con chimenea. Arriba, los dormitorios, reformados en 2023.</p>
+    </div>
+    <div class="estancias">
+      <figure class="estancia e1">
+        <div class="mini">
+          <div class="mini-pista">
+            <img src="img/esp-comedor.jpg" alt="Comedor acristalado con cortinas de lino, mesa de madera y sillas pintadas en verde" loading="lazy" width="2000" height="2995">
+            <img src="img/galeria/g-17.jpg" alt="Comedor con mesa larga de madera y sillas verdes" loading="lazy" width="1280" height="854">
+            <img src="img/comedor-acristalado-2.jpg" alt="Comedor acristalado con mesa larga de madera y lámpara de mimbre" loading="lazy" width="1080" height="1350">
+          </div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 3</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+        </div>
+        <h3>Comedor acristalado</h3>
+        <p>Una mesa larga de madera para todos, con vistas al jardín.</p>
+      </figure>
+      <figure class="estancia e2">
+        <div class="mini">
+          <div class="mini-pista">
+            <img src="img/esp-cocina.jpg" alt="Cocina con isla, taburetes de fibra y un desayuno preparado" loading="lazy" width="1025" height="1536">
+            <img src="img/galeria/g-12.jpg" alt="Cocina con isla y taburetes de fibra" loading="lazy" width="601" height="900">
+            <img src="img/galeria/g-43.jpg" alt="Cocina con isla, electrodomésticos y puerta al jardín" loading="lazy" width="960" height="1280">
+            <img src="img/galeria/g-11.jpg" alt="Desayuno en la cocina con aparador verde al fondo" loading="lazy" width="601" height="900">
+          </div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 4</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+        </div>
+        <h3>Cocina</h3>
+        <p>Totalmente equipada y con isla: lavavajillas, cafeteras, tostadora y vajilla para grupos. Es lo que más destacan los huéspedes.</p>
+      </figure>
+      <figure class="estancia e3">
+        <div class="mini">
+          <div class="mini-pista">
+            <img src="img/esp-salon.jpg" alt="Salón con sofá gris, mesa de madera, lámparas de mimbre y chimenea" loading="lazy" width="2000" height="2993">
+            <img src="img/galeria/g-05.jpg" alt="Salón con sofá claro, columna de madera y lámparas de mimbre" loading="lazy" width="1025" height="1536">
+            <img src="img/galeria/g-10.jpg" alt="Chimenea blanca con lámpara de mimbre" loading="lazy" width="601" height="900">
+            <img src="img/galeria/g-21.jpg" alt="Mesitas de madera frente a la chimenea" loading="lazy" width="601" height="900">
+            <img src="img/galeria/g-19.jpg" alt="Rincón del salón con televisión y lámpara de pie" loading="lazy" width="601" height="900">
+          </div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 5</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+        </div>
+        <h3>Salón con chimenea</h3>
+        <p>Dos ambientes, sofá cama y televisión.</p>
+      </figure>
+      <figure class="estancia e4">
+        <div class="mini">
+          <div class="mini-pista">
+            <img src="img/esp-comedor-rustico.jpg" alt="Comedor rústico con techo de vigas, mantel de cuadros y una botella de vino" loading="lazy" width="1350" height="1800">
+          </div>
+        </div>
+        <h3>Comedor rústico</h3>
+        <p>Techo de vigas y el conjunto de comedor de la abuela Aurora, restaurado con Manolo, nuestro carpintero.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Dormitorios -->
+  <section class="capitulo" id="dormitorios">
+    <div class="capitulo-cabeza">
+      <h2 class="grande seccion-titulo">Dormitorios</h2>
+      <div class="dormir-datos">
+        <p class="leer">Seis dormitorios para doce personas. Toallas y ropa de cama incluidas.</p>
+        <ul class="tabla">
+          <li><span>Dormitorios 1 a 4</span><span>Cama doble</span></li>
+          <li><span>Dormitorios 5 y 6</span><span>Dos camas individuales</span></li>
+          <li><span>Salón</span><span>Sofá cama</span></li>
+          <li><span>Bebés</span><span>Cuna incluida, de 0 a 2 años</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tira">
+      <figure><img src="img/dorm-1.jpg" alt="Dormitorio con cama doble verde, papel de flores y ventana al fondo" loading="lazy" width="675" height="900"><figcaption>Dormitorio doble</figcaption></figure>
+      <figure><img src="img/dorm-2.jpg" alt="Dormitorio con cama doble de madera, pared verde y espejo de fibra" loading="lazy" width="601" height="900"><figcaption>Dormitorio doble</figcaption></figure>
+      <figure><img src="img/dorm-3.jpg" alt="Dormitorio con cama doble, pared verde y dos cestas de esparto" loading="lazy" width="960" height="1280"><figcaption>Dormitorio doble</figcaption></figure>
+      <figure><img src="img/dorm-4.jpg" alt="Dormitorio abuhardillado con cama doble y ventana en el techo" loading="lazy" width="601" height="900"><figcaption>Dormitorio doble</figcaption></figure>
+      <figure><img src="img/dorm-5.jpg" alt="Dormitorio con dos camas y papel de cuadros" loading="lazy" width="601" height="900"><figcaption>Dormitorio con dos camas</figcaption></figure>
+      <figure><img src="img/dorm-6.jpg" alt="Dormitorio con dos camas y ropa de cama de cuadros amarillos" loading="lazy" width="601" height="900"><figcaption>Dormitorio con dos camas</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Baños -->
+  <section class="capitulo" id="banos">
+    <div class="capitulo-cabeza">
+      <h2 class="grande seccion-titulo">Baños</h2>
+      <p class="leer">Cuatro baños, todos con ducha.</p>
+    </div>
+    <div class="visor">
+      <div class="visor-pista" tabindex="0" role="region" aria-label="Fotos de los baños. Arrastra o usa las flechas para ver más">
+        <figure><img src="img/bano-1.jpg" alt="Baño abuhardillado con plato de ducha, lavabo blanco y mueble de madera" loading="lazy" width="601" height="900"></figure>
+        <figure><img src="img/bano-2.jpg" alt="Baño con ducha de cristal y grifería negra, inodoro y lavabo con mueble de madera" loading="lazy" width="601" height="900"></figure>
+        <figure><img src="img/bano-3.jpg" alt="Baño con lavabo blanco, toallero de escalera de bambú y ducha al fondo" loading="lazy" width="601" height="900"></figure>
+        <figure><img src="img/bano-4.jpg" alt="Lavabo con espejo redondo de madera y grifo negro" loading="lazy" width="601" height="900"></figure>
+        <figure><img src="img/bano-5.jpg" alt="Ducha abuhardillada con alicatado gris y ventana pequeña" loading="lazy" width="601" height="900"></figure>
+        <figure><img src="img/bano-6.jpg" alt="Baño abuhardillado con espejo negro, lavabo de madera y ducha bajo la ventana" loading="lazy" width="960" height="1280"></figure>
+        <figure><img src="img/bano-7.jpg" alt="Baño con alfombra de rombos, toallas en una escalera de bambú y ducha de cristal" loading="lazy" width="960" height="1280"></figure>
+      </div>
+      <div class="visor-flechas">
+        <button type="button" class="caja" data-visor="-1" aria-label="Fotos anteriores">←</button>
+        <button type="button" class="caja" data-visor="1" aria-label="Fotos siguientes">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fuera -->
+  <section class="capitulo" id="fuera">
+    <div class="capitulo-cabeza">
+      <h2 class="grande seccion-titulo">Fuera</h2>
+      <p class="leer">2.500&nbsp;m² de jardín con piscina de temporada, barbacoa y sitio para jugar.</p>
+    </div>
+    <div class="fuera">
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
+              <img src="img/piscina-vertical.jpg" alt="Piscina privada al sol con árboles altos detrás" loading="lazy" width="675" height="900">
+              <img src="img/piscina-2.jpg" alt="Tumbonas en el césped con la piscina y la sierra al fondo" loading="lazy" width="1080" height="1350">
+              <img src="img/piscina-3.jpg" alt="Piscina rodeada de césped bajo un cielo azul" loading="lazy" width="720" height="1280">
+            </div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 3</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          </div>
+          <h3>Piscina</h3>
+          <p>Privada y al aire libre. Se abre según la temporada, así que pregúntanos si estará abierta en tus fechas.</p>
+        </figure>
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
+              <img src="img/tumbonas-arbol.jpg" alt="Dos tumbonas a la sombra de un castaño en el jardín" loading="lazy" width="1080" height="1350">
+              <img src="img/galeria/g-13.jpg" alt="Castaño grande en el jardín con flores en el muro" loading="lazy" width="960" height="1280">
+              <img src="img/galeria/g-15.jpg" alt="Jardín con árboles, mesa de piedra y la piscina al fondo" loading="lazy" width="675" height="900">
+            </div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 3</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          </div>
+          <h3>Jardín</h3>
+          <p>Perales, un castaño, rosales y lilas. Sombra a cualquier hora, donde podrás pasar las tardes descansando.</p>
+        </figure>
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
+              <img src="img/hamaca.jpg" alt="Hamaca colgada entre los árboles con la piscina al fondo" loading="lazy" width="960" height="1280">
+            </div>
+          </div>
+          <h3>Hamaca</h3>
+          <p>Colgada entre los frutales, para la siesta con la piscina al fondo.</p>
+        </figure>
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
+              <img src="img/huerto.jpg" alt="Huerto de aromáticas en cajones de madera" loading="lazy" width="675" height="900">
+            </div>
+          </div>
+          <h3>Huerto</h3>
+          <p>Aromáticas en cajones de madera, a mano para tus recetas.</p>
+        </figure>
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
+              <img src="img/pingpong-piscina.jpg" alt="Mesa de ping-pong en el jardín con la piscina al fondo" loading="lazy" width="1080" height="1440">
+              <img src="img/juegos-2.jpg" alt="Mesa de ping-pong a la sombra de los árboles" loading="lazy" width="1080" height="1440">
+              <img src="img/juegos-3.jpg" alt="Palas sobre la mesa de ping-pong" loading="lazy" width="1080" height="1440">
+              <img src="img/juegos-4.jpg" alt="Futbolín con un perro dormido debajo" loading="lazy" width="1080" height="1350">
+            </div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 4</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          </div>
+          <h3>Juegos</h3>
+          <p>Ping-pong, futbolín y dardos para las tardes largas.</p>
+        </figure>
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
+              <img src="img/barbacoa.jpg" alt="Barbacoa de piedra con tejadillo" loading="lazy" width="675" height="900">
+            </div>
+          </div>
+          <h3>Barbacoa techada</h3>
+          <p>De piedra, con un comedor cubierto al lado para los días frescos.</p>
+        </figure>
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
+              <img src="img/columpios.jpg" alt="Columpios y tobogán bajo los árboles" loading="lazy" width="1200" height="900">
+              <img src="img/galeria/g-09.jpg" alt="Jardín con columpios y tobogán bajo los árboles" loading="lazy" width="1200" height="900">
+            </div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 2</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          </div>
+          <h3>Para los niños</h3>
+          <p>Columpios, tobogán, portería y sitio de sobra para correr.</p>
+        </figure>
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
+              <img src="img/mesa-exterior.jpg" alt="Mesa puesta en el jardín para una celebración" loading="lazy" width="1080" height="810">
+              <img src="img/galeria/g-34.jpg" alt="Mesa de piedra puesta bajo los árboles" loading="lazy" width="601" height="900">
+              <img src="img/comidas-3.jpg" alt="Mesa con mantel de cuadros puesta en el jardín" loading="lazy" width="1080" height="1350">
+            </div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 3</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          </div>
+          <h3>Comidas fuera</h3>
+          <p>Varias mesas en el jardín, una de ellas de piedra bajo los árboles.</p>
+        </figure>
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
+              <img src="img/perros-jardin.jpg" alt="Una chica juega con dos perros en el muro de piedra del jardín" loading="lazy" width="1080" height="1350">
+              <img src="img/perro-2.jpg" alt="Dos perros en el jardín junto a una cesta de castañas" loading="lazy" width="1080" height="1350">
+              <img src="img/perro-3.jpg" alt="Dos perros junto a una carretilla en el jardín" loading="lazy" width="1440" height="1440">
+              <img src="img/perro-4.jpg" alt="Perro tumbado en el césped junto a la piscina" loading="lazy" width="1080" height="1920">
+            </div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 4</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          </div>
+          <h3>Con tu perro</h3>
+          <p>Los perros también vienen, y tienen jardín de sobra para correr.</p>
+        </figure>
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
+              <img src="img/galeria/g-58.jpg" alt="Terraza con vistas al jardín en otoño" loading="lazy" width="960" height="1280">
+              <img src="img/terraza.jpg" alt="Copas de cava en la terraza de la planta alta" loading="lazy" width="1034" height="1293">
+              <img src="img/galeria/g-06.jpg" alt="Terraza de la planta alta con sillones y suelo de barro" loading="lazy" width="1280" height="854">
+            </div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 3</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          </div>
+          <h3>Terraza</h3>
+          <p>En la planta alta, con vistas a la sierra.</p>
+        </figure>
+    </div>
+  </section>
+
+  <!-- Equipamiento -->
+  <section class="capitulo equipo" id="equipamiento">
+    <h2 class="grande seccion-titulo">Equipamiento</h2>
+    <ul class="equipo-lista">
+      <li><b>Cocina equipada</b><span>Lavavajillas, nevera, cafeteras, tostadora, sartenes y vajilla para grupos.</span></li>
+      <li><b>Calefacción</b><span>Estufa de pellets y chimenea; la casa se caldea bien en invierno.</span></li>
+      <li><b>Wifi</b><span>En toda la casa.</span></li>
+      <li><b>Ropa de cama y toallas</b><span>Incluidas en la estancia.</span></li>
+      <li><b>Parking</b><span>Privado, dentro de la finca.</span></li>
+      <li><b>Mascotas</b><span>Bienvenidas.</span></li>
+      <li><b>Piscina</b><span>Privada, al aire libre, de temporada.</span></li>
+      <li><b>Barbacoa</b><span>De piedra, techada, con menaje para usarla.</span></li>
+    </ul>
+  </section>
+
+  <!-- Reservar -->
+  <section class="resumen">
+    <p class="leer">Hasta doce personas y sus perros, a una hora de Madrid. Escríbenos con las fechas o resérvala en Booking.</p>
+    <div class="botones">
+      <a class="caja llena" href="index.html#reservar">Reservar <span class="flecha">→</span></a>
+      <a class="caja" href="index.html">Volver al inicio <span class="flecha">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie-cols">
+    <div>
+      <p class="marca">La Finca de Aurora</p>
+      <p class="gris">Casa rural para grupos y familias<br>en la Sierra de Guadarrama</p>
+    </div>
+    <div>
+      <p>Calle Tejera, 40410 San Rafael<br>Segovia</p>
+      <p style="margin-top:14px"><a class="enlace-azul" href="mailto:lafincadeaurora@gmail.com">lafincadeaurora@gmail.com</a></p>
+    </div>
+    <nav aria-label="Pie">
+      <a class="subrayado" href="index.html">Inicio</a>
+      <a class="subrayado" href="espacios.html">Espacios</a>
+      <a class="subrayado" href="opiniones.html">Opiniones</a>
+      <a class="subrayado" href="index.html#reservar">Reservar</a>
+    </nav>
+    <div class="redes">
+      <a href="https://www.instagram.com/lafincadeaurora/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.booking.com/hotel/es/la-finca-de-aurora.es.html" target="_blank" rel="noopener">Booking</a>
+    </div>
+  </div>
+  <div class="pie-gigante" aria-hidden="true">
+    <span class="logo-dibujo"></span>
+  </div>
+  <div class="pie-legal"><span>Licencia VUT40/635</span><span>© La Finca de Aurora</span></div>
+</footer>
+
+<dialog class="lupa" aria-label="Foto ampliada">
+  <img src="" alt="">
+  <video class="lupa-video" controls playsinline loop muted hidden></video>
+  <span class="lupa-cuenta"></span>
+  <button type="button" class="caja lupa-cerrar">Cerrar</button>
+  <button type="button" class="caja lupa-ant" aria-label="Foto anterior">←</button>
+  <button type="button" class="caja lupa-sig" aria-label="Foto siguiente">→</button>
+</dialog>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cab = document.getElementById('cabecera');
+  cab.classList.add('clara');
+  var partes = [cab.querySelector('.nav'), cab.querySelector('.logo-dibujo'), cab.querySelector('.derecha')];
+  // cada parte de la barra se pone blanca si tiene una foto debajo
+  // ¿hay una foto o un vídeo justo en ese punto? (también fotos de visores y galerías)
+  function hayFoto(el, x, y) {
+    if (el.closest('[data-foto]')) return true;
+    if (el.tagName === 'IMG' || el.tagName === 'VIDEO') return true;
+    var cont = el.closest('figure, .foto-grande, .mini, .visor-pista, .biblio-pista, .cita-fotos');
+    if (!cont) return false;
+    var medios = cont.querySelectorAll('img, video');
+    for (var m = 0; m < medios.length; m++) {
+      var r = medios[m].getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return true;
+    }
+    return false;
+  }
+  function pintar() {
+    partes.forEach(function (el) {
+      var r = el.getBoundingClientRect(), y = r.top + r.height / 2;
+      var foto = [r.left + 2, r.left + r.width / 2, r.right - 2].every(function (x) {
+        var debajo = document.elementsFromPoint(x, y);
+        for (var i = 0; i < debajo.length; i++) {
+          if (cab.contains(debajo[i])) continue;
+          return hayFoto(debajo[i], x, y);
+        }
+        return false;
+      });
+      el.classList.toggle('blanco', foto);
+    });
+  }
+  // foto ampliada
+  var lupa = document.querySelector('.lupa'), lupaImg = lupa.querySelector('img'), lupaVid = lupa.querySelector('video'), lupaCuenta = lupa.querySelector('.lupa-cuenta');
+  var lupaFotos = [], lupaI = 0;
+  function verLupa(i) {
+    lupaI = (i + lupaFotos.length) % lupaFotos.length;
+    var el = lupaFotos[lupaI], img = el.tagName === 'IMG' ? el : el.querySelector('img'), vid = el.tagName === 'IMG' ? null : el.querySelector('video');
+    if (vid) {
+      lupaImg.hidden = true; lupaVid.hidden = false;
+      if (lupaVid.getAttribute('src') !== vid.getAttribute('src')) { lupaVid.src = vid.getAttribute('src'); lupaVid.poster = vid.getAttribute('poster'); }
+      lupaVid.setAttribute('aria-label', vid.getAttribute('aria-label'));
+      var pv = lupaVid.play(); if (pv && pv.catch) pv.catch(function () {});
+    } else {
+      lupaVid.pause(); lupaVid.hidden = true; lupaImg.hidden = false;
+      lupaImg.src = img.src; lupaImg.alt = img.alt;
+    }
+    lupaCuenta.textContent = (lupaI + 1) + ' / ' + lupaFotos.length;
+  }
+  var lupaVuelta = null;
+  function abrirLupa(fotos, i, vuelta) { lupaFotos = fotos; lupaVuelta = vuelta || null; verLupa(i); lupa.showModal(); }
+  lupa.querySelector('.lupa-cerrar').addEventListener('click', function () { lupa.close(); });
+  lupa.querySelector('.lupa-ant').addEventListener('click', function () { verLupa(lupaI - 1); });
+  lupa.querySelector('.lupa-sig').addEventListener('click', function () { verLupa(lupaI + 1); });
+  lupa.addEventListener('click', function (e) { if (e.target === lupa) lupa.close(); });
+  lupa.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') verLupa(lupaI - 1);
+    if (e.key === 'ArrowRight') verLupa(lupaI + 1);
+  });
+  lupa.addEventListener('close', function () {
+    lupaVid.pause();
+    var f = lupaVuelta || lupaFotos[lupaI];
+    if (f) f.focus({ preventScroll: true });
+  });
+  // vídeo del dron: arranca solo, sin sonido; no se mueve si el sistema pide menos movimiento
+  var dron = document.querySelector('.dron');
+  if (dron && !reduce) { var p = dron.play(); if (p && p.catch) p.catch(function () {}); }
+  var grande = document.querySelector('.foto-grande');
+  if (grande) {
+    var todas = Array.prototype.slice.call(document.querySelectorAll('.galeria-lista figure'));
+    // el vídeo abre el vídeo en grande; el botón abre la primera foto
+    grande.addEventListener('click', function (e) { abrirLupa(todas, e.target.closest('.ver-todas') ? 1 : 0, grande); });
+  }
+
+  var pend = false;
+  window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; pintar(); }); } }, { passive: true });
+  window.addEventListener('resize', pintar);
+  pintar();
+  function menuMovil(abrir) {
+    cab.classList.toggle('abierta', abrir);
+    var b = document.getElementById('menu-movil');
+    b.setAttribute('aria-expanded', abrir);
+    b.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    document.documentElement.style.overflow = abrir ? 'hidden' : '';
+  }
+  document.querySelectorAll('.menu-panel a').forEach(function (a) { a.addEventListener('click', function () { menuMovil(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cab.classList.contains('abierta')) { menuMovil(false); document.getElementById('menu-movil').focus(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 860 && cab.classList.contains('abierta')) menuMovil(false); });
+  var bm = document.getElementById('menu-movil');
+  bm.addEventListener('click', function () {
+    menuMovil(!cab.classList.contains('abierta'));
+  });
+  document.querySelectorAll('.indice a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var d = document.querySelector(a.getAttribute('href')); if (!d) return;
+      e.preventDefault();
+      window.scrollTo({ top: d.getBoundingClientRect().top + window.scrollY - 90, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+  // visor de fotos: flechas y arrastre con el ratón (en móvil se desliza con el dedo)
+  document.querySelectorAll('.visor').forEach(function (v) {
+    var pista = v.querySelector('.visor-pista');
+    var ant = v.querySelector('[data-visor="-1"]'), sig = v.querySelector('[data-visor="1"]');
+    function puntos() { var f = pista.children, o = f[0].offsetLeft, r = []; for (var i = 0; i < f.length; i++) r.push(f[i].offsetLeft - o); return r; }
+    function ir(x) { pista.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); }
+    function estado() {
+      ant.disabled = pista.scrollLeft <= 2;
+      sig.disabled = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 2;
+    }
+    [ant, sig].forEach(function (b) {
+      b.addEventListener('click', function () {
+        var pt = puntos(), x = pista.scrollLeft, d = Number(b.dataset.visor), destino = d > 0 ? pista.scrollWidth : 0;
+        if (d > 0) { for (var i = 0; i < pt.length; i++) if (pt[i] > x + 4) { destino = pt[i]; break; } }
+        else { for (var j = pt.length - 1; j >= 0; j--) if (pt[j] < x - 4) { destino = pt[j]; break; } }
+        ir(destino);
+      });
+    });
+    var x0 = 0, s0 = 0, abajo = false, movido = false;
+    pista.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      abajo = true; movido = false; x0 = e.clientX; s0 = pista.scrollLeft;
+    });
+    pista.addEventListener('pointermove', function (e) {
+      if (!abajo) return;
+      if (!movido && Math.abs(e.clientX - x0) > 6) {
+        movido = true; pista.classList.add('arrastra'); pista.setPointerCapture(e.pointerId);
+      }
+      if (movido) pista.scrollLeft = s0 - (e.clientX - x0);
+    });
+    function soltar() {
+      if (!abajo) return; abajo = false;
+      if (!movido) return;
+      var pt = puntos(), x = pista.scrollLeft, destino = pt[0];
+      pt.forEach(function (q) { if (Math.abs(q - x) < Math.abs(destino - x)) destino = q; });
+      pista.classList.remove('arrastra');
+      ir(destino);
+    }
+    // pulsar una foto la abre en grande (si no se ha arrastrado)
+    var figs = Array.prototype.slice.call(pista.querySelectorAll('figure'));
+    figs.forEach(function (f, i) {
+      f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ver en grande: ' + f.querySelector('img').alt);
+      f.addEventListener('click', function () { if (movido) { movido = false; return; } abrirLupa(figs, i); });
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirLupa(figs, i); } });
+    });
+    pista.addEventListener('pointerup', soltar);
+    pista.addEventListener('lostpointercapture', soltar);
+    pista.addEventListener('pointercancel', soltar);
+    pista.addEventListener('scroll', estado, { passive: true });
+    window.addEventListener('resize', estado);
+    estado();
+  });
+  // dormitorios y fuera: pulsar una foto la abre en grande
+  // mini visores: flechas, arrastre con el ratón y foto en grande
+  document.querySelectorAll('.mini').forEach(function (m) {
+    var pista = m.querySelector('.mini-pista'), fotos = Array.prototype.slice.call(pista.querySelectorAll('img'));
+    var fig = m.closest('figure'), cuenta = m.querySelector('.mini-cuenta'), flechas = m.querySelectorAll('.mini-flecha');
+    // en Fuera, todas las fotos de un sitio con la forma de la primera
+    if (fotos.length > 1 && m.closest('.fuera')) {
+      var r = fotos[0].getAttribute('width') + ' / ' + fotos[0].getAttribute('height');
+      fotos.forEach(function (f) { f.style.aspectRatio = r; });
+    }
+    function actual() { return Math.round(pista.scrollLeft / pista.clientWidth) || 0; }
+    function ir(i) { i = Math.max(0, Math.min(fotos.length - 1, i)); pista.scrollTo({ left: i * pista.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); }
+    function estado() {
+      if (!cuenta) return; var i = actual();
+      cuenta.textContent = (i + 1) + ' / ' + fotos.length;
+      flechas[0].disabled = i === 0; flechas[1].disabled = i === fotos.length - 1;
+    }
+    flechas.forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); ir(actual() + Number(b.dataset.mini)); }); });
+    pista.addEventListener('scroll', estado, { passive: true }); estado();
+    var x0 = 0, s0 = 0, abajo = false, movido = false;
+    pista.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || fotos.length < 2) return;
+      abajo = true; movido = false; x0 = e.clientX; s0 = pista.scrollLeft;
+    });
+    pista.addEventListener('pointermove', function (e) {
+      if (!abajo) return;
+      if (!movido && Math.abs(e.clientX - x0) > 6) { movido = true; pista.classList.add('arrastra'); pista.setPointerCapture(e.pointerId); }
+      if (movido) pista.scrollLeft = s0 - (e.clientX - x0);
+    });
+    function soltar() {
+      if (!abajo) return; abajo = false;
+      if (!movido) return;
+      pista.classList.remove('arrastra'); ir(actual());
+    }
+    pista.addEventListener('pointerup', soltar);
+    pista.addEventListener('lostpointercapture', soltar);
+    pista.addEventListener('pointercancel', soltar);
+    fotos.forEach(function (f, i) {
+      f.addEventListener('click', function () { if (movido) { movido = false; return; } abrirLupa(fotos, i, fig); });
+    });
+    fig.tabIndex = 0; fig.setAttribute('role', 'button'); fig.setAttribute('aria-label', 'Ver en grande: ' + fotos[0].alt);
+    fig.addEventListener('keydown', function (e) {
+      if (e.target !== fig) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirLupa(fotos, actual(), fig); }
+    });
+  });
+  document.querySelectorAll('.tira').forEach(function (t) {
+    var figs = Array.prototype.slice.call(t.querySelectorAll('figure'));
+    figs.forEach(function (f, i) {
+      f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ver en grande: ' + f.querySelector('img').alt);
+      f.addEventListener('click', function (e) { if (e.target.tagName === 'IMG') abrirLupa(figs, i); });
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirLupa(figs, i); } });
+    });
+  });
+})();
+
+  // ---------- la barra desaparece si se solapa con texto ----------
+  (function () {
+    var barra = document.getElementById('cabecera');
+    if (!barra) return;
+    var piezas = [barra.querySelector('.logo-sombra'), barra.querySelector('.derecha')].filter(Boolean);
+    var selTexto = 'main h1, main h2, main h3, main p, main blockquote, main cite, main li, main figcaption, main a, main label, main select, main button, main .cuantas, .pie p, .pie a, .pie span';
+    function choca() {
+      if (barra.classList.contains('abierta') || barra.contains(document.activeElement)) return false;
+      var cajas = piezas.map(function (p) { return p.getBoundingClientRect(); });
+      var abajo = Math.max.apply(null, cajas.map(function (c) { return c.bottom; })) + 6;
+      var textos = document.querySelectorAll(selTexto);
+      for (var i = 0; i < textos.length; i++) {
+        var el = textos[i], r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > abajo || !r.width) continue;
+        // se miran las líneas de texto reales, no la caja entera
+        var rango = document.createRange(); rango.selectNodeContents(el);
+        var lineas = rango.getClientRects();
+        for (var j = 0; j < lineas.length; j++) {
+          var l = lineas[j];
+          if (!l.width || l.bottom < 0 || l.top > abajo) continue;
+          for (var k = 0; k < cajas.length; k++) {
+            var c = cajas[k];
+            if (l.left < c.right + 6 && l.right > c.left - 6 && l.top < c.bottom + 6 && l.bottom > c.top - 6) return true;
+          }
+        }
+      }
+      // también se aparta sobre las fotos de la biblioteca de la portada
+      var fotos = document.querySelectorAll('.biblio-pista img');
+      for (var m = 0; m < fotos.length; m++) {
+        var f = fotos[m].getBoundingClientRect();
+        if (!f.width || f.bottom < 0 || f.top > abajo) continue;
+        for (var n = 0; n < cajas.length; n++) {
+          var q = cajas[n];
+          if (f.left < q.right && f.right > q.left && f.top < q.bottom && f.bottom > q.top) return true;
+        }
+      }
+      return false;
+    }
+    var pendiente = false;
+    function mirar() { pendiente = false; barra.classList.toggle('oculta', choca()); }
+    function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(mirar); } }
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    barra.addEventListener('focusin', function () { barra.classList.remove('oculta'); });
+    mirar();
+  })();
+</script>
+</body>
+</html>
