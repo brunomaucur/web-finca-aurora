@@ -526,6 +526,7 @@
     .caja:hover, .cabecera:not(.clara) .caja:hover, .cabecera.clara .caja:hover { background: transparent; color: inherit; border-color: currentColor; }
     .botones .caja.llena:hover { background: var(--pizarra); border-color: var(--pizarra); color: var(--blanco); }
   }
+  .lupa { touch-action: pan-y pinch-zoom; }
 </style>
 </head>
 <body>
@@ -712,6 +713,14 @@
   lupa.querySelector('.lupa-ant').addEventListener('click', function () { verLupa(lupaI - 1); });
   lupa.querySelector('.lupa-sig').addEventListener('click', function () { verLupa(lupaI + 1); });
   lupa.addEventListener('click', function (e) { if (e.target === lupa) lupa.close(); });
+  // deslizar con el dedo para pasar de foto
+  var dedoX = null, dedoY = 0;
+  lupa.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) { dedoX = null; return; } dedoX = e.touches[0].clientX; dedoY = e.touches[0].clientY; }, { passive: true });
+  lupa.addEventListener('touchend', function (e) {
+    if (dedoX === null) return;
+    var t = e.changedTouches[0], dx = t.clientX - dedoX, dy = t.clientY - dedoY; dedoX = null;
+    if (lupaFotos.length > 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) verLupa(lupaI + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   lupa.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') verLupa(lupaI - 1);
     if (e.key === 'ArrowRight') verLupa(lupaI + 1);
