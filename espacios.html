@@ -471,6 +471,16 @@
     .botones .caja.llena:hover { background: var(--pizarra); border-color: var(--pizarra); color: var(--blanco); }
   }
   .lupa { touch-action: pan-y pinch-zoom; }
+  /* icono del menú del móvil en SVG (las rayas hechas con cajas no se veían en algunos móviles) */
+  @media (max-width: 860px) {
+    .menu-movil { -webkit-appearance: none; appearance: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-right: -10px; border: 0; background: none; color: inherit; }
+    .menu-movil svg { display: block; width: 24px; height: 24px; }
+    .menu-movil .ico-cerrar { display: none; }
+    .cabecera.abierta .menu-movil .ico-abrir { display: none; }
+    .cabecera.abierta .menu-movil .ico-cerrar { display: block; }
+    .cabecera .derecha.blanco .menu-movil svg { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .8)) drop-shadow(0 1px 5px rgba(0, 0, 0, .5)); }
+    .cabecera.solida .menu-movil svg, .cabecera.abierta .menu-movil svg { filter: none; }
+  }
 </style>
 </head>
 <body>
@@ -487,7 +497,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
     </a>
     <a class="caja" href="index.html#reservar">Reservar <span class="flecha">→</span></a>
-    <button class="menu-movil" type="button" id="menu-movil" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú"><span></span><span></span></button>
+    <button class="menu-movil" type="button" id="menu-movil" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú"><svg class="ico-abrir" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg><svg class="ico-cerrar" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
   <nav class="menu-panel" id="menu-panel" aria-label="Menú">
     <a href="index.html">Inicio</a>
