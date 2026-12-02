@@ -479,7 +479,7 @@
     .cabecera.abierta .menu-movil .ico-abrir { display: none; }
     .cabecera.abierta .menu-movil .ico-cerrar { display: block; }
     .cabecera .derecha.blanco .menu-movil svg { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .8)) drop-shadow(0 1px 5px rgba(0, 0, 0, .5)); }
-    .cabecera.solida .menu-movil svg, .cabecera.abierta .menu-movil svg { filter: none; }
+    .cabecera.solida .menu-movil svg, .cabecera.abierta .menu-movil svg { filter: none !important; }
   }
   /* si una foto no tiene la forma del recuadro, el recuadro se adapta a ella (sin bordes) */
   .fuera .mini-pista, .tira .mini-pista { align-items: flex-start; transition: height .35s ease; }
@@ -497,6 +497,9 @@
   /* «Ver las fotos» en cristal, como el sello de la portada */
   .ver-todas { background: rgba(20, 22, 21, .28); color: var(--blanco); border: 1px solid rgba(255, 255, 255, .4); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
   .foto-grande:hover .ver-todas { background: rgba(255, 255, 255, .9); color: var(--tinta); border-color: rgba(255, 255, 255, .9); }
+  /* en el móvil, nada de recuadros ni sombreados al tocar o al cerrar una foto */
+  * { -webkit-tap-highlight-color: transparent; }
+  figure:focus:not(:focus-visible), button:focus:not(:focus-visible), a:focus:not(:focus-visible), [tabindex]:focus:not(:focus-visible) { outline: none; }
 </style>
 </head>
 <body>
@@ -1090,7 +1093,8 @@
   lupa.addEventListener('close', function () {
     lupaVid.pause();
     var f = lupaVuelta || lupaFotos[lupaI];
-    if (f) f.focus({ preventScroll: true });
+    if (f && window.usaTeclado) f.focus({ preventScroll: true });
+    if (document.activeElement && !window.usaTeclado && document.activeElement !== document.body) document.activeElement.blur();
   });
   // vídeo del dron: arranca solo, sin sonido; no se mueve si el sistema pide menos movimiento
   var dron = document.querySelector('.dron');
@@ -1301,12 +1305,17 @@
         if (h) pista.style.height = h + 'px';
       }
       var pend = false;
-      pista.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; alto(); }); } }, { passive: true });
+      var espera = null;
+      pista.addEventListener('scroll', function () { clearTimeout(espera); espera = setTimeout(alto, 140); }, { passive: true });
       fotos.forEach(function (im) { if (!im.complete) im.addEventListener('load', forma); });
       window.addEventListener('resize', alto);
       forma();
     });
   })();
+
+  // solo se devuelve el foco a la foto si se está usando el teclado (en el móvil no queda marcada)
+  document.addEventListener('keydown', function () { window.usaTeclado = true; }, true);
+  document.addEventListener('pointerdown', function () { window.usaTeclado = false; }, true);
 </script>
 </body>
 </html>
