@@ -481,8 +481,9 @@
     .cabecera .derecha.blanco .menu-movil svg { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .8)) drop-shadow(0 1px 5px rgba(0, 0, 0, .5)); }
     .cabecera.solida .menu-movil svg, .cabecera.abierta .menu-movil svg { filter: none; }
   }
-  /* si la foto no tiene la forma del marco (horizontal en un marco vertical o al revés), se ve entera */
-  .entera { object-fit: contain !important; background: #f2efea; }
+  /* si una foto no tiene la forma del recuadro, el recuadro se adapta a ella (sin bordes) */
+  .fuera .mini-pista, .tira .mini-pista { align-items: flex-start; transition: height .35s ease; }
+  .mini-pista img.natural { aspect-ratio: auto !important; height: auto !important; }
 </style>
 </head>
 <body>
@@ -564,7 +565,7 @@
       <figure><img src="img/nina/n0036-1600.webp" srcset="img/nina/n0036-800.webp 800w, img/nina/n0036-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde salvia, cabecero de madera y espejo de fibra" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0128-1600.webp" srcset="img/nina/n0128-800.webp 800w, img/nina/n0128-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble abuhardillado con ventana en el techo" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0134-1600.webp" srcset="img/nina/n0134-800.webp 800w, img/nina/n0134-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0139-1600.webp" srcset="img/nina/n0139-800.webp 800w, img/nina/n0139-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600"></figure>
+      <figure><img src="img/nina/n0139-1600.webp" srcset="img/nina/n0139-800.webp 800w, img/nina/n0139-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas y papel de cuadros" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0138-1600.webp" srcset="img/nina/n0138-800.webp 800w, img/nina/n0138-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas, papel de cuadros y cabezas de esparto" loading="lazy" width="1600" height="1067"></figure>
       <figure><img src="img/nina/n0135-1600.webp" srcset="img/nina/n0135-800.webp 800w, img/nina/n0135-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas bajo el techo inclinado" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0146-1600.webp" srcset="img/nina/n0146-800.webp 800w, img/nina/n0146-1600.webp 1600w" sizes="100vw" alt="Baño abuhardillado con ducha, lavabo y mueble de madera" loading="lazy" width="1067" height="1600"></figure>
@@ -780,8 +781,8 @@
       <figure>
         <div class="mini">
           <div class="mini-pista">
+            <img src="img/nina/n0139-1600.webp" srcset="img/nina/n0139-800.webp 800w, img/nina/n0139-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0138-1600.webp" srcset="img/nina/n0138-800.webp 800w, img/nina/n0138-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas, papel de cuadros y cabezas de esparto" loading="lazy" width="1600" height="1067">
-            <img src="img/nina/n0139-1600.webp" srcset="img/nina/n0139-800.webp 800w, img/nina/n0139-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0143-1600.webp" srcset="img/nina/n0143-800.webp 800w, img/nina/n0143-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0142-1600.webp" srcset="img/nina/n0142-800.webp 800w, img/nina/n0142-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0141-1600.webp" srcset="img/nina/n0141-800.webp 800w, img/nina/n0141-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600">
@@ -1266,19 +1267,31 @@
     mirar();
   })();
 
-  // fotos que no caben en su marco: se muestran enteras en vez de recortadas
+  // fotos que no tienen la forma del recuadro: el recuadro cambia de tamaño con cada foto
   (function () {
-    var sel = '.mini-pista img, .visor-pista img, .tira img';
-    function ajustar(im) {
-      var r = im.getBoundingClientRect();
-      if (!r.width || !r.height || !im.naturalWidth) return;
-      var marco = r.width / r.height, foto = im.naturalWidth / im.naturalHeight;
-      im.classList.toggle('entera', Math.abs(Math.log(foto / marco)) > 0.28);
-    }
-    function todas() { document.querySelectorAll(sel).forEach(ajustar); }
-    document.querySelectorAll(sel).forEach(function (im) { if (im.complete) ajustar(im); else im.addEventListener('load', function () { ajustar(im); }); });
-    window.addEventListener('resize', todas);
-    window.addEventListener('load', todas);
+    var minis = document.querySelectorAll('.fuera .mini, .tira .mini');
+    minis.forEach(function (m) {
+      var pista = m.querySelector('.mini-pista'), fotos = Array.prototype.slice.call(pista.querySelectorAll('img'));
+      var enTira = !!m.closest('.tira');
+      function forma() {
+        var base = enTira ? 4 / 5 : (fotos[0].naturalWidth / fotos[0].naturalHeight || 1);
+        fotos.forEach(function (im) {
+          if (!im.naturalWidth) return;
+          im.classList.toggle('natural', Math.abs(Math.log((im.naturalWidth / im.naturalHeight) / base)) > 0.2);
+        });
+        alto();
+      }
+      function alto() {
+        var i = Math.round(pista.scrollLeft / (pista.clientWidth || 1)) || 0, im = fotos[Math.min(i, fotos.length - 1)];
+        var h = im.getBoundingClientRect().height;
+        if (h) pista.style.height = h + 'px';
+      }
+      var pend = false;
+      pista.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; alto(); }); } }, { passive: true });
+      fotos.forEach(function (im) { if (!im.complete) im.addEventListener('load', forma); });
+      window.addEventListener('resize', alto);
+      forma();
+    });
   })();
 </script>
 </body>
