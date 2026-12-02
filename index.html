@@ -389,6 +389,17 @@
     .opiniones-cabeza { flex-direction: column; }
     .opiniones-cabeza h2 { text-align: left; }
   }
+  /* sello de cristal con la nota de Booking sobre la foto de la portada */
+  .sello-nota { position: absolute; right: var(--m); bottom: clamp(18px, 3vh, 36px); z-index: 4; display: grid; grid-template-columns: auto auto; column-gap: 14px; row-gap: 2px; align-items: center; padding: 14px 18px; color: var(--blanco); background: rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgba(255, 255, 255, .35); box-shadow: 0 8px 30px rgba(0, 0, 0, .18); transition: background .3s; }
+  .sello-nota:hover { background: rgba(255, 255, 255, .24); }
+  .sello-nota b { grid-row: 1 / span 2; font-weight: 400; font-size: 40px; letter-spacing: -.04em; line-height: 1; }
+  .sello-estrellas { font-size: 13px; letter-spacing: 2px; color: #f3d58a; }
+  .sello-texto { font-size: 13px; line-height: 1.3; opacity: .95; }
+  @media (max-width: 860px) {
+    .sello-nota { top: 92px; bottom: auto; right: auto; left: var(--m); padding: 10px 14px; column-gap: 10px; }
+    .sello-nota b { font-size: 30px; }
+    .sello-texto { font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -431,6 +442,11 @@
       <div class="portada-texto" id="titulo">
         <h1 class="grande" data-letras>La Finca<br>de Aurora</h1>
       </div>
+      <a class="sello-nota" href="opiniones.html" aria-label="9,8 sobre 10 en Booking, con 44 opiniones. Ver las opiniones">
+        <b>9,8</b>
+        <span class="sello-estrellas" aria-hidden="true">★★★★★</span>
+        <span class="sello-texto">Excepcional<br>44 opiniones en Booking</span>
+      </a>
     </div>
   </section>
 
