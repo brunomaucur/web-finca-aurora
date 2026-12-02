@@ -484,6 +484,19 @@
   /* si una foto no tiene la forma del recuadro, el recuadro se adapta a ella (sin bordes) */
   .fuera .mini-pista, .tira .mini-pista { align-items: flex-start; transition: height .35s ease; }
   .mini-pista img.natural { aspect-ratio: auto !important; height: auto !important; }
+  /* ---------- Ideas de las referencias (prueba) ---------- */
+  /* cierre sobre una foto, como el de reservar de la portada */
+  .cierre-foto { color: var(--blanco); text-align: center; padding: clamp(120px, 15vw, 210px) var(--m); background: linear-gradient(rgba(10, 12, 11, .40), rgba(10, 12, 11, .55)), var(--foto) center / cover no-repeat; }
+  .cierre-foto .leer { color: rgba(255, 255, 255, .92); margin: 0 auto; max-width: 40ch; }
+  .cierre-foto h2 { color: var(--blanco); margin-bottom: 22px; }
+  .cierre-foto .botones { justify-content: center; margin-top: 30px; }
+  .cierre-foto .caja:not(.llena) { color: var(--blanco); border-color: var(--blanco); }
+  .cierre-foto .caja:not(.llena):hover { background: var(--blanco); color: var(--tinta); }
+  @media (max-width: 860px) {
+  }
+  /* «Ver las fotos» en cristal, como el sello de la portada */
+  .ver-todas { background: rgba(20, 22, 21, .28); color: var(--blanco); border: 1px solid rgba(255, 255, 255, .4); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .foto-grande:hover .ver-todas { background: rgba(255, 255, 255, .9); color: var(--tinta); border-color: rgba(255, 255, 255, .9); }
 </style>
 </head>
 <body>
@@ -959,7 +972,8 @@
   </section>
 
   <!-- Reservar -->
-  <section class="resumen">
+  <section class="resumen cierre-foto" data-foto style="--foto: url(img/nina/n0016-1600.webp)">
+    <h2 class="grande seccion-titulo">Reservar</h2>
     <p class="leer">Hasta doce personas y sus perros, a una hora de Madrid. Escríbenos con las fechas o resérvala en Booking.</p>
     <div class="botones">
       <a class="caja llena" href="index.html#reservar">Reservar <span class="flecha">→</span></a>

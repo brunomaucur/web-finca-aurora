@@ -400,6 +400,21 @@
     .sello-nota b { font-size: 30px; }
     .sello-texto { font-size: 12px; }
   }
+  /* ---------- Ideas de las referencias (prueba) ---------- */
+  /* foto grande del jardín con la frase de una huésped */
+  .frase { min-height: 82vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: clamp(80px, 10vw, 140px) var(--m); text-align: center; color: var(--blanco); background: linear-gradient(rgba(10, 12, 11, .30), rgba(10, 12, 11, .46)), url("img/nina/n0004-1600.webp") center 55% / cover no-repeat; }
+  .frase blockquote { max-width: 24ch; font-size: clamp(28px, 3.4vw, 58px); letter-spacing: -.035em; line-height: 1.08; text-shadow: 0 1px 20px rgba(0, 0, 0, .25); }
+  .frase cite { font-style: normal; font-size: 15px; opacity: .9; }
+  /* reservar sobre una foto a todo el ancho */
+  .reservar { position: relative; color: var(--blanco); background: linear-gradient(rgba(10, 12, 11, .42), rgba(10, 12, 11, .58)), url("img/nina/n0002-1600.webp") center 60% / cover no-repeat; padding-top: clamp(120px, 16vw, 220px); padding-bottom: clamp(70px, 9vw, 120px); }
+  .reservar .seccion-titulo { color: var(--blanco); }
+  .reservar-texto .leer { color: rgba(255, 255, 255, .92); }
+  .reservar .botones .caja:not(.llena) { color: var(--blanco); border-color: var(--blanco); }
+  .reservar .botones .caja:not(.llena):hover { background: var(--blanco); color: var(--tinta); }
+  .reservar .normas li { border-top-color: rgba(255, 255, 255, .3); }
+  .reservar .normas li span:first-child { color: rgba(255, 255, 255, .75); }
+  @media (max-width: 860px) {
+  }
 </style>
 </head>
 <body>
@@ -467,6 +482,12 @@
       <li>Barbacoa techada</li>
       <li>Mascotas bienvenidas</li>
     </ul>
+  </section>
+
+  <!-- Una frase de una huésped sobre una foto del jardín -->
+  <section class="frase" data-foto>
+    <blockquote>El jardín es espectacular: ideal para que los niños jugaran y para que los adultos descansáramos.</blockquote>
+    <cite>Isabel, noviembre de 2026</cite>
   </section>
 
   <!-- Nuestra historia -->
@@ -543,7 +564,7 @@
   </section>
 
   <!-- Reservar -->
-  <section class="reservar" id="reservar">
+  <section class="reservar" id="reservar" data-foto>
     <div class="reservar-texto">
       <h2 class="grande seccion-titulo" data-letras>Reservar</h2>
       <p class="leer" data-aparece>Escríbenos con las fechas y el número de personas y te respondemos con la disponibilidad. También puedes reservarla directamente en Booking.</p>
@@ -844,6 +865,7 @@
       f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
     });
   })();
+
 </script>
 </body>
 </html>

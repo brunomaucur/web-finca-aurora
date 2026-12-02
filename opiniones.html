@@ -537,6 +537,27 @@
     .cabecera .derecha.blanco .menu-movil svg { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .8)) drop-shadow(0 1px 5px rgba(0, 0, 0, .5)); }
     .cabecera.solida .menu-movil svg, .cabecera.abierta .menu-movil svg { filter: none; }
   }
+  /* ---------- Ideas de las referencias (prueba) ---------- */
+  /* cabecera de capítulo sobre una foto a todo el ancho, con el título centrado */
+  .capitulo:has(> .banda) { padding-top: 0; }
+  .banda { position: relative; margin: 0 calc(var(--m) * -1) clamp(50px, 6vw, 90px); min-height: 68vh; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--blanco); background: linear-gradient(rgba(10, 12, 11, .22), rgba(10, 12, 11, .40)), var(--foto) center / cover no-repeat; }
+  .banda h2 { font-size: clamp(64px, 10vw, 170px); text-shadow: 0 1px 30px rgba(0, 0, 0, .25); }
+  /* cierre sobre una foto, como el de reservar de la portada */
+  .cierre-foto { color: var(--blanco); text-align: center; padding: clamp(120px, 15vw, 210px) var(--m); background: linear-gradient(rgba(10, 12, 11, .40), rgba(10, 12, 11, .55)), var(--foto) center / cover no-repeat; }
+  .cierre-foto .leer { color: rgba(255, 255, 255, .92); margin: 0 auto; max-width: 40ch; }
+  .cierre-foto h2 { color: var(--blanco); margin-bottom: 22px; }
+  .cierre-foto .botones { justify-content: center; margin-top: 30px; }
+  .cierre-foto .caja:not(.llena) { color: var(--blanco); border-color: var(--blanco); }
+  .cierre-foto .caja:not(.llena):hover { background: var(--blanco); color: var(--tinta); }
+  @media (max-width: 860px) {
+    .banda { min-height: 52vh; }
+  }
+  /* cabecera de opiniones sobre una foto, con la nota en cristal */
+  .cabeza-foto { color: var(--blanco); padding-top: clamp(160px, 20vw, 260px); background: linear-gradient(rgba(10, 12, 11, .30), rgba(10, 12, 11, .50)), var(--foto) center 55% / cover no-repeat; }
+  .cabeza-foto .op-nota { padding: 18px 22px; background: rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, .35); }
+  .cabeza-foto .op-nota > span { color: rgba(255, 255, 255, .85); }
+  .cabeza-foto .op-nota a { border-bottom-color: var(--blanco); }
+  .cabeza-foto + .categorias { padding-top: clamp(40px, 5vw, 70px); }
 </style>
 </head>
 <body>
@@ -568,7 +589,7 @@
 </header>
 
 <main>
-  <section class="pag-cabeza">
+  <section class="pag-cabeza cabeza-foto" data-foto style="--foto: url(img/nina/n0003-1600.webp)">
     <h1 class="grande">Opiniones</h1>
     <div class="op-nota">
       <b>9,8</b>
@@ -628,6 +649,16 @@
   </div>
 
   <ul class="lista-op" id="lista-op"></ul>
+
+  <!-- Reservar -->
+  <section class="cierre-foto" data-foto style="--foto: url(img/nina/n0163-1600.webp)">
+    <h2 class="grande seccion-titulo">Reservar</h2>
+    <p class="leer">Escríbenos con las fechas y el número de personas y te respondemos con la disponibilidad.</p>
+    <div class="botones">
+      <a class="caja llena" href="mailto:lafincadeaurora@gmail.com?subject=Disponibilidad%20en%20La%20Finca%20de%20Aurora">Escribirnos <span class="flecha">→</span></a>
+      <a class="caja" href="https://www.booking.com/hotel/es/la-finca-de-aurora.es.html" target="_blank" rel="noopener">Reservar en Booking <span class="flecha">→</span></a>
+    </div>
+  </section>
 </main>
 
 <footer class="pie">
