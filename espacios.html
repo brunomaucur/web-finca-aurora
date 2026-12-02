@@ -481,6 +481,8 @@
     .cabecera .derecha.blanco .menu-movil svg { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .8)) drop-shadow(0 1px 5px rgba(0, 0, 0, .5)); }
     .cabecera.solida .menu-movil svg, .cabecera.abierta .menu-movil svg { filter: none; }
   }
+  /* si la foto no tiene la forma del marco (horizontal en un marco vertical o al revés), se ve entera */
+  .entera { object-fit: contain !important; background: #f2efea; }
 </style>
 </head>
 <body>
@@ -519,7 +521,7 @@
   <section class="portada-fotos">
     <button type="button" class="foto-grande" aria-label="Ver el vídeo y las 59 fotos de la casa">
       <video class="dron" src="video/dron-finca.mp4" poster="video/dron-finca.jpg" width="720" height="1280" muted loop playsinline preload="auto" aria-label="Vista desde el dron de la finca, el jardín y la piscina"></video>
-      <span class="caja ver-todas"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg>Ver las 176 fotos</span>
+      <span class="caja ver-todas"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg>Ver las 52 fotos</span>
     </button>
     <ul class="claves">
       <li>12 huéspedes</li>
@@ -535,180 +537,56 @@
       <figure><video src="video/dron-finca.mp4" preload="none" poster="video/dron-finca.jpg" aria-label="Vista desde el dron de la finca, el jardín y la piscina"></video></figure>
       <figure><img src="img/nina/n0040-1600.webp" srcset="img/nina/n0040-800.webp 800w, img/nina/n0040-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado con mesa larga de madera, sillas verdes y cortinas de lino" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0039-1600.webp" srcset="img/nina/n0039-800.webp 800w, img/nina/n0039-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0041-1600.webp" srcset="img/nina/n0041-800.webp 800w, img/nina/n0041-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1600" height="1067"></figure>
-      <figure><img src="img/nina/n0042-1600.webp" srcset="img/nina/n0042-800.webp 800w, img/nina/n0042-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1600" height="1067"></figure>
       <figure><img src="img/nina/n0052-1600.webp" srcset="img/nina/n0052-800.webp 800w, img/nina/n0052-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0043-1600.webp" srcset="img/nina/n0043-800.webp 800w, img/nina/n0043-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0044-1600.webp" srcset="img/nina/n0044-800.webp 800w, img/nina/n0044-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0049-1600.webp" srcset="img/nina/n0049-800.webp 800w, img/nina/n0049-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0045-1600.webp" srcset="img/nina/n0045-800.webp 800w, img/nina/n0045-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0046-1600.webp" srcset="img/nina/n0046-800.webp 800w, img/nina/n0046-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0047-1600.webp" srcset="img/nina/n0047-800.webp 800w, img/nina/n0047-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0048-1600.webp" srcset="img/nina/n0048-800.webp 800w, img/nina/n0048-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0071-1600.webp" srcset="img/nina/n0071-800.webp 800w, img/nina/n0071-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0051-1600.webp" srcset="img/nina/n0051-800.webp 800w, img/nina/n0051-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0050-1600.webp" srcset="img/nina/n0050-800.webp 800w, img/nina/n0050-1600.webp 1600w" sizes="100vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0064-1600.webp" srcset="img/nina/n0064-800.webp 800w, img/nina/n0064-1600.webp 1600w" sizes="100vw" alt="Cocina con isla blanca, aparador verde y desayuno preparado" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0063-1600.webp" srcset="img/nina/n0063-800.webp 800w, img/nina/n0063-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0123-1600.webp" srcset="img/nina/n0123-800.webp 800w, img/nina/n0123-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0069-1600.webp" srcset="img/nina/n0069-800.webp 800w, img/nina/n0069-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0070-1600.webp" srcset="img/nina/n0070-800.webp 800w, img/nina/n0070-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0035-1600.webp" srcset="img/nina/n0035-800.webp 800w, img/nina/n0035-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0067-1600.webp" srcset="img/nina/n0067-800.webp 800w, img/nina/n0067-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0068-1600.webp" srcset="img/nina/n0068-800.webp 800w, img/nina/n0068-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0066-1600.webp" srcset="img/nina/n0066-800.webp 800w, img/nina/n0066-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0065-1600.webp" srcset="img/nina/n0065-800.webp 800w, img/nina/n0065-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0033-1600.webp" srcset="img/nina/n0033-800.webp 800w, img/nina/n0033-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0034-1600.webp" srcset="img/nina/n0034-800.webp 800w, img/nina/n0034-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0075-1600.webp" srcset="img/nina/n0075-800.webp 800w, img/nina/n0075-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0031-1600.webp" srcset="img/nina/n0031-800.webp 800w, img/nina/n0031-1600.webp 1600w" sizes="100vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0021-1600.webp" srcset="img/nina/n0021-800.webp 800w, img/nina/n0021-1600.webp 1600w" sizes="100vw" alt="Desayuno con zumo, fruta y cruasanes en la isla de la cocina" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0022-1600.webp" srcset="img/nina/n0022-800.webp 800w, img/nina/n0022-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0023-1600.webp" srcset="img/nina/n0023-800.webp 800w, img/nina/n0023-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0024-1600.webp" srcset="img/nina/n0024-800.webp 800w, img/nina/n0024-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0025-1600.webp" srcset="img/nina/n0025-800.webp 800w, img/nina/n0025-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0026-1600.webp" srcset="img/nina/n0026-800.webp 800w, img/nina/n0026-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0027-1600.webp" srcset="img/nina/n0027-800.webp 800w, img/nina/n0027-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0028-1600.webp" srcset="img/nina/n0028-800.webp 800w, img/nina/n0028-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0029-1600.webp" srcset="img/nina/n0029-800.webp 800w, img/nina/n0029-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0030-1600.webp" srcset="img/nina/n0030-800.webp 800w, img/nina/n0030-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0032-1600.webp" srcset="img/nina/n0032-800.webp 800w, img/nina/n0032-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0072-1600.webp" srcset="img/nina/n0072-800.webp 800w, img/nina/n0072-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0073-1600.webp" srcset="img/nina/n0073-800.webp 800w, img/nina/n0073-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0074-1600.webp" srcset="img/nina/n0074-800.webp 800w, img/nina/n0074-1600.webp 1600w" sizes="100vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0087-1600.webp" srcset="img/nina/n0087-800.webp 800w, img/nina/n0087-1600.webp 1600w" sizes="100vw" alt="Salón con sofá gris, mesa de madera, lámparas de mimbre y chimenea" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0088-1600.webp" srcset="img/nina/n0088-800.webp 800w, img/nina/n0088-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0084-1600.webp" srcset="img/nina/n0084-800.webp 800w, img/nina/n0084-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0085-1600.webp" srcset="img/nina/n0085-800.webp 800w, img/nina/n0085-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0086-1600.webp" srcset="img/nina/n0086-800.webp 800w, img/nina/n0086-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0076-1600.webp" srcset="img/nina/n0076-800.webp 800w, img/nina/n0076-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0081-1600.webp" srcset="img/nina/n0081-800.webp 800w, img/nina/n0081-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0089-1600.webp" srcset="img/nina/n0089-800.webp 800w, img/nina/n0089-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0090-1600.webp" srcset="img/nina/n0090-800.webp 800w, img/nina/n0090-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0083-1600.webp" srcset="img/nina/n0083-800.webp 800w, img/nina/n0083-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
+      <figure><img src="img/nina/n0076-1600.webp" srcset="img/nina/n0076-800.webp 800w, img/nina/n0076-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
+      <figure><img src="img/nina/n0085-1600.webp" srcset="img/nina/n0085-800.webp 800w, img/nina/n0085-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0091-1600.webp" srcset="img/nina/n0091-800.webp 800w, img/nina/n0091-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0082-1600.webp" srcset="img/nina/n0082-800.webp 800w, img/nina/n0082-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0080-1600.webp" srcset="img/nina/n0080-800.webp 800w, img/nina/n0080-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0107-1600.webp" srcset="img/nina/n0107-800.webp 800w, img/nina/n0107-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0108-1600.webp" srcset="img/nina/n0108-800.webp 800w, img/nina/n0108-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0077-1600.webp" srcset="img/nina/n0077-800.webp 800w, img/nina/n0077-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0078-1600.webp" srcset="img/nina/n0078-800.webp 800w, img/nina/n0078-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0079-1600.webp" srcset="img/nina/n0079-800.webp 800w, img/nina/n0079-1600.webp 1600w" sizes="100vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0170-1600.webp" srcset="img/nina/n0170-800.webp 800w, img/nina/n0170-1600.webp 1600w" sizes="100vw" alt="Recibidor con espejo antiguo, friso gris y alfombra de rombos" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0171-1600.webp" srcset="img/nina/n0171-800.webp 800w, img/nina/n0171-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0172-1600.webp" srcset="img/nina/n0172-800.webp 800w, img/nina/n0172-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0173-1600.webp" srcset="img/nina/n0173-800.webp 800w, img/nina/n0173-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0174-1600.webp" srcset="img/nina/n0174-800.webp 800w, img/nina/n0174-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0152-1600.webp" srcset="img/nina/n0152-800.webp 800w, img/nina/n0152-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0153-1600.webp" srcset="img/nina/n0153-800.webp 800w, img/nina/n0153-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0154-1600.webp" srcset="img/nina/n0154-800.webp 800w, img/nina/n0154-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0149-1600.webp" srcset="img/nina/n0149-800.webp 800w, img/nina/n0149-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0150-1600.webp" srcset="img/nina/n0150-800.webp 800w, img/nina/n0150-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0151-1600.webp" srcset="img/nina/n0151-800.webp 800w, img/nina/n0151-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0129-1600.webp" srcset="img/nina/n0129-800.webp 800w, img/nina/n0129-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0130-1600.webp" srcset="img/nina/n0130-800.webp 800w, img/nina/n0130-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1600" height="1067"></figure>
-      <figure><img src="img/nina/n0053-1600.webp" srcset="img/nina/n0053-800.webp 800w, img/nina/n0053-1600.webp 1600w" sizes="100vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1600" height="1067"></figure>
       <figure><img src="img/nina/n0097-1600.webp" srcset="img/nina/n0097-800.webp 800w, img/nina/n0097-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores y cabeza de ciervo de esparto" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0098-1600.webp" srcset="img/nina/n0098-800.webp 800w, img/nina/n0098-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0099-1600.webp" srcset="img/nina/n0099-800.webp 800w, img/nina/n0099-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0102-1600.webp" srcset="img/nina/n0102-800.webp 800w, img/nina/n0102-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0109-1600.webp" srcset="img/nina/n0109-800.webp 800w, img/nina/n0109-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0100-1600.webp" srcset="img/nina/n0100-800.webp 800w, img/nina/n0100-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0101-1600.webp" srcset="img/nina/n0101-800.webp 800w, img/nina/n0101-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0103-1600.webp" srcset="img/nina/n0103-800.webp 800w, img/nina/n0103-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0106-1600.webp" srcset="img/nina/n0106-800.webp 800w, img/nina/n0106-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0095-1600.webp" srcset="img/nina/n0095-800.webp 800w, img/nina/n0095-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0096-1600.webp" srcset="img/nina/n0096-800.webp 800w, img/nina/n0096-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0105-1600.webp" srcset="img/nina/n0105-800.webp 800w, img/nina/n0105-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0092-1600.webp" srcset="img/nina/n0092-800.webp 800w, img/nina/n0092-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0093-1600.webp" srcset="img/nina/n0093-800.webp 800w, img/nina/n0093-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0094-1600.webp" srcset="img/nina/n0094-800.webp 800w, img/nina/n0094-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1600" height="1067"></figure>
-      <figure><img src="img/nina/n0104-1600.webp" srcset="img/nina/n0104-800.webp 800w, img/nina/n0104-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0110-1600.webp" srcset="img/nina/n0110-800.webp 800w, img/nina/n0110-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0113-1600.webp" srcset="img/nina/n0113-800.webp 800w, img/nina/n0113-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y dos cestas de esparto" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0114-1600.webp" srcset="img/nina/n0114-800.webp 800w, img/nina/n0114-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0116-1600.webp" srcset="img/nina/n0116-800.webp 800w, img/nina/n0116-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0112-1600.webp" srcset="img/nina/n0112-800.webp 800w, img/nina/n0112-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0111-1600.webp" srcset="img/nina/n0111-800.webp 800w, img/nina/n0111-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0118-1600.webp" srcset="img/nina/n0118-800.webp 800w, img/nina/n0118-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1600" height="1067"></figure>
-      <figure><img src="img/nina/n0119-1600.webp" srcset="img/nina/n0119-800.webp 800w, img/nina/n0119-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1600" height="1067"></figure>
-      <figure><img src="img/nina/n0120-1600.webp" srcset="img/nina/n0120-800.webp 800w, img/nina/n0120-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0115-1600.webp" srcset="img/nina/n0115-800.webp 800w, img/nina/n0115-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0117-1600.webp" srcset="img/nina/n0117-800.webp 800w, img/nina/n0117-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0121-1600.webp" srcset="img/nina/n0121-800.webp 800w, img/nina/n0121-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0122-1600.webp" srcset="img/nina/n0122-800.webp 800w, img/nina/n0122-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0036-1600.webp" srcset="img/nina/n0036-800.webp 800w, img/nina/n0036-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde salvia, cabecero de madera y espejo de fibra" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0037-1600.webp" srcset="img/nina/n0037-800.webp 800w, img/nina/n0037-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde salvia y cabecero de madera, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0038-1600.webp" srcset="img/nina/n0038-800.webp 800w, img/nina/n0038-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble con pared verde salvia y cabecero de madera, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0128-1600.webp" srcset="img/nina/n0128-800.webp 800w, img/nina/n0128-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble abuhardillado con ventana en el techo" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0132-1600.webp" srcset="img/nina/n0132-800.webp 800w, img/nina/n0132-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0133-1600.webp" srcset="img/nina/n0133-800.webp 800w, img/nina/n0133-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0127-1600.webp" srcset="img/nina/n0127-800.webp 800w, img/nina/n0127-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0134-1600.webp" srcset="img/nina/n0134-800.webp 800w, img/nina/n0134-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0136-1600.webp" srcset="img/nina/n0136-800.webp 800w, img/nina/n0136-1600.webp 1600w" sizes="100vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0138-1600.webp" srcset="img/nina/n0138-800.webp 800w, img/nina/n0138-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas, papel de cuadros y cabezas de esparto" loading="lazy" width="1600" height="1067"></figure>
       <figure><img src="img/nina/n0139-1600.webp" srcset="img/nina/n0139-800.webp 800w, img/nina/n0139-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0140-1600.webp" srcset="img/nina/n0140-800.webp 800w, img/nina/n0140-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1600" height="1067"></figure>
-      <figure><img src="img/nina/n0143-1600.webp" srcset="img/nina/n0143-800.webp 800w, img/nina/n0143-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0142-1600.webp" srcset="img/nina/n0142-800.webp 800w, img/nina/n0142-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0141-1600.webp" srcset="img/nina/n0141-800.webp 800w, img/nina/n0141-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0144-1600.webp" srcset="img/nina/n0144-800.webp 800w, img/nina/n0144-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0145-1600.webp" srcset="img/nina/n0145-800.webp 800w, img/nina/n0145-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1600" height="1067"></figure>
+      <figure><img src="img/nina/n0138-1600.webp" srcset="img/nina/n0138-800.webp 800w, img/nina/n0138-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas, papel de cuadros y cabezas de esparto" loading="lazy" width="1600" height="1067"></figure>
       <figure><img src="img/nina/n0135-1600.webp" srcset="img/nina/n0135-800.webp 800w, img/nina/n0135-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas bajo el techo inclinado" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0137-1600.webp" srcset="img/nina/n0137-800.webp 800w, img/nina/n0137-1600.webp 1600w" sizes="100vw" alt="Dormitorio con dos camas, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0146-1600.webp" srcset="img/nina/n0146-800.webp 800w, img/nina/n0146-1600.webp 1600w" sizes="100vw" alt="Baño abuhardillado con ducha, lavabo y mueble de madera" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0147-1600.webp" srcset="img/nina/n0147-800.webp 800w, img/nina/n0147-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0148-1600.webp" srcset="img/nina/n0148-800.webp 800w, img/nina/n0148-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0155-1600.webp" srcset="img/nina/n0155-800.webp 800w, img/nina/n0155-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0131-1600.webp" srcset="img/nina/n0131-800.webp 800w, img/nina/n0131-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0124-1600.webp" srcset="img/nina/n0124-800.webp 800w, img/nina/n0124-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0125-1600.webp" srcset="img/nina/n0125-800.webp 800w, img/nina/n0125-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0126-1600.webp" srcset="img/nina/n0126-800.webp 800w, img/nina/n0126-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0054-1600.webp" srcset="img/nina/n0054-800.webp 800w, img/nina/n0054-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0055-1600.webp" srcset="img/nina/n0055-800.webp 800w, img/nina/n0055-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0056-1600.webp" srcset="img/nina/n0056-800.webp 800w, img/nina/n0056-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0057-1600.webp" srcset="img/nina/n0057-800.webp 800w, img/nina/n0057-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0058-1600.webp" srcset="img/nina/n0058-800.webp 800w, img/nina/n0058-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0059-1600.webp" srcset="img/nina/n0059-800.webp 800w, img/nina/n0059-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0060-1600.webp" srcset="img/nina/n0060-800.webp 800w, img/nina/n0060-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0061-1600.webp" srcset="img/nina/n0061-800.webp 800w, img/nina/n0061-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0062-1600.webp" srcset="img/nina/n0062-800.webp 800w, img/nina/n0062-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
+      <figure><img src="img/nina/n0131-1600.webp" srcset="img/nina/n0131-800.webp 800w, img/nina/n0131-1600.webp 1600w" sizes="100vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
+      <figure><img src="img/extra/piscina-vertical.webp" alt="Piscina privada al sol con árboles altos detrás" loading="lazy" width="675" height="900"></figure>
+      <figure><img src="img/extra/piscina-2.webp" alt="Tumbonas en el césped con la piscina y la sierra al fondo" loading="lazy" width="1080" height="1350"></figure>
       <figure><img src="img/nina/n0004-1600.webp" srcset="img/nina/n0004-800.webp 800w, img/nina/n0004-1600.webp 1600w" sizes="100vw" alt="Jardín con césped, frutales y la sierra al fondo" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0162-1600.webp" srcset="img/nina/n0162-800.webp 800w, img/nina/n0162-1600.webp 1600w" sizes="100vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0163-1600.webp" srcset="img/nina/n0163-800.webp 800w, img/nina/n0163-1600.webp 1600w" sizes="100vw" alt="El comedor acristalado visto desde el jardín, entre los árboles" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0164-1600.webp" srcset="img/nina/n0164-800.webp 800w, img/nina/n0164-1600.webp 1600w" sizes="100vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0001-1600.webp" srcset="img/nina/n0001-800.webp 800w, img/nina/n0001-1600.webp 1600w" sizes="100vw" alt="Fachada blanca de la casa vista desde el jardín" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0007-1600.webp" srcset="img/nina/n0007-800.webp 800w, img/nina/n0007-1600.webp 1600w" sizes="100vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600"></figure>
+      <figure><img src="img/nina/n0163-1600.webp" srcset="img/nina/n0163-800.webp 800w, img/nina/n0163-1600.webp 1600w" sizes="100vw" alt="El comedor acristalado visto desde el jardín, entre los árboles" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0005-1600.webp" srcset="img/nina/n0005-800.webp 800w, img/nina/n0005-1600.webp 1600w" sizes="100vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0165-1600.webp" srcset="img/nina/n0165-800.webp 800w, img/nina/n0165-1600.webp 1600w" sizes="100vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0160-1600.webp" srcset="img/nina/n0160-800.webp 800w, img/nina/n0160-1600.webp 1600w" sizes="100vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0161-1600.webp" srcset="img/nina/n0161-800.webp 800w, img/nina/n0161-1600.webp 1600w" sizes="100vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0166-1600.webp" srcset="img/nina/n0166-800.webp 800w, img/nina/n0166-1600.webp 1600w" sizes="100vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0016-1600.webp" srcset="img/nina/n0016-800.webp 800w, img/nina/n0016-1600.webp 1600w" sizes="100vw" alt="Dos tumbonas con manta a la sombra de un árbol" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0015-1600.webp" srcset="img/nina/n0015-800.webp 800w, img/nina/n0015-1600.webp 1600w" sizes="100vw" alt="Tumbonas a la sombra en el jardín, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0017-1600.webp" srcset="img/nina/n0017-800.webp 800w, img/nina/n0017-1600.webp 1600w" sizes="100vw" alt="Tumbonas a la sombra en el jardín, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0018-1600.webp" srcset="img/nina/n0018-800.webp 800w, img/nina/n0018-1600.webp 1600w" sizes="100vw" alt="Tumbonas a la sombra en el jardín, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0019-1600.webp" srcset="img/nina/n0019-800.webp 800w, img/nina/n0019-1600.webp 1600w" sizes="100vw" alt="Tumbonas a la sombra en el jardín, otra vista" loading="lazy" width="1600" height="1067"></figure>
+      <figure><img src="img/extra/barbacoa.webp" alt="Barbacoa de piedra con tejadillo" loading="lazy" width="675" height="900"></figure>
       <figure><img src="img/nina/n0010-1600.webp" srcset="img/nina/n0010-800.webp 800w, img/nina/n0010-1600.webp 1600w" sizes="100vw" alt="Olivo junto a la pared blanca de la casa" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0008-1600.webp" srcset="img/nina/n0008-800.webp 800w, img/nina/n0008-1600.webp 1600w" sizes="100vw" alt="Olivo junto a la pared blanca de la casa, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0009-1600.webp" srcset="img/nina/n0009-800.webp 800w, img/nina/n0009-1600.webp 1600w" sizes="100vw" alt="Olivo junto a la pared blanca de la casa, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0011-1600.webp" srcset="img/nina/n0011-800.webp 800w, img/nina/n0011-1600.webp 1600w" sizes="100vw" alt="Olivo junto a la pared blanca de la casa, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0012-1600.webp" srcset="img/nina/n0012-800.webp 800w, img/nina/n0012-1600.webp 1600w" sizes="100vw" alt="Olivo junto a la pared blanca de la casa, otra vista" loading="lazy" width="1600" height="1067"></figure>
       <figure><img src="img/nina/n0013-1600.webp" srcset="img/nina/n0013-800.webp 800w, img/nina/n0013-1600.webp 1600w" sizes="100vw" alt="Huerto de aromáticas en cajones de madera" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0014-1600.webp" srcset="img/nina/n0014-800.webp 800w, img/nina/n0014-1600.webp 1600w" sizes="100vw" alt="Huerto de aromáticas en cajones de madera, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0003-1600.webp" srcset="img/nina/n0003-800.webp 800w, img/nina/n0003-1600.webp 1600w" sizes="100vw" alt="Mesa larga con mantel bajo los frutales y bancos de piedra" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0002-1600.webp" srcset="img/nina/n0002-800.webp 800w, img/nina/n0002-1600.webp 1600w" sizes="100vw" alt="Mesa puesta en el jardín, bajo los frutales, otra vista" loading="lazy" width="1600" height="1067"></figure>
-      <figure><img src="img/nina/n0020-1600.webp" srcset="img/nina/n0020-800.webp 800w, img/nina/n0020-1600.webp 1600w" sizes="100vw" alt="Mesa puesta en el jardín, bajo los frutales, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0168-1600.webp" srcset="img/nina/n0168-800.webp 800w, img/nina/n0168-1600.webp 1600w" sizes="100vw" alt="Perro sentado en el césped del jardín" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0167-1600.webp" srcset="img/nina/n0167-800.webp 800w, img/nina/n0167-1600.webp 1600w" sizes="100vw" alt="Perro en el jardín, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0169-1600.webp" srcset="img/nina/n0169-800.webp 800w, img/nina/n0169-1600.webp 1600w" sizes="100vw" alt="Perro en el jardín, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0176-1600.webp" srcset="img/nina/n0176-800.webp 800w, img/nina/n0176-1600.webp 1600w" sizes="100vw" alt="Perro en el jardín, otra vista" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0175-1600.webp" srcset="img/nina/n0175-800.webp 800w, img/nina/n0175-1600.webp 1600w" sizes="100vw" alt="Puerta abierta al jardín desde el pasillo, con un perro fuera" loading="lazy" width="1067" height="1600"></figure>
       <figure><img src="img/nina/n0157-1600.webp" srcset="img/nina/n0157-800.webp 800w, img/nina/n0157-1600.webp 1600w" sizes="100vw" alt="Terraza de la planta alta con sillones y suelo de barro" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0156-1600.webp" srcset="img/nina/n0156-800.webp 800w, img/nina/n0156-1600.webp 1600w" sizes="100vw" alt="Terraza de la planta alta, otra vista" loading="lazy" width="1600" height="1067"></figure>
       <figure><img src="img/nina/n0158-1600.webp" srcset="img/nina/n0158-800.webp 800w, img/nina/n0158-1600.webp 1600w" sizes="100vw" alt="Terraza de la planta alta, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0159-1600.webp" srcset="img/nina/n0159-800.webp 800w, img/nina/n0159-1600.webp 1600w" sizes="100vw" alt="Terraza de la planta alta, otra vista" loading="lazy" width="1067" height="1600"></figure>
-      <figure><img src="img/nina/n0006-1600.webp" srcset="img/nina/n0006-800.webp 800w, img/nina/n0006-1600.webp 1600w" sizes="100vw" alt="Casita de piedra con sofás de exterior a la sombra" loading="lazy" width="1067" height="1600"></figure>
     </div>
   </section>
   <nav class="indice" aria-label="En esta página">
@@ -732,7 +610,6 @@
             <img src="img/nina/n0040-1600.webp" srcset="img/nina/n0040-800.webp 800w, img/nina/n0040-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Comedor acristalado con mesa larga de madera, sillas verdes y cortinas de lino" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0039-1600.webp" srcset="img/nina/n0039-800.webp 800w, img/nina/n0039-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0041-1600.webp" srcset="img/nina/n0041-800.webp 800w, img/nina/n0041-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1600" height="1067">
-            <img src="img/nina/n0042-1600.webp" srcset="img/nina/n0042-800.webp 800w, img/nina/n0042-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1600" height="1067">
             <img src="img/nina/n0052-1600.webp" srcset="img/nina/n0052-800.webp 800w, img/nina/n0052-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0043-1600.webp" srcset="img/nina/n0043-800.webp 800w, img/nina/n0043-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0044-1600.webp" srcset="img/nina/n0044-800.webp 800w, img/nina/n0044-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600">
@@ -745,7 +622,7 @@
             <img src="img/nina/n0051-1600.webp" srcset="img/nina/n0051-800.webp 800w, img/nina/n0051-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0050-1600.webp" srcset="img/nina/n0050-800.webp 800w, img/nina/n0050-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw" alt="Comedor acristalado, otra vista" loading="lazy" width="1067" height="1600">
           </div>
-          <div class="mini-mandos"><span class="mini-cuenta">1 / 15</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 14</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
         </div>
         <h3>Comedor acristalado</h3>
         <p>Una mesa larga de madera para todos, con vistas al jardín.</p>
@@ -756,12 +633,10 @@
             <img src="img/nina/n0064-1600.webp" srcset="img/nina/n0064-800.webp 800w, img/nina/n0064-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina con isla blanca, aparador verde y desayuno preparado" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0063-1600.webp" srcset="img/nina/n0063-800.webp 800w, img/nina/n0063-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0123-1600.webp" srcset="img/nina/n0123-800.webp 800w, img/nina/n0123-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0069-1600.webp" srcset="img/nina/n0069-800.webp 800w, img/nina/n0069-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0070-1600.webp" srcset="img/nina/n0070-800.webp 800w, img/nina/n0070-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0035-1600.webp" srcset="img/nina/n0035-800.webp 800w, img/nina/n0035-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0067-1600.webp" srcset="img/nina/n0067-800.webp 800w, img/nina/n0067-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0068-1600.webp" srcset="img/nina/n0068-800.webp 800w, img/nina/n0068-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0066-1600.webp" srcset="img/nina/n0066-800.webp 800w, img/nina/n0066-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0065-1600.webp" srcset="img/nina/n0065-800.webp 800w, img/nina/n0065-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0033-1600.webp" srcset="img/nina/n0033-800.webp 800w, img/nina/n0033-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0034-1600.webp" srcset="img/nina/n0034-800.webp 800w, img/nina/n0034-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Cocina, otra vista" loading="lazy" width="1067" height="1600">
@@ -779,10 +654,9 @@
             <img src="img/nina/n0030-1600.webp" srcset="img/nina/n0030-800.webp 800w, img/nina/n0030-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0032-1600.webp" srcset="img/nina/n0032-800.webp 800w, img/nina/n0032-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0072-1600.webp" srcset="img/nina/n0072-800.webp 800w, img/nina/n0072-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0073-1600.webp" srcset="img/nina/n0073-800.webp 800w, img/nina/n0073-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0074-1600.webp" srcset="img/nina/n0074-800.webp 800w, img/nina/n0074-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Desayuno preparado en la cocina, otra vista" loading="lazy" width="1067" height="1600">
           </div>
-          <div class="mini-mandos"><span class="mini-cuenta">1 / 28</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 25</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
         </div>
         <h3>Cocina</h3>
         <p>Totalmente equipada y con isla: lavavajillas, cafeteras, tostadora y vajilla para grupos. Es lo que más destacan los huéspedes.</p>
@@ -791,25 +665,20 @@
         <div class="mini">
           <div class="mini-pista">
             <img src="img/nina/n0087-1600.webp" srcset="img/nina/n0087-800.webp 800w, img/nina/n0087-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con sofá gris, mesa de madera, lámparas de mimbre y chimenea" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0088-1600.webp" srcset="img/nina/n0088-800.webp 800w, img/nina/n0088-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0084-1600.webp" srcset="img/nina/n0084-800.webp 800w, img/nina/n0084-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0085-1600.webp" srcset="img/nina/n0085-800.webp 800w, img/nina/n0085-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0086-1600.webp" srcset="img/nina/n0086-800.webp 800w, img/nina/n0086-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0076-1600.webp" srcset="img/nina/n0076-800.webp 800w, img/nina/n0076-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0081-1600.webp" srcset="img/nina/n0081-800.webp 800w, img/nina/n0081-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0089-1600.webp" srcset="img/nina/n0089-800.webp 800w, img/nina/n0089-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0090-1600.webp" srcset="img/nina/n0090-800.webp 800w, img/nina/n0090-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0083-1600.webp" srcset="img/nina/n0083-800.webp 800w, img/nina/n0083-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0091-1600.webp" srcset="img/nina/n0091-800.webp 800w, img/nina/n0091-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0082-1600.webp" srcset="img/nina/n0082-800.webp 800w, img/nina/n0082-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0080-1600.webp" srcset="img/nina/n0080-800.webp 800w, img/nina/n0080-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0107-1600.webp" srcset="img/nina/n0107-800.webp 800w, img/nina/n0107-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0108-1600.webp" srcset="img/nina/n0108-800.webp 800w, img/nina/n0108-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0077-1600.webp" srcset="img/nina/n0077-800.webp 800w, img/nina/n0077-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0078-1600.webp" srcset="img/nina/n0078-800.webp 800w, img/nina/n0078-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0079-1600.webp" srcset="img/nina/n0079-800.webp 800w, img/nina/n0079-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 34vw" alt="Salón con chimenea, otra vista" loading="lazy" width="1067" height="1600">
           </div>
-          <div class="mini-mandos"><span class="mini-cuenta">1 / 18</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 13</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
         </div>
         <h3>Salón con chimenea</h3>
         <p>Dos ambientes, sofá cama y televisión.</p>
@@ -818,24 +687,17 @@
         <div class="mini">
           <div class="mini-pista">
             <img src="img/nina/n0170-1600.webp" srcset="img/nina/n0170-800.webp 800w, img/nina/n0170-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor con espejo antiguo, friso gris y alfombra de rombos" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0171-1600.webp" srcset="img/nina/n0171-800.webp 800w, img/nina/n0171-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0172-1600.webp" srcset="img/nina/n0172-800.webp 800w, img/nina/n0172-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0173-1600.webp" srcset="img/nina/n0173-800.webp 800w, img/nina/n0173-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0174-1600.webp" srcset="img/nina/n0174-800.webp 800w, img/nina/n0174-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0152-1600.webp" srcset="img/nina/n0152-800.webp 800w, img/nina/n0152-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0153-1600.webp" srcset="img/nina/n0153-800.webp 800w, img/nina/n0153-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0154-1600.webp" srcset="img/nina/n0154-800.webp 800w, img/nina/n0154-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0149-1600.webp" srcset="img/nina/n0149-800.webp 800w, img/nina/n0149-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0150-1600.webp" srcset="img/nina/n0150-800.webp 800w, img/nina/n0150-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0151-1600.webp" srcset="img/nina/n0151-800.webp 800w, img/nina/n0151-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0129-1600.webp" srcset="img/nina/n0129-800.webp 800w, img/nina/n0129-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0130-1600.webp" srcset="img/nina/n0130-800.webp 800w, img/nina/n0130-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1600" height="1067">
-            <img src="img/nina/n0053-1600.webp" srcset="img/nina/n0053-800.webp 800w, img/nina/n0053-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Recibidor y escalera, otra vista" loading="lazy" width="1600" height="1067">
           </div>
-          <div class="mini-mandos"><span class="mini-cuenta">1 / 14</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 7</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
         </div>
         <h3>Recibidor y escalera</h3>
-        <p>Al entrar, un recibidor con espejo antiguo. La escalera de madera sube a los dormitorios y a una salita abuhardillada.</p>
+        <p>Al entrar, un recibidor con espejo antiguo. La escalera de madera sube a los dormitorios.</p>
       </figure>
     </div>
   </section>
@@ -859,24 +721,18 @@
         <div class="mini">
           <div class="mini-pista">
             <img src="img/nina/n0097-1600.webp" srcset="img/nina/n0097-800.webp 800w, img/nina/n0097-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores y cabeza de ciervo de esparto" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0098-1600.webp" srcset="img/nina/n0098-800.webp 800w, img/nina/n0098-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0099-1600.webp" srcset="img/nina/n0099-800.webp 800w, img/nina/n0099-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0102-1600.webp" srcset="img/nina/n0102-800.webp 800w, img/nina/n0102-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0109-1600.webp" srcset="img/nina/n0109-800.webp 800w, img/nina/n0109-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0100-1600.webp" srcset="img/nina/n0100-800.webp 800w, img/nina/n0100-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0101-1600.webp" srcset="img/nina/n0101-800.webp 800w, img/nina/n0101-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0103-1600.webp" srcset="img/nina/n0103-800.webp 800w, img/nina/n0103-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0106-1600.webp" srcset="img/nina/n0106-800.webp 800w, img/nina/n0106-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0095-1600.webp" srcset="img/nina/n0095-800.webp 800w, img/nina/n0095-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0096-1600.webp" srcset="img/nina/n0096-800.webp 800w, img/nina/n0096-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0105-1600.webp" srcset="img/nina/n0105-800.webp 800w, img/nina/n0105-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0092-1600.webp" srcset="img/nina/n0092-800.webp 800w, img/nina/n0092-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0093-1600.webp" srcset="img/nina/n0093-800.webp 800w, img/nina/n0093-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0094-1600.webp" srcset="img/nina/n0094-800.webp 800w, img/nina/n0094-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1600" height="1067">
             <img src="img/nina/n0104-1600.webp" srcset="img/nina/n0104-800.webp 800w, img/nina/n0104-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0110-1600.webp" srcset="img/nina/n0110-800.webp 800w, img/nina/n0110-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con papel de flores, otra vista" loading="lazy" width="1067" height="1600">
           </div>
-          <div class="mini-mandos"><span class="mini-cuenta">1 / 17</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 11</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
         </div>
         <figcaption>Dormitorio doble</figcaption>
       </figure>
@@ -885,18 +741,16 @@
           <div class="mini-pista">
             <img src="img/nina/n0113-1600.webp" srcset="img/nina/n0113-800.webp 800w, img/nina/n0113-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y dos cestas de esparto" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0114-1600.webp" srcset="img/nina/n0114-800.webp 800w, img/nina/n0114-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0116-1600.webp" srcset="img/nina/n0116-800.webp 800w, img/nina/n0116-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0112-1600.webp" srcset="img/nina/n0112-800.webp 800w, img/nina/n0112-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0111-1600.webp" srcset="img/nina/n0111-800.webp 800w, img/nina/n0111-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0118-1600.webp" srcset="img/nina/n0118-800.webp 800w, img/nina/n0118-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1600" height="1067">
             <img src="img/nina/n0119-1600.webp" srcset="img/nina/n0119-800.webp 800w, img/nina/n0119-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1600" height="1067">
-            <img src="img/nina/n0120-1600.webp" srcset="img/nina/n0120-800.webp 800w, img/nina/n0120-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0115-1600.webp" srcset="img/nina/n0115-800.webp 800w, img/nina/n0115-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0117-1600.webp" srcset="img/nina/n0117-800.webp 800w, img/nina/n0117-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0121-1600.webp" srcset="img/nina/n0121-800.webp 800w, img/nina/n0121-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0122-1600.webp" srcset="img/nina/n0122-800.webp 800w, img/nina/n0122-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde y cestas de esparto, otra vista" loading="lazy" width="1067" height="1600">
           </div>
-          <div class="mini-mandos"><span class="mini-cuenta">1 / 12</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 10</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
         </div>
         <figcaption>Dormitorio doble</figcaption>
       </figure>
@@ -904,10 +758,9 @@
         <div class="mini">
           <div class="mini-pista">
             <img src="img/nina/n0036-1600.webp" srcset="img/nina/n0036-800.webp 800w, img/nina/n0036-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde salvia, cabecero de madera y espejo de fibra" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0037-1600.webp" srcset="img/nina/n0037-800.webp 800w, img/nina/n0037-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde salvia y cabecero de madera, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0038-1600.webp" srcset="img/nina/n0038-800.webp 800w, img/nina/n0038-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble con pared verde salvia y cabecero de madera, otra vista" loading="lazy" width="1067" height="1600">
           </div>
-          <div class="mini-mandos"><span class="mini-cuenta">1 / 3</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 2</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
         </div>
         <figcaption>Dormitorio doble</figcaption>
       </figure>
@@ -916,12 +769,11 @@
           <div class="mini-pista">
             <img src="img/nina/n0128-1600.webp" srcset="img/nina/n0128-800.webp 800w, img/nina/n0128-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble abuhardillado con ventana en el techo" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0132-1600.webp" srcset="img/nina/n0132-800.webp 800w, img/nina/n0132-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0133-1600.webp" srcset="img/nina/n0133-800.webp 800w, img/nina/n0133-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0127-1600.webp" srcset="img/nina/n0127-800.webp 800w, img/nina/n0127-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0134-1600.webp" srcset="img/nina/n0134-800.webp 800w, img/nina/n0134-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0136-1600.webp" srcset="img/nina/n0136-800.webp 800w, img/nina/n0136-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio doble abuhardillado con ventana en el techo, otra vista" loading="lazy" width="1067" height="1600">
           </div>
-          <div class="mini-mandos"><span class="mini-cuenta">1 / 6</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 5</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
         </div>
         <figcaption>Dormitorio doble</figcaption>
       </figure>
@@ -930,14 +782,12 @@
           <div class="mini-pista">
             <img src="img/nina/n0138-1600.webp" srcset="img/nina/n0138-800.webp 800w, img/nina/n0138-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas, papel de cuadros y cabezas de esparto" loading="lazy" width="1600" height="1067">
             <img src="img/nina/n0139-1600.webp" srcset="img/nina/n0139-800.webp 800w, img/nina/n0139-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0140-1600.webp" srcset="img/nina/n0140-800.webp 800w, img/nina/n0140-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1600" height="1067">
             <img src="img/nina/n0143-1600.webp" srcset="img/nina/n0143-800.webp 800w, img/nina/n0143-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0142-1600.webp" srcset="img/nina/n0142-800.webp 800w, img/nina/n0142-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0141-1600.webp" srcset="img/nina/n0141-800.webp 800w, img/nina/n0141-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600">
             <img src="img/nina/n0144-1600.webp" srcset="img/nina/n0144-800.webp 800w, img/nina/n0144-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1067" height="1600">
-            <img src="img/nina/n0145-1600.webp" srcset="img/nina/n0145-800.webp 800w, img/nina/n0145-1600.webp 1600w" sizes="(max-width: 860px) 50vw, 33vw" alt="Dormitorio con dos camas y papel de cuadros, otra vista" loading="lazy" width="1600" height="1067">
           </div>
-          <div class="mini-mandos"><span class="mini-cuenta">1 / 8</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          <div class="mini-mandos"><span class="mini-cuenta">1 / 6</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
         </div>
         <figcaption>Dormitorio con dos camas</figcaption>
       </figure>
@@ -969,16 +819,12 @@
         <figure><img src="img/nina/n0131-1600.webp" srcset="img/nina/n0131-800.webp 800w, img/nina/n0131-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0124-1600.webp" srcset="img/nina/n0124-800.webp 800w, img/nina/n0124-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0125-1600.webp" srcset="img/nina/n0125-800.webp 800w, img/nina/n0125-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-        <figure><img src="img/nina/n0126-1600.webp" srcset="img/nina/n0126-800.webp 800w, img/nina/n0126-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0054-1600.webp" srcset="img/nina/n0054-800.webp 800w, img/nina/n0054-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0055-1600.webp" srcset="img/nina/n0055-800.webp 800w, img/nina/n0055-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-        <figure><img src="img/nina/n0056-1600.webp" srcset="img/nina/n0056-800.webp 800w, img/nina/n0056-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0057-1600.webp" srcset="img/nina/n0057-800.webp 800w, img/nina/n0057-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0058-1600.webp" srcset="img/nina/n0058-800.webp 800w, img/nina/n0058-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0059-1600.webp" srcset="img/nina/n0059-800.webp 800w, img/nina/n0059-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-        <figure><img src="img/nina/n0060-1600.webp" srcset="img/nina/n0060-800.webp 800w, img/nina/n0060-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0061-1600.webp" srcset="img/nina/n0061-800.webp 800w, img/nina/n0061-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
-        <figure><img src="img/nina/n0062-1600.webp" srcset="img/nina/n0062-800.webp 800w, img/nina/n0062-1600.webp 1600w" sizes="(max-width: 860px) 78vw, 30vw" alt="Baño, otra vista" loading="lazy" width="1067" height="1600"></figure>
       </div>
       <div class="visor-flechas">
         <button type="button" class="caja" data-visor="-1" aria-label="Fotos anteriores">←</button>
@@ -997,19 +843,32 @@
         <figure class="estancia">
           <div class="mini">
             <div class="mini-pista">
+              <img src="img/extra/piscina-vertical.webp" alt="Piscina privada al sol con árboles altos detrás" loading="lazy" width="675" height="900">
+              <img src="img/extra/piscina-2.webp" alt="Tumbonas en el césped con la piscina y la sierra al fondo" loading="lazy" width="1080" height="1350">
+              <img src="img/extra/piscina-3.webp" alt="Piscina rodeada de césped bajo un cielo azul" loading="lazy" width="720" height="1280">
+            </div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 3</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+          </div>
+          <h3>Piscina</h3>
+          <p>Privada y al aire libre. Se abre según la temporada, así que pregúntanos si estará abierta en tus fechas.</p>
+        </figure>
+        <figure class="estancia">
+          <div class="mini">
+            <div class="mini-pista">
               <img src="img/nina/n0004-1600.webp" srcset="img/nina/n0004-800.webp 800w, img/nina/n0004-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Jardín con césped, frutales y la sierra al fondo" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0162-1600.webp" srcset="img/nina/n0162-800.webp 800w, img/nina/n0162-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0163-1600.webp" srcset="img/nina/n0163-800.webp 800w, img/nina/n0163-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="El comedor acristalado visto desde el jardín, entre los árboles" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0164-1600.webp" srcset="img/nina/n0164-800.webp 800w, img/nina/n0164-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0001-1600.webp" srcset="img/nina/n0001-800.webp 800w, img/nina/n0001-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Fachada blanca de la casa vista desde el jardín" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0007-1600.webp" srcset="img/nina/n0007-800.webp 800w, img/nina/n0007-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600">
+              <img src="img/nina/n0010-1600.webp" srcset="img/nina/n0010-800.webp 800w, img/nina/n0010-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Olivo junto a la pared blanca de la casa" loading="lazy" width="1067" height="1600">
+              <img src="img/nina/n0008-1600.webp" srcset="img/nina/n0008-800.webp 800w, img/nina/n0008-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Olivo junto a la pared blanca de la casa, otra vista" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0005-1600.webp" srcset="img/nina/n0005-800.webp 800w, img/nina/n0005-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0165-1600.webp" srcset="img/nina/n0165-800.webp 800w, img/nina/n0165-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0160-1600.webp" srcset="img/nina/n0160-800.webp 800w, img/nina/n0160-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0161-1600.webp" srcset="img/nina/n0161-800.webp 800w, img/nina/n0161-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0166-1600.webp" srcset="img/nina/n0166-800.webp 800w, img/nina/n0166-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600">
             </div>
-            <div class="mini-mandos"><span class="mini-cuenta">1 / 11</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 12</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
           </div>
           <h3>Jardín</h3>
           <p>Perales, un castaño, rosales y lilas. Sombra a cualquier hora, donde podrás pasar las tardes descansando.</p>
@@ -1018,12 +877,9 @@
           <div class="mini">
             <div class="mini-pista">
               <img src="img/nina/n0016-1600.webp" srcset="img/nina/n0016-800.webp 800w, img/nina/n0016-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Dos tumbonas con manta a la sombra de un árbol" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0015-1600.webp" srcset="img/nina/n0015-800.webp 800w, img/nina/n0015-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Tumbonas a la sombra en el jardín, otra vista" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0017-1600.webp" srcset="img/nina/n0017-800.webp 800w, img/nina/n0017-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Tumbonas a la sombra en el jardín, otra vista" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0018-1600.webp" srcset="img/nina/n0018-800.webp 800w, img/nina/n0018-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Tumbonas a la sombra en el jardín, otra vista" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0019-1600.webp" srcset="img/nina/n0019-800.webp 800w, img/nina/n0019-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Tumbonas a la sombra en el jardín, otra vista" loading="lazy" width="1600" height="1067">
             </div>
-            <div class="mini-mandos"><span class="mini-cuenta">1 / 5</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 2</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
           </div>
           <h3>A la sombra</h3>
           <p>Tumbonas bajo los árboles, con una manta y un libro.</p>
@@ -1031,16 +887,11 @@
         <figure class="estancia">
           <div class="mini">
             <div class="mini-pista">
-              <img src="img/nina/n0010-1600.webp" srcset="img/nina/n0010-800.webp 800w, img/nina/n0010-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Olivo junto a la pared blanca de la casa" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0008-1600.webp" srcset="img/nina/n0008-800.webp 800w, img/nina/n0008-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Olivo junto a la pared blanca de la casa, otra vista" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0009-1600.webp" srcset="img/nina/n0009-800.webp 800w, img/nina/n0009-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Olivo junto a la pared blanca de la casa, otra vista" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0011-1600.webp" srcset="img/nina/n0011-800.webp 800w, img/nina/n0011-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Olivo junto a la pared blanca de la casa, otra vista" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0012-1600.webp" srcset="img/nina/n0012-800.webp 800w, img/nina/n0012-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Olivo junto a la pared blanca de la casa, otra vista" loading="lazy" width="1600" height="1067">
+              <img src="img/extra/barbacoa.webp" alt="Barbacoa de piedra con tejadillo" loading="lazy" width="675" height="900">
             </div>
-            <div class="mini-mandos"><span class="mini-cuenta">1 / 5</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
           </div>
-          <h3>El olivo</h3>
-          <p>Junto a la pared blanca de la casa.</p>
+          <h3>Barbacoa techada</h3>
+          <p>De piedra, con un comedor cubierto al lado para los días frescos.</p>
         </figure>
         <figure class="estancia">
           <div class="mini">
@@ -1057,10 +908,9 @@
           <div class="mini">
             <div class="mini-pista">
               <img src="img/nina/n0003-1600.webp" srcset="img/nina/n0003-800.webp 800w, img/nina/n0003-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Mesa larga con mantel bajo los frutales y bancos de piedra" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0002-1600.webp" srcset="img/nina/n0002-800.webp 800w, img/nina/n0002-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Mesa puesta en el jardín, bajo los frutales, otra vista" loading="lazy" width="1600" height="1067">
               <img src="img/nina/n0020-1600.webp" srcset="img/nina/n0020-800.webp 800w, img/nina/n0020-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Mesa puesta en el jardín, bajo los frutales, otra vista" loading="lazy" width="1067" height="1600">
             </div>
-            <div class="mini-mandos"><span class="mini-cuenta">1 / 3</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 2</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
           </div>
           <h3>Comidas fuera</h3>
           <p>Una mesa larga bajo los frutales, con bancos de piedra.</p>
@@ -1069,12 +919,9 @@
           <div class="mini">
             <div class="mini-pista">
               <img src="img/nina/n0168-1600.webp" srcset="img/nina/n0168-800.webp 800w, img/nina/n0168-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Perro sentado en el césped del jardín" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0167-1600.webp" srcset="img/nina/n0167-800.webp 800w, img/nina/n0167-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Perro en el jardín, otra vista" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0169-1600.webp" srcset="img/nina/n0169-800.webp 800w, img/nina/n0169-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Perro en el jardín, otra vista" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0176-1600.webp" srcset="img/nina/n0176-800.webp 800w, img/nina/n0176-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Perro en el jardín, otra vista" loading="lazy" width="1067" height="1600">
               <img src="img/nina/n0175-1600.webp" srcset="img/nina/n0175-800.webp 800w, img/nina/n0175-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Puerta abierta al jardín desde el pasillo, con un perro fuera" loading="lazy" width="1067" height="1600">
             </div>
-            <div class="mini-mandos"><span class="mini-cuenta">1 / 5</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 2</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
           </div>
           <h3>Con tu perro</h3>
           <p>Los perros también vienen, y tienen jardín de sobra para correr.</p>
@@ -1083,11 +930,9 @@
           <div class="mini">
             <div class="mini-pista">
               <img src="img/nina/n0157-1600.webp" srcset="img/nina/n0157-800.webp 800w, img/nina/n0157-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Terraza de la planta alta con sillones y suelo de barro" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0156-1600.webp" srcset="img/nina/n0156-800.webp 800w, img/nina/n0156-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Terraza de la planta alta, otra vista" loading="lazy" width="1600" height="1067">
               <img src="img/nina/n0158-1600.webp" srcset="img/nina/n0158-800.webp 800w, img/nina/n0158-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Terraza de la planta alta, otra vista" loading="lazy" width="1067" height="1600">
-              <img src="img/nina/n0159-1600.webp" srcset="img/nina/n0159-800.webp 800w, img/nina/n0159-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 33vw" alt="Terraza de la planta alta, otra vista" loading="lazy" width="1067" height="1600">
             </div>
-            <div class="mini-mandos"><span class="mini-cuenta">1 / 4</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
+            <div class="mini-mandos"><span class="mini-cuenta">1 / 2</span><button type="button" class="mini-flecha" data-mini="-1" aria-label="Foto anterior">←</button><button type="button" class="mini-flecha" data-mini="1" aria-label="Foto siguiente">→</button></div>
           </div>
           <h3>Terraza</h3>
           <p>En la planta alta, con vistas a la sierra.</p>
@@ -1417,6 +1262,21 @@
     window.addEventListener('resize', pedir);
     barra.addEventListener('focusin', function () { barra.classList.remove('oculta'); });
     mirar();
+  })();
+
+  // fotos que no caben en su marco: se muestran enteras en vez de recortadas
+  (function () {
+    var sel = '.mini-pista img, .visor-pista img, .tira img';
+    function ajustar(im) {
+      var r = im.getBoundingClientRect();
+      if (!r.width || !r.height || !im.naturalWidth) return;
+      var marco = r.width / r.height, foto = im.naturalWidth / im.naturalHeight;
+      im.classList.toggle('entera', Math.abs(Math.log(foto / marco)) > 0.28);
+    }
+    function todas() { document.querySelectorAll(sel).forEach(ajustar); }
+    document.querySelectorAll(sel).forEach(function (im) { if (im.complete) ajustar(im); else im.addEventListener('load', function () { ajustar(im); }); });
+    window.addEventListener('resize', todas);
+    window.addEventListener('load', todas);
   })();
 </script>
 </body>

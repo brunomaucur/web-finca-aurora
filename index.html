@@ -374,6 +374,8 @@
     .cabecera .derecha.blanco .menu-movil svg { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .8)) drop-shadow(0 1px 5px rgba(0, 0, 0, .5)); }
     .cabecera.solida .menu-movil svg, .cabecera.abierta .menu-movil svg { filter: none; }
   }
+  .biblio-pista figure { cursor: zoom-in; }
+  .biblio-pista.arrastra figure { cursor: grabbing; }
 </style>
 </head>
 <body>
@@ -410,7 +412,7 @@
     <div class="pegado">
       <div class="portada" id="portada">
         <div class="foto" id="panel-1"><img src="img/nina/n0001-1600.webp" srcset="img/nina/n0001-800.webp 800w, img/nina/n0001-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Fachada blanca de la casa vista desde el jardín" loading="eager" width="1067" height="1600"></div>
-        <div class="foto" id="panel-2"><img src="img/nina/n0004-1600.webp" srcset="img/nina/n0004-800.webp 800w, img/nina/n0004-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Jardín con césped, frutales y la sierra al fondo" loading="eager" width="1067" height="1600"></div>
+        <div class="foto" id="panel-2"><img src="img/extra/pingpong-piscina.webp" alt="Mesa de ping-pong a la sombra en el jardín, con la piscina y la sierra al fondo" loading="eager" width="1080" height="1440"></div>
       </div>
       <p class="lema-portada" id="lema-portada" data-letras>Casa rural en plena<br>Sierra de Guadarrama</p>
       <div class="portada-texto" id="titulo">
@@ -453,8 +455,10 @@
   <section class="biblioteca" id="fotos" data-carrusel>
     <div class="biblio-pista carrusel-pista" tabindex="0" role="region" aria-label="Fotos de la finca. Usa las flechas para ver más">
         <figure><img src="img/nina/n0004-1600.webp" srcset="img/nina/n0004-800.webp 800w, img/nina/n0004-1600.webp 1600w" sizes="(max-width: 860px) 86vw, 34vw" alt="Jardín con césped, frutales y la sierra al fondo" loading="lazy" width="1067" height="1600"></figure>
+        <figure><img src="img/extra/piscina-vertical.webp" alt="Piscina privada al sol con árboles altos detrás" loading="lazy" width="675" height="900"></figure>
         <figure><img src="img/nina/n0005-1600.webp" srcset="img/nina/n0005-800.webp 800w, img/nina/n0005-1600.webp 1600w" sizes="(max-width: 860px) 86vw, 34vw" alt="Jardín con frutales, otra vista" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0016-1600.webp" srcset="img/nina/n0016-800.webp 800w, img/nina/n0016-1600.webp 1600w" sizes="(max-width: 860px) 86vw, 34vw" alt="Dos tumbonas con manta a la sombra de un árbol" loading="lazy" width="1067" height="1600"></figure>
+        <figure><img src="img/extra/barbacoa.webp" alt="Barbacoa de piedra con tejadillo" loading="lazy" width="675" height="900"></figure>
         <figure><img src="img/nina/n0010-1600.webp" srcset="img/nina/n0010-800.webp 800w, img/nina/n0010-1600.webp 1600w" sizes="(max-width: 860px) 86vw, 34vw" alt="Olivo junto a la pared blanca de la casa" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0013-1600.webp" srcset="img/nina/n0013-800.webp 800w, img/nina/n0013-1600.webp 1600w" sizes="(max-width: 860px) 86vw, 34vw" alt="Huerto de aromáticas en cajones de madera" loading="lazy" width="1067" height="1600"></figure>
         <figure><img src="img/nina/n0003-1600.webp" srcset="img/nina/n0003-800.webp 800w, img/nina/n0003-1600.webp 1600w" sizes="(max-width: 860px) 86vw, 34vw" alt="Mesa larga con mantel bajo los frutales y bancos de piedra" loading="lazy" width="1067" height="1600"></figure>
@@ -593,6 +597,7 @@
     }, { passive: true });
     lupa.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') verLupa(lupaI - 1); if (e.key === 'ArrowRight') verLupa(lupaI + 1); });
     lupa.addEventListener('close', function () { if (lupaVuelta) lupaVuelta.focus({ preventScroll: true }); });
+    lupa.addEventListener('abrir-fotos', function (e) { lupaFotos = e.detail.fotos; lupaVuelta = e.detail.vuelta; verLupa(e.detail.i); lupa.showModal(); });
     document.querySelectorAll('.cita-fotos').forEach(function (g) {
       var fotos = Array.prototype.slice.call(g.querySelectorAll('.cita-foto'));
       fotos.forEach(function (b, i) {
@@ -792,6 +797,23 @@
     window.addEventListener('resize', pedir);
     barra.addEventListener('focusin', function () { barra.classList.remove('oculta'); });
     mirar();
+  })();
+
+  // biblioteca de la portada: pulsar una foto la abre en grande
+  (function () {
+    var lupa = document.querySelector('.lupa'), pista = document.querySelector('.biblio-pista');
+    if (!lupa || !pista) return;
+    var figs = Array.prototype.slice.call(pista.querySelectorAll('figure'));
+    var img = lupa.querySelector('img'), cuenta = lupa.querySelector('.lupa-cuenta');
+    figs.forEach(function (f, i) {
+      f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ver en grande: ' + f.querySelector('img').alt);
+      function abrir() {
+        if (pista.dataset.arrastrado) return;
+        lupa.dispatchEvent(new CustomEvent('abrir-fotos', { detail: { fotos: figs, i: i, vuelta: f } }));
+      }
+      f.addEventListener('click', abrir);
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+    });
   })();
 </script>
 </body>
