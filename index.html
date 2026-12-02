@@ -376,6 +376,19 @@
   }
   .biblio-pista figure { cursor: zoom-in; }
   .biblio-pista.arrastra figure { cursor: grabbing; }
+  /* títulos de la portada con colocaciones distintas: historia a la izquierda, opiniones a la derecha, reservar en el centro */
+  .opiniones-cabeza { flex-direction: row-reverse; }
+  .opiniones-cabeza h2 { text-align: right; }
+  .opiniones-cabeza .nota { text-align: left; }
+  .reservar { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .reservar-texto { align-items: center; }
+  .reservar-texto .leer { margin-left: auto; margin-right: auto; }
+  .reservar .botones { justify-content: center; }
+  .reservar .normas { width: min(100%, 820px); margin-top: clamp(30px, 4vw, 50px); text-align: left; }
+  @media (max-width: 860px) {
+    .opiniones-cabeza { flex-direction: column; }
+    .opiniones-cabeza h2 { text-align: left; }
+  }
 </style>
 </head>
 <body>
