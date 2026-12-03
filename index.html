@@ -803,7 +803,7 @@
     var barra = document.getElementById('cabecera');
     if (!barra) return;
     var piezas = [barra.querySelector('.logo-sombra'), barra.querySelector('.derecha')].filter(Boolean);
-    var selTexto = 'main h1, main h2, main h3, main p, main blockquote, main cite, main li, main figcaption, main a, main label, main select, main button, main .cuantas, .pie p, .pie a, .pie span';
+    var selTexto = 'main h1, main h2, main h3, main p, main blockquote, main cite, main li, main figcaption, main a, main label, main select, main button, main b, main strong, main span, .pie p, .pie a, .pie span';
     function choca() {
       if (barra.classList.contains('abierta') || barra.contains(document.activeElement)) return false;
       var cajas = piezas.map(function (p) { return p.getBoundingClientRect(); });
